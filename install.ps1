@@ -18,19 +18,19 @@ function Assert-OrdinaryPath {
     catch [IO.DirectoryNotFoundException] { return }
     if (($attributes -band [IO.FileAttributes]::ReparsePoint) -or
         ([bool]($attributes -band [IO.FileAttributes]::Directory) -ne $Directory)) {
-        throw ([Net.WebUtility]::HtmlDecode("Ruta incompatible con la instalaci&#243;n: $Path"))
+        throw "The path $Path cannot be used for installation."
     }
 }
 
 function Get-InstallTarget {
     param([string] $Path, [bool] $Subfolder)
     if ($Path -notmatch '^[A-Za-z]:[\\/]' -or $Path.Substring(2) -match '[\x00-\x1f*?:]') {
-        throw 'Escribe una ruta absoluta en una unidad de Windows.'
+        throw 'Enter an absolute path on a Windows drive.'
     }
     $target = [IO.Path]::GetFullPath($Path)
     if ($Subfolder) { $target = [IO.Path]::Combine($target, 'EZCatch') }
     $target = $target.TrimEnd('\', '/')
-    if ($target -match '^[A-Za-z]:$') { throw 'Elige una carpeta o marca Crear subcarpeta EZCatch.' }
+    if ($target -match '^[A-Za-z]:$') { throw 'Choose a folder or select Create an EZCatch subfolder.' }
     for ($parent = $target; $parent; $parent = [IO.Path]::GetDirectoryName($parent)) {
         Assert-OrdinaryPath $parent $true
     }
@@ -46,7 +46,7 @@ function Get-InstallTarget {
             $entries = [IO.Directory]::EnumerateFileSystemEntries($target).GetEnumerator()
             try {
                 if ($entries.MoveNext()) {
-                    throw ([Net.WebUtility]::HtmlDecode('La carpeta contiene otros archivos. Elige una carpeta vac&#237;a o crea una subcarpeta EZCatch.'))
+                    throw 'The folder contains other files. Choose an empty folder or create an EZCatch subfolder.'
                 }
             } finally { $entries.Dispose() }
         }
@@ -66,7 +66,7 @@ function Show-Setup {
         Add-Type -AssemblyName System.Windows.Forms
         [Windows.Forms.Application]::EnableVisualStyles()
         $form = [Windows.Forms.Form]::new()
-        $form.Text = 'Instalar EZCatch'
+        $form.Text = 'Install EZCatch'
         $form.StartPosition = 'CenterScreen'
         $form.FormBorderStyle = 'FixedDialog'
         $form.MaximizeBox = $false
@@ -101,18 +101,18 @@ function Show-Setup {
         $banner.Font = [Drawing.Font]::new('Segoe UI Semibold', 20)
         $banner.ForeColor = [Drawing.Color]::White
         $banner.BackColor = [Drawing.Color]::FromArgb(23, 45, 29)
-        $null = Add-Control Label ([Net.WebUtility]::HtmlDecode('Carpeta de instalaci&#243;n')) 20 77 510 24
+        $null = Add-Control Label 'Installation folder' 20 77 510 24
         $folder = Add-Control TextBox $Suggested 20 104 399 26
-        $folder.AccessibleName = ([Net.WebUtility]::HtmlDecode('Carpeta de instalaci&#243;n'))
+        $folder.AccessibleName = 'Installation folder'
         $folder.BackColor = [Drawing.Color]::White
         $folder.BorderStyle = 'FixedSingle'
-        $browse = Add-Control Button '&Examinar...' 429 101 110 30
-        $sub = Add-Control CheckBox 'Crear una &subcarpeta EZCatch' 20 138 515 25
+        $browse = Add-Control Button '&Browse...' 429 101 110 30
+        $sub = Add-Control CheckBox 'Create an EZCatch &subfolder' 20 138 515 25
         $sub.Checked = $MakeSubfolder
         $message = Add-Control Label '' 20 168 520 47
-        $install = Add-Control Button '&Instalar' 312 222 110 33
+        $install = Add-Control Button '&Install' 312 222 110 33
         $install.BackColor = [Drawing.Color]::FromArgb(170, 210, 148)
-        $cancel = Add-Control Button 'Cancelar' 429 222 110 33
+        $cancel = Add-Control Button 'Cancel' 429 222 110 33
         $cancel.DialogResult = 'Cancel'
         $form.AcceptButton = $install
         $form.CancelButton = $cancel
@@ -120,9 +120,9 @@ function Show-Setup {
         function Update-Target {
             try {
                 $target = Get-InstallTarget $folder.Text $sub.Checked
-                $message.Text = if ($target.Existing) { ([Net.WebUtility]::HtmlDecode('Se actualizar&#225; EZCatch y se conservar&#225; tu diccionario.')) }
+                $message.Text = if ($target.Existing) { 'EZCatch will be updated and your dictionary will be kept.' }
                     elseif ($sub.Checked) { $target.Path }
-                    else { 'Listo para instalar en esta carpeta.' }
+                    else { 'Ready to install in this folder.' }
                 $message.ForeColor = [Drawing.Color]::FromArgb(47, 74, 52)
                 $install.Enabled = $true
             } catch {
@@ -137,7 +137,7 @@ function Show-Setup {
         $browse.Add_Click({
             $picker = [Windows.Forms.FolderBrowserDialog]::new()
             try {
-                $picker.Description = 'Elige o crea una carpeta para EZCatch.'
+                $picker.Description = 'Choose or create a folder for EZCatch.'
                 $picker.ShowNewFolderButton = $true
                 if ([IO.Directory]::Exists($folder.Text)) { $picker.SelectedPath = $folder.Text }
                 if ($picker.ShowDialog($form) -eq 'OK') { $folder.Text = $picker.SelectedPath }
@@ -172,7 +172,7 @@ function Show-Setup {
         $null = $arguments.AddArgument($Subfolder).AddArgument(($validators -join [Environment]::NewLine))
         $result = $shell.Invoke()
         if ($shell.HadErrors) { throw $shell.Streams.Error[0] }
-        if ($result.Count -ne 1) { throw 'No se obtuvo la carpeta del instalador.' }
+        if ($result.Count -ne 1) { throw 'Setup did not return an installation folder.' }
         return $result[0]
     } finally {
         $shell.Dispose()
@@ -185,15 +185,15 @@ function Get-LatestBundle {
     $headers = @{ Accept = 'application/vnd.github+json'; 'User-Agent' = 'EZCatch-Installer' }
     $release = Invoke-RestMethod -UseBasicParsing -MaximumRedirection 0 -TimeoutSec 25 -Uri $metadataUri -Headers $headers
     if ($release.tag_name -notmatch '^v[0-9]+\.[0-9]+\.[0-9]+$' -or $release.draft -or $release.prerelease) {
-        throw ([Net.WebUtility]::HtmlDecode('GitHub no devolvi&#243; una versi&#243;n estable de EZCatch.'))
+        throw 'GitHub did not return a stable EZCatch release.'
     }
     $assets = @($release.assets | Where-Object { $_.name -ceq 'EZCatch-win-x64.zip' })
-    if ($assets.Count -ne 1) { throw ([Net.WebUtility]::HtmlDecode('La versi&#243;n no contiene un &#250;nico ZIP de EZCatch.')) }
+    if ($assets.Count -ne 1) { throw 'The release must contain exactly one EZCatch ZIP.' }
     $asset = $assets[0]
     $url = "https://github.com/saturnus25/EZCatch/releases/download/$($release.tag_name)/EZCatch-win-x64.zip"
     if ($asset.browser_download_url -cne $url -or $asset.state -ne 'uploaded' -or
         $asset.digest -notmatch '^sha256:[a-fA-F0-9]{64}$' -or $asset.size -lt 1 -or $asset.size -gt 160MB) {
-        throw ([Net.WebUtility]::HtmlDecode('El ZIP publicado carece de URL, tama&#241;o o SHA-256 v&#225;lidos.'))
+        throw 'The published ZIP is missing a valid URL, size, or SHA-256 hash.'
     }
     [pscustomobject]@{ Url = [uri] $url; Length = [long] $asset.size
         Sha256 = $asset.digest.Substring(7); Version = $release.tag_name.Substring(1) }
@@ -216,31 +216,31 @@ function Save-VerifiedBundle {
             $response = $client.GetAsync($uri, [Net.Http.HttpCompletionOption]::ResponseHeadersRead, $timeout.Token).GetAwaiter().GetResult()
             $status = [int] $response.StatusCode
             if ($status -lt 300 -or $status -ge 400) { break }
-            if (-not $response.Headers.Location) { throw ([Net.WebUtility]::HtmlDecode('Redirecci&#243;n sin destino.')) }
+            if (-not $response.Headers.Location) { throw 'The redirect did not specify a destination.' }
             $uri = [uri]::new($uri, $response.Headers.Location)
             if ($uri.Scheme -ne 'https' -or $uri.UserInfo -or -not $uri.IsDefaultPort -or
                 $uri.Host -notin @('github.com', 'release-assets.githubusercontent.com', 'objects.githubusercontent.com')) {
-                throw ([Net.WebUtility]::HtmlDecode('La descarga sali&#243; de los hosts de GitHub Releases.'))
+                throw 'The download was redirected outside the allowed GitHub Releases hosts.'
             }
             $response.Dispose()
             $response = $null
         }
-        if (-not $response -or -not $response.IsSuccessStatusCode) { throw ([Net.WebUtility]::HtmlDecode('GitHub no entreg&#243; el ZIP.')) }
+        if (-not $response -or -not $response.IsSuccessStatusCode) { throw 'GitHub did not return the ZIP.' }
         $length = $response.Content.Headers.ContentLength
-        if ($null -ne $length -and $length -ne $Bundle.Length) { throw ([Net.WebUtility]::HtmlDecode('Tama&#241;o de descarga inesperado.')) }
+        if ($null -ne $length -and $length -ne $Bundle.Length) { throw 'Unexpected download size.' }
         $inputStream = $response.Content.ReadAsStreamAsync().GetAwaiter().GetResult()
         $outputStream = [IO.File]::Open($Path, 'CreateNew', 'Write', 'None')
         $buffer = [byte[]]::new(65536)
         $total = 0L
         while (($count = $inputStream.ReadAsync($buffer, 0, $buffer.Length, $timeout.Token).GetAwaiter().GetResult()) -gt 0) {
             $total += $count
-            if ($total -gt $Bundle.Length) { throw ([Net.WebUtility]::HtmlDecode('El ZIP excede el tama&#241;o publicado.')) }
+            if ($total -gt $Bundle.Length) { throw 'The ZIP exceeds the published size.' }
             $outputStream.Write($buffer, 0, $count)
         }
         $outputStream.Dispose()
         $outputStream = $null
         if ($total -ne $Bundle.Length -or (Get-FileHash -LiteralPath $Path -Algorithm SHA256).Hash -ine $Bundle.Sha256) {
-            throw ([Net.WebUtility]::HtmlDecode('El ZIP descargado no coincide con el tama&#241;o y SHA-256 publicados.'))
+            throw 'The downloaded ZIP does not match the published size and SHA-256 hash.'
         }
     } finally {
         if ($outputStream) { $outputStream.Dispose() }
@@ -256,18 +256,18 @@ function Expand-VerifiedBundle {
     Add-Type -AssemblyName System.IO.Compression.FileSystem
     $archive = [IO.Compression.ZipFile]::OpenRead($Zip)
     try {
-        if ($archive.Entries.Count -ne $Limits.Count) { throw 'Contenido inesperado en el ZIP de EZCatch.' }
+        if ($archive.Entries.Count -ne $Limits.Count) { throw 'Unexpected contents in the EZCatch ZIP.' }
         foreach ($name in $Limits.Keys) {
             $entries = @($archive.Entries | Where-Object { $_.FullName -ceq $name })
             if ($entries.Count -ne 1 -or $entries[0].Length -lt 1 -or $entries[0].Length -gt $Limits[$name]) {
-                throw "Archivo inesperado en el ZIP: $name"
+                throw "The ZIP contains an unexpected file named $name."
             }
             [IO.Compression.ZipFileExtensions]::ExtractToFile($entries[0], [IO.Path]::Combine($Stage, $name))
         }
     } finally { $archive.Dispose() }
     $app = [Diagnostics.FileVersionInfo]::GetVersionInfo([IO.Path]::Combine($Stage, 'EZCatch.exe'))
     if ($app.ProductName -ne 'EZCatch' -or $app.ProductVersion -ne $Version) {
-        throw ([Net.WebUtility]::HtmlDecode('El ejecutable no coincide con la versi&#243;n publicada.'))
+        throw 'The executable does not match the published version.'
     }
 }
 
@@ -287,7 +287,7 @@ function Install-Bundle {
     try {
         $null = Get-InstallTarget $directory $false
         $null = [IO.Directory]::CreateDirectory($stage)
-        Write-Host "Descargando EZCatch $($Bundle.Version)..."
+        Write-Host "Downloading EZCatch $($Bundle.Version)..."
         Save-VerifiedBundle $Bundle $zip
         Expand-VerifiedBundle $zip $stage $Bundle.Version $limits
         [IO.File]::Delete($zip)
@@ -316,7 +316,7 @@ function Install-Bundle {
                     else { [IO.File]::Delete($change.Destination) }
                 } catch { $keepStage = $true }
             }
-            if ($keepStage) { Write-Warning ([Net.WebUtility]::HtmlDecode("Copia de recuperaci&#243;n conservada en $stage")) }
+            if ($keepStage) { Write-Warning "Recovery files were kept in $stage" }
             throw
         }
     } finally {
@@ -331,10 +331,10 @@ function Install-Bundle {
     }
 }
 
-if ($env:OS -ne 'Windows_NT') { throw 'EZCatch se instala en Windows.' }
-if ($ChoosePath -and ($InstallPath -or $Confirmed)) { throw 'Usa -ChoosePath sin -InstallPath ni -Confirmed.' }
+if ($env:OS -ne 'Windows_NT') { throw 'EZCatch setup requires Windows.' }
+if ($ChoosePath -and ($InstallPath -or $Confirmed)) { throw 'Use -ChoosePath without -InstallPath or -Confirmed.' }
 $local = [Environment]::GetFolderPath('LocalApplicationData')
-if (-not $local -and -not $InstallPath) { throw 'Indica la carpeta con -InstallPath.' }
+if (-not $local -and -not $InstallPath) { throw 'Specify a folder with -InstallPath.' }
 $default = if ($local) {
     $programs = [IO.Path]::Combine($local, 'Programs')
     if ($CreateFolder) { $programs } else { [IO.Path]::Combine($programs, 'EZCatch') }
@@ -342,15 +342,15 @@ $default = if ($local) {
 if ($InstallPath -or $Confirmed) {
     $destination = if ($InstallPath) { $InstallPath } else { $default }
     $target = Get-InstallTarget $destination ([bool] $CreateFolder)
-    if (-not $Confirmed -and (Read-Host "Instalar EZCatch en $($target.Path)? [s/N]") -notmatch '^(s|si|y|yes)$') { return }
+    if (-not $Confirmed -and (Read-Host "Install EZCatch in $($target.Path)? [y/N]") -notmatch '^(s|si|y|yes)$') { return }
 } else {
     try { $target = Show-Setup $default ([bool] $ChoosePath) ([bool] $CreateFolder) }
     catch {
-        Write-Warning 'La ventana no se pudo abrir. Elige la carpeta en PowerShell.'
-        $entered = Read-Host "Ruta absoluta (Enter para $default)"
+        Write-Warning 'The setup window could not open. Choose the folder in PowerShell.'
+        $entered = Read-Host "Absolute path (press Enter for $default)"
         $destination = if ($entered) { $entered } else { $default }
         $target = Get-InstallTarget $destination ([bool] $CreateFolder)
-        if ((Read-Host "Instalar EZCatch en $($target.Path)? [s/N]") -notmatch '^(s|si|y|yes)$') { return }
+        if ((Read-Host "Install EZCatch in $($target.Path)? [y/N]") -notmatch '^(s|si|y|yes)$') { return }
     }
     if ($target.PSObject.Properties['Cancelled']) { return }
 }
@@ -366,7 +366,7 @@ try {
     if ($PSVersionTable.PSEdition -eq 'Desktop') { [Net.ServicePointManager]::SecurityProtocol = $protocol }
 }
 
-Write-Host "EZCatch $($bundle.Version) instalado en $($target.Path)"
+Write-Host "EZCatch $($bundle.Version) installed in $($target.Path)"
 if (-not $NoLaunch) {
     Start-Process -FilePath ([IO.Path]::Combine($target.Path, 'EZCatch.exe')) -WorkingDirectory $target.Path
 }
