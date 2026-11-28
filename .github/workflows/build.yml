@@ -1,0 +1,30 @@
+name: Windows CI
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-2025
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - run: rustup update stable
+      - run: rustup component add clippy rustfmt
+      - run: cargo fmt --all --check
+      - run: cargo clippy --locked --workspace --all-targets -- -D warnings
+      - run: cargo test --locked --workspace
+      - run: dotnet build gui/EZCatch.Wpf/EZCatch.Wpf.csproj -c Release
+      - run: dotnet test gui/EZCatch.Wpf/EZCatch.Wpf.csproj -c Release --no-build
+      - run: ./scripts/package.ps1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: EZCatch-win-x64
+          path: |
+            artifacts/release/EZCatch-win-x64.zip
+            artifacts/release/SHA256SUMS.txt
+          if-no-files-found: error

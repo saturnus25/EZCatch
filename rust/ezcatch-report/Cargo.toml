@@ -1,0 +1,13 @@
+[package]
+name = "ezcatch-report"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+ezcatch-core = { path = "../ezcatch-core" }
+serde_json.workspace = true
+tempfile.workspace = true
+base64.workspace = true
+sha2 = "0.10"

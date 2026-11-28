@@ -1,0 +1,362 @@
+<Window x:Class="EZCatch.Wpf.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="EZCatch" Icon="Assets/EZCatch.ico" Width="1390" Height="860" MinWidth="720" MinHeight="625"
+    Background="{StaticResource Canvas}" FontFamily="Segoe UI" FontSize="13" UseLayoutRounding="True" SnapsToDevicePixels="True"
+    WindowStartupLocation="CenterScreen" Loaded="Window_Loaded" Closing="Window_Closing" PreviewKeyDown="Window_PreviewKeyDown">
+    <Grid Background="{StaticResource Canvas}">
+        <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="*" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
+        <Border Background="{StaticResource Surface}" BorderBrush="{StaticResource Line}" BorderThickness="0,0,0,1" Padding="20,12">
+            <DockPanel>
+                <TextBlock x:Name="AppVersion" DockPanel.Dock="Right" Foreground="{StaticResource Muted}" FontSize="12" VerticalAlignment="Center" />
+                <StackPanel Orientation="Horizontal">
+                    <Border Width="48" Height="48" Background="{StaticResource Raised}" CornerRadius="10" Margin="0,0,11,0">
+                        <Image x:Name="BrandLogo" Source="Assets/EZCatch.png" Width="46" Height="46" Stretch="Uniform"
+                               RenderOptions.BitmapScalingMode="HighQuality" IsHitTestVisible="False" />
+                    </Border>
+                    <TextBlock Text="EZCatch" FontSize="22" FontWeight="Bold" VerticalAlignment="Center" />
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <Grid x:Name="Workspace" Grid.Row="1" Margin="18,15,18,15" SizeChanged="Workspace_SizeChanged">
+            <Grid.ColumnDefinitions><ColumnDefinition x:Name="SetupColumn" Width="256" /><ColumnDefinition x:Name="PaneGap" Width="14" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+            <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="*" /></Grid.RowDefinitions>
+            <Border x:Name="CompactNavigation" Grid.ColumnSpan="3" Background="{StaticResource Surface}" BorderBrush="{StaticResource Line}"
+                    BorderThickness="1" CornerRadius="9" Padding="4" Margin="0,0,0,9" Visibility="Collapsed">
+                <StackPanel Orientation="Horizontal" AutomationProperties.Name="Área de trabajo">
+                    <RadioButton x:Name="CompactSetup" GroupName="WorkspaceView" Content="Preparar análisis" Margin="0,0,3,0"
+                                 Style="{StaticResource WorkspaceTab}" IsChecked="True" Checked="CompactView_Changed" />
+                    <RadioButton x:Name="CompactResults" GroupName="WorkspaceView" Content="Hallazgos" Style="{StaticResource WorkspaceTab}" Checked="CompactView_Changed" />
+                </StackPanel>
+            </Border>
+            <Grid x:Name="SetupPanel" Grid.Row="1">
+                <Grid.RowDefinitions><RowDefinition Height="*" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
+                <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" AutomationProperties.Name="Preparación y diccionario">
+                    <StackPanel>
+                        <Border Style="{StaticResource Card}">
+                            <StackPanel>
+                                <TextBlock Text="Preparar análisis" Style="{StaticResource SectionTitle}" />
+                                <Label Content="_Perfil" Target="{Binding ElementName=ProfilePicker}" />
+                                <ComboBox x:Name="ProfilePicker" SelectedIndex="0" SelectionChanged="Profile_Changed" AutomationProperties.Name="Perfil de análisis">
+                                    <ComboBoxItem Content="Básico" Tag="basic" /><ComboBoxItem Content="Moderado" Tag="moderate" /><ComboBoxItem Content="Profundo" Tag="deep" />
+                                </ComboBox>
+                                <TextBlock x:Name="ProfileDetail" Style="{StaticResource Hint}" FontSize="12" Margin="0,8,0,16" />
+                                <Border BorderBrush="{StaticResource Line}" BorderThickness="0,1,0,0" Padding="0,13,0,0">
+                                    <StackPanel>
+                                        <TextBlock Text="Ubicaciones" FontWeight="SemiBold" />
+                                        <TextBlock x:Name="SelectedPath" Text="Instancias detectadas de Minecraft" Style="{StaticResource Hint}" FontSize="12" Margin="0,5,0,8" />
+                                        <WrapPanel>
+                                            <Button x:Name="ChooseButton" Content="Elegir carpeta…" Click="Choose_Click" Margin="0,0,5,5" />
+                                            <Button x:Name="ClearButton" Content="Quitar" Click="Clear_Click" Style="{StaticResource QuietButton}" IsEnabled="False" Visibility="Collapsed" />
+                                        </WrapPanel>
+                                        <CheckBox x:Name="DiscoverRoots" Click="DiscoverRoots_Click" AutomationProperties.Name="Incluir ubicaciones detectadas" IsChecked="True" IsEnabled="False"
+                                                  Visibility="Collapsed" Margin="0,5,0,2" Foreground="{StaticResource Ink}">
+                                            <TextBlock Text="Incluir ubicaciones detectadas" TextWrapping="Wrap" />
+                                        </CheckBox>
+                                    </StackPanel>
+                                </Border>
+                                <CheckBox x:Name="ActiveInstances" IsChecked="True" Click="ActiveInstances_Click" Margin="0,10,0,0" Foreground="{StaticResource Ink}"
+                                          AutomationProperties.Name="Analizar Minecraft en ejecución"
+                                          ToolTip="Consulta local de procesos y registros de arranque. Requiere incluir las ubicaciones detectadas.">
+                                    <TextBlock Text="Analizar Minecraft en ejecución" TextWrapping="Wrap" />
+                                </CheckBox>
+                                <Expander Header="Opciones avanzadas" Foreground="{StaticResource Muted}" Margin="0,10,0,0">
+                                    <StackPanel Margin="0,7,0,0">
+                                        <CheckBox x:Name="InspectJvm" IsChecked="False" IsEnabled="False" Margin="0,0,0,6"
+                                                  AutomationProperties.Name="Consultar clases con jcmd (experimental)"
+                                                  ToolTip="Consulta una JVM ya iniciada con un jcmd compatible. Minecraft puede pausarse temporalmente.">
+                                            <TextBlock Text="Consultar clases con jcmd (experimental)" TextWrapping="Wrap" />
+                                        </CheckBox>
+                                        <CheckBox x:Name="ReadClassLogs" IsEnabled="False" Margin="0,0,0,6"
+                                                  ToolTip="Lee únicamente registros de carga que Java ya esté generando. Requiere analizar Minecraft en ejecución.">
+                                            <TextBlock Text="Leer registros de carga de Java" TextWrapping="Wrap" />
+                                        </CheckBox>
+                                        <Label Content="_Hilos de análisis" Target="{Binding ElementName=ThreadsPicker}" />
+                                        <ComboBox x:Name="ThreadsPicker" SelectedIndex="0" AutomationProperties.Name="Hilos de análisis" ToolTip="Automático utiliza hasta cuatro hilos">
+                                            <ComboBoxItem Content="Automático" Tag="" /><ComboBoxItem Content="1 hilo" Tag="1" /><ComboBoxItem Content="2 hilos" Tag="2" />
+                                            <ComboBoxItem Content="4 hilos" Tag="4" /><ComboBoxItem Content="8 hilos" Tag="8" />
+                                        </ComboBox>
+                                    </StackPanel>
+                                </Expander>
+                            </StackPanel>
+                        </Border>
+                        <Border Style="{StaticResource Card}" Margin="0,10,0,0">
+                            <StackPanel>
+                                <WrapPanel Margin="0,0,0,8">
+                                    <TextBlock Text="Diccionario" FontSize="17" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,8,0" />
+                                    <Border x:Name="DictionaryBadge" Style="{StaticResource Signal}">
+                                        <TextBlock x:Name="DictionaryBadgeText" Text="Cargando" Style="{StaticResource SignalText}" AutomationProperties.LiveSetting="Polite" />
+                                    </Border>
+                                </WrapPanel>
+                                <TextBlock x:Name="DictionarySummary" Text="Buscando copia local…" FontWeight="SemiBold" TextWrapping="Wrap" />
+                                <TextBlock x:Name="DictionaryMethods" Style="{StaticResource Hint}" FontSize="12" Margin="0,6,0,0" />
+                                <TextBlock x:Name="DictionaryDetail" Style="{StaticResource Hint}" FontSize="12" Margin="0,6,0,10" />
+                                <WrapPanel>
+                                    <Button x:Name="RefreshButton" Content="Comprobar copia local" Click="Refresh_Click" Margin="0,0,5,5" />
+                                    <Button x:Name="ImportButton" Content="Importar JSON" Click="Import_Click" Margin="0,0,0,5" />
+                                    <Button x:Name="DefaultButton" Content="Usar copia portátil" Click="Default_Click" Visibility="Collapsed" />
+                                </WrapPanel>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+                <Border Grid.Row="1" Style="{StaticResource Card}" Padding="10" Margin="0,9,0,0">
+                    <StackPanel>
+                        <Button x:Name="ScanButton" Content="_Analizar" ToolTip="Analizar (Ctrl+Enter)" Style="{StaticResource Primary}" IsEnabled="False" Click="Scan_Click" />
+                        <Button x:Name="CancelButton" Content="Cancelar análisis" IsEnabled="False" Visibility="Collapsed" Margin="0,6,0,0" Click="Cancel_Click" />
+                        <ProgressBar x:Name="ScanProgress" Height="5" Foreground="{StaticResource Accent}" Background="{StaticResource Raised}"
+                                     Visibility="Collapsed" Margin="0,8,0,0" Minimum="0" Maximum="100" />
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <Grid x:Name="ResultsPanel" Grid.Row="1" Grid.Column="2">
+                <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="*" /></Grid.RowDefinitions>
+                <DockPanel Margin="1,0,1,9">
+                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                        <Button x:Name="ReportButton" Content="Ver informe" Click="Report_Click" IsEnabled="False" Margin="0,0,6,0" />
+                        <Button x:Name="ExportButton" Content="Exportar…" ToolTip="Exportar informes (Ctrl+E)" Click="Export_Click" IsEnabled="False" />
+                    </StackPanel>
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="Hallazgos" FontSize="26" FontWeight="SemiBold" />
+                            <Border x:Name="ResultBadge" Style="{StaticResource Signal}" Visibility="Collapsed" Margin="10,0,0,0" VerticalAlignment="Center">
+                                <TextBlock x:Name="ResultBadgeText" Style="{StaticResource SignalText}" />
+                            </Border>
+                        </StackPanel>
+                        <TextBlock x:Name="ResultSummary" Style="{StaticResource Hint}" Margin="0,4,4,0" FontSize="12" AutomationProperties.LiveSetting="Polite" />
+                    </StackPanel>
+                </DockPanel>
+                <Border x:Name="MetricsPanel" Grid.Row="1" Style="{StaticResource Card}" Padding="0" Margin="0,0,0,9" Visibility="Collapsed">
+                    <UniformGrid Rows="1" Columns="4">
+                        <Border Padding="13,6">
+                            <StackPanel><TextBlock x:Name="FindingMetric" Foreground="{StaticResource Accent}" Style="{StaticResource MetricValue}" />
+                                <TextBlock Text="Hallazgos" Style="{StaticResource MetricLabel}" /></StackPanel>
+                        </Border>
+                        <Border Padding="13,6" BorderBrush="{StaticResource Line}" BorderThickness="1,0,0,0">
+                            <StackPanel><TextBlock x:Name="FileMetric" Style="{StaticResource MetricValue}" /><TextBlock Text="Archivos revisados" Style="{StaticResource MetricLabel}" /></StackPanel>
+                        </Border>
+                        <Border Padding="13,6" BorderBrush="{StaticResource Line}" BorderThickness="1,0,0,0">
+                            <StackPanel><TextBlock x:Name="WarningMetric" Style="{StaticResource MetricValue}" /><TextBlock Text="Avisos" Style="{StaticResource MetricLabel}" /></StackPanel>
+                        </Border>
+                        <Border Padding="13,6" BorderBrush="{StaticResource Line}" BorderThickness="1,0,0,0">
+                            <StackPanel><TextBlock x:Name="WorkerMetric" Style="{StaticResource MetricValue}" /><TextBlock Text="Hilos" Style="{StaticResource MetricLabel}" /></StackPanel>
+                        </Border>
+                    </UniformGrid>
+                </Border>
+                <Grid Grid.Row="2">
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition x:Name="InspectorGap" Width="0" /><ColumnDefinition x:Name="InspectorColumn" Width="0" /></Grid.ColumnDefinitions>
+
+                    <Border x:Name="ResultsList" Style="{StaticResource Card}" Padding="0">
+                        <Grid SizeChanged="ResultsContent_SizeChanged">
+                            <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="*" /></Grid.RowDefinitions>
+                            <Grid Margin="12,8,12,5">
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="111" /><ColumnDefinition Width="124" /></Grid.ColumnDefinitions>
+                                <StackPanel Margin="0,0,8,0">
+                                    <Label Content="_Buscar familia, ruta o regla" Target="{Binding ElementName=SearchBox}" />
+                                    <Grid>
+                                        <TextBox x:Name="SearchBox" Padding="32,7,8,7" TextChanged="Filters_Changed" ToolTip="Buscar en el análisis (Ctrl+F)" />
+                                        <Path Data="{StaticResource SearchGlyph}" Stroke="{StaticResource Muted}" StrokeThickness="1.6" Width="14" Height="14"
+                                              Stretch="Uniform" Margin="10,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Center" IsHitTestVisible="False" />
+                                    </Grid>
+                                </StackPanel>
+                                <StackPanel Grid.Column="1" Margin="0,0,8,0">
+                                    <Label Content="_Confianza" Target="{Binding ElementName=ConfidencePicker}" />
+                                    <ComboBox x:Name="ConfidencePicker" SelectedIndex="0" SelectionChanged="Filters_Changed">
+                                        <ComboBoxItem Content="Todas" Tag="" /><ComboBoxItem Content="Confirmada" Tag="confirmed" />
+                                        <ComboBoxItem Content="Alta" Tag="high" /><ComboBoxItem Content="Media" Tag="medium" /><ComboBoxItem Content="Baja" Tag="low" />
+                                    </ComboBox>
+                                </StackPanel>
+                                <StackPanel Grid.Column="2">
+                                    <Label Content="_Método" Target="{Binding ElementName=MethodPicker}" />
+                                    <ComboBox x:Name="MethodPicker" SelectedIndex="0" SelectionChanged="Filters_Changed">
+                                        <ComboBoxItem Content="Todos" Tag="" /><ComboBoxItem Content="Palabra" Tag="word" />
+                                        <ComboBoxItem Content="Regex" Tag="regex" /><ComboBoxItem Content="SHA-256" Tag="sha256" />
+                                        <ComboBoxItem Content="Contenido JAR" Tag="jar_content" />
+                                        <ComboBoxItem Content="Metadatos JAR" Tag="jar_metadata" /><ComboBoxItem Content="Ruta exacta" Tag="path" />
+                                        <ComboBoxItem Content="Nombre exacto" Tag="filename" /><ComboBoxItem Content="Registro" Tag="log_pattern" />
+                                        <ComboBoxItem Content="Proceso" Tag="process" />
+                                        <ComboBoxItem Content="Cliente conocido" Tag="known" /><ComboBoxItem Content="Módulo genérico" Tag="module" />
+                                        <ComboBoxItem Content="Clase cargada" Tag="loaded" /><ComboBoxItem Content="Rastro histórico" Tag="historical" />
+                                    </ComboBox>
+                                </StackPanel>
+                            </Grid>
+                            <DockPanel Grid.Row="1" Margin="12,0,12,5">
+                                <Button x:Name="InspectButton" DockPanel.Dock="Right" Content="Inspeccionar" Click="Inspect_Click"
+                                        IsEnabled="False" Style="{StaticResource QuietButton}" />
+                                <Button x:Name="ViewWarningsButton" DockPanel.Dock="Right" Content="Ver avisos" Click="ViewWarnings_Click"
+                                        Visibility="Collapsed" Style="{StaticResource QuietButton}" />
+                                <Button x:Name="ViewInstancesButton" DockPanel.Dock="Right" Content="Ver instancias" Click="ViewInstances_Click"
+                                        Visibility="Collapsed" Style="{StaticResource QuietButton}" />
+                                <Button x:Name="ClearFiltersButton" DockPanel.Dock="Right" Content="Limpiar filtros" Click="ClearFilters_Click"
+                                        IsEnabled="False" Style="{StaticResource QuietButton}" />
+                                <TextBlock x:Name="VisibleCount" Foreground="{StaticResource Muted}" FontSize="12" VerticalAlignment="Center" AutomationProperties.LiveSetting="Polite" />
+                            </DockPanel>
+                            <Grid Grid.Row="2">
+                                <DataGrid x:Name="FindingsGrid" IsReadOnly="True" AutoGenerateColumns="False" SelectionMode="Single" SelectionUnit="FullRow"
+                                          CanUserAddRows="False" HeadersVisibility="Column" EnableRowVirtualization="True" RowHeight="49" ColumnHeaderHeight="34"
+                                          Background="{StaticResource Surface}" Foreground="{StaticResource Ink}" BorderThickness="0"
+                                          RowBackground="{StaticResource Surface}" AlternatingRowBackground="{StaticResource TableAlternate}" AlternationCount="2"
+                                          GridLinesVisibility="Horizontal" HorizontalGridLinesBrush="{StaticResource Line}"
+                                          AutomationProperties.Name="Tabla de hallazgos" SelectionChanged="Finding_Changed"
+                                          SizeChanged="FindingsGrid_SizeChanged" MouseDoubleClick="FindingsGrid_DoubleClick" PreviewKeyDown="FindingsGrid_KeyDown">
+                                    <DataGrid.ColumnHeaderStyle>
+                                        <Style TargetType="DataGridColumnHeader">
+                                            <Setter Property="Background" Value="{StaticResource Raised}" /><Setter Property="Foreground" Value="{StaticResource Muted}" />
+                                            <Setter Property="Padding" Value="9,0" /><Setter Property="FontWeight" Value="SemiBold" /><Setter Property="FontSize" Value="12" />
+                                            <Setter Property="BorderBrush" Value="{StaticResource Line}" /><Setter Property="BorderThickness" Value="0,1,0,1" />
+                                        </Style>
+                                    </DataGrid.ColumnHeaderStyle>
+                                    <DataGrid.CellStyle>
+                                        <Style TargetType="DataGridCell">
+                                            <Setter Property="Foreground" Value="{StaticResource Ink}" /><Setter Property="BorderThickness" Value="1,0" />
+                                            <Setter Property="BorderBrush" Value="Transparent" />
+                                            <Style.Triggers>
+                                                <Trigger Property="IsSelected" Value="True"><Setter Property="Background" Value="{StaticResource Selected}" /></Trigger>
+                                                <Trigger Property="IsKeyboardFocusWithin" Value="True"><Setter Property="BorderBrush" Value="{StaticResource Accent}" /></Trigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </DataGrid.CellStyle>
+                                    <DataGrid.Resources>
+                                        <Style x:Key="CellText" TargetType="TextBlock">
+                                            <Setter Property="Foreground" Value="{StaticResource Ink}" /><Setter Property="VerticalAlignment" Value="Center" />
+                                            <Setter Property="Margin" Value="9,0" /><Setter Property="TextTrimming" Value="CharacterEllipsis" />
+                                            <Setter Property="ToolTip" Value="{Binding Text, RelativeSource={RelativeSource Self}}" />
+                                        </Style>
+                                    </DataGrid.Resources>
+                                    <DataGrid.Columns>
+                                        <DataGridTemplateColumn Header="Artefacto" SortMemberPath="Name" Width="165" MinWidth="165">
+                                            <DataGridTemplateColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <DockPanel ToolTip="{Binding LocationLabel}" Margin="9,0,6,0">
+                                                        <Border DockPanel.Dock="Left" Width="28" Height="28" Background="{StaticResource Raised}" CornerRadius="6" Margin="0,0,8,0">
+                                                            <Path Data="{StaticResource FileGlyph}" Stretch="Uniform" Width="12" Height="15" Stroke="{StaticResource Muted}" StrokeThickness="1.4" />
+                                                        </Border>
+                                                        <StackPanel VerticalAlignment="Center">
+                                                            <TextBlock Text="{Binding Name}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                                                            <TextBlock Text="{Binding DirectoryLabel}" Foreground="{StaticResource Muted}" FontSize="11" TextTrimming="CharacterEllipsis" Margin="0,3,0,0" />
+                                                        </StackPanel>
+                                                    </DockPanel>
+                                                </DataTemplate>
+                                            </DataGridTemplateColumn.CellTemplate>
+                                        </DataGridTemplateColumn>
+                                        <DataGridTextColumn Header="Familia o módulo" Binding="{Binding FamiliesLabel}" Width="97" MinWidth="97" ElementStyle="{StaticResource CellText}" />
+                                        <DataGridTextColumn Header="Método" Binding="{Binding MethodsLabel}" Width="108" MinWidth="108" ElementStyle="{StaticResource CellText}" />
+                                        <DataGridTemplateColumn Header="Confianza" SortMemberPath="ConfidenceRank" Width="110" MinWidth="110">
+                                            <DataGridTemplateColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <Border Style="{StaticResource Signal}" Tag="{Binding Confidence}" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="8,0">
+                                                        <TextBlock Text="{Binding ConfidenceLabel}" Style="{StaticResource SignalText}" />
+                                                    </Border>
+                                                </DataTemplate>
+                                            </DataGridTemplateColumn.CellTemplate>
+                                        </DataGridTemplateColumn>
+                                    </DataGrid.Columns>
+                                </DataGrid>
+                                <StackPanel x:Name="EmptyState" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="15" IsHitTestVisible="False">
+                                    <Path Data="{StaticResource FileGlyph}" Width="20" Height="25" Stretch="Uniform" Stroke="{StaticResource Muted}" StrokeThickness="1.5" Margin="0,0,0,8" />
+                                    <TextBlock x:Name="EmptyStateText" Text="Inicia un análisis para ver los hallazgos." Style="{StaticResource Hint}" TextAlignment="Center" />
+                                </StackPanel>
+                            </Grid>
+                        </Grid>
+                    </Border>
+                    <Border x:Name="InspectorPanel" Grid.Column="2" Style="{StaticResource Card}" Visibility="Collapsed">
+                        <Grid>
+                            <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="*" /></Grid.RowDefinitions>
+                            <DockPanel Margin="0,0,0,9">
+                                <Button x:Name="InspectorBackButton" DockPanel.Dock="Right" Content="Volver a hallazgos" Click="InspectorBack_Click" Style="{StaticResource QuietButton}" Margin="5,0,0,0" />
+                                <TextBlock x:Name="InspectorTitle" Text="Evidencias" FontSize="19" FontWeight="SemiBold" VerticalAlignment="Center" />
+                            </DockPanel>
+                            <TextBlock x:Name="InspectorEmpty" Grid.Row="1" Text="Selecciona un hallazgo para revisar su evidencia."
+                                       Style="{StaticResource Hint}" VerticalAlignment="Center" HorizontalAlignment="Center" TextAlignment="Center" />
+                            <ScrollViewer x:Name="FindingDetails" Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
+                                          Visibility="Collapsed" DataContext="{Binding SelectedItem, ElementName=FindingsGrid}">
+                                <StackPanel>
+                                    <TextBlock Text="{Binding Name}" FontSize="19" FontWeight="SemiBold" TextWrapping="Wrap" />
+                                    <WrapPanel Margin="0,8,0,10">
+                                        <Border Style="{StaticResource Signal}" Tag="{Binding Confidence}" Margin="0,0,7,3">
+                                            <TextBlock Style="{StaticResource SignalText}" Text="{Binding ConfidenceLabel}" />
+                                        </Border>
+                                        <TextBlock Text="{Binding FamiliesLabel}" Style="{StaticResource Hint}" Margin="0,4,0,3" />
+                                    </WrapPanel>
+                                    <TextBlock Text="{Binding InstanceLabel}" Style="{StaticResource Hint}" />
+                                    <TextBlock Text="Ubicación" Foreground="{StaticResource Muted}" FontWeight="SemiBold" Margin="0,0,0,5" />
+                                    <TextBox Text="{Binding LocationLabel, Mode=OneWay}" IsReadOnly="True" TextWrapping="Wrap" FontSize="12" AutomationProperties.Name="Ubicación del hallazgo" />
+                                    <WrapPanel Margin="0,7,0,15">
+                                        <Button x:Name="LocationButton" Content="Abrir ubicación" IsEnabled="False" Click="OpenLocation_Click" Margin="0,0,6,4" />
+                                        <Button x:Name="CopyPathButton" Content="Copiar ruta" IsEnabled="False" Click="CopyPath_Click" Margin="0,0,0,4" />
+                                    </WrapPanel>
+                                    <ItemsControl ItemsSource="{Binding Evidence}">
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <Border BorderBrush="{StaticResource Line}" BorderThickness="0,1,0,0" Padding="0,11,0,10">
+                                                    <StackPanel>
+                                                        <TextBlock Text="{Binding DisplayName}" Foreground="{StaticResource Accent}" FontWeight="SemiBold" TextWrapping="Wrap" />
+                                                        <TextBlock Text="{Binding CategoriesLabel}" Style="{StaticResource Hint}" />
+                                                        <TextBlock Text="{Binding StatusLabel}" Style="{StaticResource Hint}" Margin="0,3,0,0" />
+                                                        <TextBlock Text="{Binding RuleId}" FontWeight="SemiBold" TextWrapping="Wrap" Margin="0,3,0,0" />
+                                                        <TextBlock Text="{Binding Description}" Style="{StaticResource Hint}" Margin="0,4,0,6" />
+                                                        <TextBlock Text="{Binding ConfidenceLabel}" FontWeight="SemiBold" />
+                                                        <TextBlock Text="{Binding Limitation}" Style="{StaticResource Hint}" Margin="0,2,0,6" />
+                                                        <TextBlock Text="{Binding ObservationLabel}" Style="{StaticResource Hint}" Margin="0,0,0,4" />
+                                                        <TextBox Text="{Binding Criterion, Mode=OneWay}" IsReadOnly="True" TextWrapping="Wrap" FontFamily="Consolas" FontSize="11"
+                                                                 Padding="7,6" MinHeight="28" AutomationProperties.Name="Criterio de coincidencia" />
+                                                    </StackPanel>
+                                                </Border>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                    <TextBlock Text="La confianza describe la identificación del artefacto. Su presencia no demuestra uso en partida."
+                                               Style="{StaticResource Hint}" FontSize="11" Margin="0,8,0,2" />
+                                </StackPanel>
+                            </ScrollViewer>
+                            <Grid x:Name="InstancesPanel" Grid.Row="1" Visibility="Collapsed">
+                                <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="*" /></Grid.RowDefinitions>
+                                <TextBlock x:Name="InstancesSummary" Style="{StaticResource Hint}" Margin="0,0,0,10" />
+                                <ListBox x:Name="InstanceList" Grid.Row="1" Background="{StaticResource Surface}" BorderThickness="0"
+                                         Foreground="{StaticResource Ink}" AutomationProperties.Name="Instancias de Minecraft"
+                                         ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                                    <ListBox.ItemTemplate>
+                                        <DataTemplate>
+                                            <StackPanel Margin="4,6">
+                                                <TextBlock Text="{Binding Title}" FontWeight="SemiBold" />
+                                                <TextBlock Text="{Binding Versions}" Style="{StaticResource Hint}" />
+                                                <TextBlock Text="{Binding CorrelationLabel}" TextWrapping="Wrap" />
+                                                <TextBlock Text="{Binding JcmdSummary}" TextWrapping="Wrap" />
+                                                <TextBlock Text="{Binding GameDir}" Style="{StaticResource Hint}" />
+                                                <TextBlock Text="{Binding StartupLog}" Style="{StaticResource Hint}" />
+                                            </StackPanel>
+                                        </DataTemplate>
+                                    </ListBox.ItemTemplate>
+                                </ListBox>
+                            </Grid>
+                            <Grid x:Name="WarningsPanel" Grid.Row="1" Visibility="Collapsed">
+                                <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="*" /></Grid.RowDefinitions>
+                                <TextBlock x:Name="WarningsSummary" Style="{StaticResource Hint}" Margin="0,0,0,10" />
+                                <ListBox x:Name="WarningList" Grid.Row="1" Background="{StaticResource Surface}" BorderThickness="0" Foreground="{StaticResource Ink}"
+                                         AutomationProperties.Name="Avisos del análisis" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                                    <ListBox.ItemContainerStyle>
+                                        <Style TargetType="ListBoxItem"><Setter Property="HorizontalContentAlignment" Value="Stretch" /><Setter Property="Padding" Value="0" /></Style>
+                                    </ListBox.ItemContainerStyle>
+                                    <ListBox.ItemTemplate>
+                                        <DataTemplate>
+                                            <Border BorderBrush="{StaticResource Line}" BorderThickness="0,1,0,0" Padding="0,10">
+                                                <StackPanel>
+                                                    <TextBlock Text="{Binding Message}" Foreground="{StaticResource SignalWarningText}" FontWeight="SemiBold" TextWrapping="Wrap" />
+                                                    <TextBlock Text="{Binding Path}" Style="{StaticResource Hint}" FontSize="12" Margin="0,4,0,0" />
+                                                </StackPanel>
+                                            </Border>
+                                        </DataTemplate>
+                                    </ListBox.ItemTemplate>
+                                </ListBox>
+                            </Grid>
+                        </Grid>
+                    </Border>
+                </Grid>
+            </Grid>
+        </Grid>
+        <Border x:Name="ScanBadge" Grid.Row="2" Margin="18,0,18,12" Style="{StaticResource Signal}" Visibility="Collapsed">
+            <TextBlock x:Name="ScanStatus" Style="{StaticResource SignalText}" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" />
+        </Border>
+    </Grid>
+</Window>

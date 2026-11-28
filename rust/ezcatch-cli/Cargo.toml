@@ -1,0 +1,12 @@
+[package]
+name = "ezcatch-cli"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+clap = { version = "4", features = ["derive"] }
+ezcatch-core = { path = "../ezcatch-core" }
+ezcatch-report = { path = "../ezcatch-report" }
+serde_json.workspace = true

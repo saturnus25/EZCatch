@@ -1,0 +1,11 @@
+/target/
+/artifacts/
+/.validation/
+/*.zip
+/informe-prueba-*/
+**/bin/
+**/obj/
+*.user
+*.signed.json
+*.private-key
+__pycache__/

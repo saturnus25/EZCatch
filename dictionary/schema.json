@@ -1,0 +1,239 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "dictionary_version", "published_at", "sources", "coverage", "rules"],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "dictionary_version": { "type": "string", "minLength": 5, "maxLength": 48 },
+    "published_at": { "type": "string", "format": "date-time", "maxLength": 40 },
+    "sources": {
+      "type": "array", "maxItems": 512, "uniqueItems": true,
+      "items": { "$ref": "#/$defs/https" }
+    },
+    "coverage": {
+      "type": "array", "maxItems": 512,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["family", "coverage_status", "source_url", "notes"],
+        "properties": {
+          "family": { "$ref": "#/$defs/name" },
+          "coverage_status": { "enum": ["verified", "partial", "pending"] },
+          "source_url": { "$ref": "#/$defs/https" },
+          "notes": { "$ref": "#/$defs/description" }
+        }
+      }
+    },
+    "module_detection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "prefixes",
+        "suffixes",
+        "context_segments",
+        "exclude_segments",
+        "config_keys",
+        "minimum_classes",
+        "medium_classes",
+        "minimum_references",
+        "entries"
+      ],
+      "properties": {
+        "prefixes": {
+          "type": "array",
+          "maxItems": 16,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-zA-Z]{3,24}$"
+          }
+        },
+        "suffixes": {
+          "type": "array",
+          "maxItems": 16,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-zA-Z]{2,24}$"
+          }
+        },
+        "context_segments": {
+          "type": "array",
+          "maxItems": 32,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-zA-Z_-]{3,40}$"
+          }
+        },
+        "exclude_segments": {
+          "type": "array",
+          "maxItems": 32,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-zA-Z_-]{3,40}$"
+          }
+        },
+        "config_keys": {
+          "type": "array",
+          "maxItems": 32,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-zA-Z_-]{3,40}$"
+          }
+        },
+        "minimum_classes": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 16
+        },
+        "medium_classes": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 16
+        },
+        "minimum_references": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 16
+        },
+        "entries": {
+          "type": "array",
+          "maxItems": 10000,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "name",
+              "categories",
+              "sources",
+              "distinctive",
+              "enabled"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^module-[a-z0-9-]{1,66}$"
+              },
+              "name": {
+                "$ref": "#/$defs/name"
+              },
+              "aliases": {
+                "type": "array",
+                "maxItems": 16,
+                "uniqueItems": true,
+                "items": {
+                  "$ref": "#/$defs/name"
+                }
+              },
+              "categories": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 8,
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9_]{1,31}$"
+                }
+              },
+              "sources": {
+                "type": "array",
+                "maxItems": 12,
+                "uniqueItems": true,
+                "items": {
+                  "$ref": "#/$defs/https"
+                }
+              },
+              "distinctive": {
+                "type": "boolean"
+              },
+              "enabled": {
+                "type": "boolean"
+              }
+            }
+          }
+        }
+      }
+    },
+    "rules": {
+      "type": "array", "maxItems": 512,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["id", "family", "category", "pattern_type", "pattern", "locations", "confidence", "description", "source_url", "verified_at", "enabled"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,79}$" },
+          "family": { "$ref": "#/$defs/name" },
+          "category": { "enum": ["filename", "path", "sha256", "jar_metadata", "jar_content", "log_pattern", "process"] },
+          "pattern_type": { "enum": ["exact", "regex", "word"] },
+          "pattern": { "type": "string", "minLength": 1, "maxLength": 300 },
+          "locations": {
+            "type": "array", "minItems": 1, "maxItems": 11, "uniqueItems": true,
+            "items": { "enum": ["minecraft_root", "minecraft_mods", "minecraft_versions", "minecraft_config", "minecraft_logs", "launcher", "selected", "prefetch", "processes", "user_home", "minecraft_cache"] }
+          },
+          "confidence": { "enum": ["low", "medium", "high", "confirmed"] },
+          "description": { "$ref": "#/$defs/description" },
+          "source_url": { "$ref": "#/$defs/https" },
+          "verified_at": { "type": "string", "format": "date", "maxLength": 10 },
+          "enabled": { "type": "boolean" },
+          "aliases": {
+            "type": "array", "maxItems": 12, "uniqueItems": true,
+            "items": { "$ref": "#/$defs/name" }
+          },
+          "extensions": {
+            "type": "array", "minItems": 1, "maxItems": 12, "uniqueItems": true,
+            "items": { "type": "string", "pattern": "^[a-z0-9]{1,12}(\\.[a-z0-9]{1,12}){0,2}$" }
+          },
+          "jar_field": { "enum": ["name", "class", "package", "mixin_config", "mixin_package", "mixin_plugin", "mixin_class", "manifest", "resource", "entrypoint"] },
+          "log_context": { "enum": ["fabric_mod_list", "quilt_mod_list"] },
+          "required_children": {
+            "type": "array", "minItems": 1, "maxItems": 8, "uniqueItems": true,
+            "items": {
+              "type": "object", "additionalProperties": false,
+              "required": ["name", "kind"],
+              "properties": {
+                "name": { "type": "string", "pattern": "^[a-zA-Z0-9_][a-zA-Z0-9_.-]{0,79}$" },
+                "kind": { "enum": ["file", "directory"] }
+              }
+            }
+          },
+          "release_tag": { "$ref": "#/$defs/name" },
+          "artifact_name": { "$ref": "#/$defs/name" }
+        },
+        "allOf": [
+          {
+            "if": { "properties": { "category": { "const": "sha256" } } },
+            "then": {
+              "required": ["release_tag", "artifact_name"],
+              "properties": {
+                "pattern_type": { "const": "exact" },
+                "pattern": { "pattern": "^[0-9a-fA-F]{64}$" }
+              }
+            }
+          },
+          {
+            "if": { "properties": { "category": { "const": "jar_content" } } },
+            "then": { "required": ["jar_field"] },
+            "else": { "not": { "required": ["jar_field"] } }
+          },
+          {
+            "if": { "properties": { "category": { "const": "jar_metadata" } } },
+            "then": {
+              "properties": {
+                "pattern_type": { "const": "exact" },
+                "pattern": { "pattern": "^(fabric|quilt|forge|neoforge):[a-z0-9][a-z0-9_-]{1,127}$" }
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "$defs": {
+    "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+    "description": { "type": "string", "minLength": 1, "maxLength": 1000 },
+    "https": { "type": "string", "format": "uri", "pattern": "^https://", "maxLength": 1500 }
+  }
+}

@@ -1,0 +1,3327 @@
+{
+  "schema_version": 1,
+  "dictionary_version": "0.5.0",
+  "published_at": "2026-11-28T00:00:00Z",
+  "sources": [
+    "https://github.com/MeteorDevelopment/meteor-client/blob/4f662b0470469f83ac1724fa7d52a4a121343fc2/src/main/resources/fabric.mod.json",
+    "https://github.com/Wurst-Imperium/Wurst7/blob/fc51a4ddf9fcac4d611623416b4d0823c70e5759/src/main/resources/fabric.mod.json",
+    "https://github.com/MeteorDevelopment/meteor-client/blob/4f662b0470469f83ac1724fa7d52a4a121343fc2/src/main/java/meteordevelopment/meteorclient/MeteorClient.java",
+    "https://github.com/MeteorDevelopment/meteor-client/blob/4f662b0470469f83ac1724fa7d52a4a121343fc2/src/main/resources/meteor-client.mixins.json",
+    "https://github.com/CCBlueX/LiquidBounce/blob/fcbd131fe5a86aa31cb999a75abf563b4c35bf7e/src/main/resources/fabric.mod.json",
+    "https://github.com/BleachDev/BleachHack/blob/05974f7ee4328443e383f710625e3b6fd75fa973/src/main/resources/fabric.mod.json",
+    "https://github.com/Pan4ur/ThunderHack-Recode/blob/c85b8292832a77fedf0d2bf8670b652e22a793e4/src/main/resources/fabric.mod.json",
+    "https://github.com/Zgoly/Meteorist/blob/411009cb1945f2d6c91814c09b5c7a64b237f569/src/main/resources/fabric.mod.json",
+    "https://github.com/Nekiplay/MeteorPlus/blob/517dc032b5bfebf6ead8daabd37dd3be7c2b2308/src/main/resources/fabric.mod.json",
+    "https://github.com/AntiCope/meteor-rejects/blob/6a56030ca7481daf9655ca67d3c0750b9fdf1f8b/src/main/resources/fabric.mod.json",
+    "https://github.com/etianl/Trouser-Streak/blob/fc906fa3405ef1e65d4aea3ca2f7e42531871282/src/main/resources/fabric.mod.json",
+    "https://boze.dev/documentation/install/fabric-mod",
+    "https://docs.mioclient.me/configs/",
+    "https://www.futureclient.net/forum/announcements.php?aid=8",
+    "https://rusherhack.org/changelog.html",
+    "https://www.vape.gg/",
+    "https://docs.mioclient.me/installation/",
+    "https://github.com/RusherDevelopment/rusherhack-issues/issues/2072",
+    "https://github.com/BleachDev/BleachHack/releases/tag/1.2.6",
+    "https://github.com/FabricMC/fabric-loader/blob/master/src/main/java/net/fabricmc/loader/impl/FabricLoaderImpl.java",
+    "https://github.com/MeteorDevelopment/meteor-client/wiki/Installation",
+    "https://github.com/CCBlueX/LiquidBounce/releases",
+    "https://github.com/Wurst-Imperium/Wurst7/blob/master/README.md",
+    "https://github.com/Nekiplay/MeteorPlus/releases",
+    "https://meteorist.pages.dev/",
+    "https://github.com/AntiCope/orion/blob/63f481a48c1fe461e0560fcb7fa2e8d5ed54de30/src/main/resources/fabric.mod.json",
+    "https://github.com/KassuK1/BlackOut/blob/fd813e1356eb98eefa9707a40c8e47707bae1ba6/src/main/resources/fabric.mod.json",
+    "https://github.com/lambda-client/lambda/blob/1.21.11/gradle.properties",
+    "https://github.com/kami-blue/client/blob/55008ea0ad1a9c691ebd19d3bbeee0eddf0ba823/src/main/resources/mcmod.info",
+    "https://github.com/3arthqu4ke/3arthh4ck/blob/0410a0a04c5c2964a041097e273fde917dc38c54/src/main/resources/mcmod.info",
+    "https://github.com/ionar2/salhack/blob/1c979f2415f503fe954e13cf76594b353f5199f3/src/main/resources/mcmod.info"
+  ],
+  "coverage": [
+    {
+      "family": "Meteor Client",
+      "coverage_status": "verified",
+      "source_url": "https://github.com/MeteorDevelopment/meteor-client/blob/4f662b0470469f83ac1724fa7d52a4a121343fc2/src/main/resources/fabric.mod.json",
+      "notes": "Cliente base de Fabric."
+    },
+    {
+      "family": "Wurst",
+      "coverage_status": "verified",
+      "source_url": "https://github.com/Wurst-Imperium/Wurst7/blob/fc51a4ddf9fcac4d611623416b4d0823c70e5759/src/main/resources/fabric.mod.json",
+      "notes": "Rama Wurst7 para Fabric."
+    },
+    {
+      "family": "LiquidBounce",
+      "coverage_status": "verified",
+      "source_url": "https://github.com/CCBlueX/LiquidBounce/blob/fcbd131fe5a86aa31cb999a75abf563b4c35bf7e/src/main/resources/fabric.mod.json",
+      "notes": "Fabric Nextgen. La versión Legacy requiere reglas propias."
+    },
+    {
+      "family": "BleachHack",
+      "coverage_status": "verified",
+      "source_url": "https://github.com/BleachDev/BleachHack/blob/05974f7ee4328443e383f710625e3b6fd75fa973/src/main/resources/fabric.mod.json",
+      "notes": "Identidad Fabric y cuatro JAR de la release pública 1.2.6."
+    },
+    {
+      "family": "ThunderHack Recode",
+      "coverage_status": "verified",
+      "source_url": "https://github.com/Pan4ur/ThunderHack-Recode/blob/c85b8292832a77fedf0d2bf8670b652e22a793e4/src/main/resources/fabric.mod.json",
+      "notes": "Edición Recode para Fabric."
+    },
+    {
+      "family": "Meteorist",
+      "coverage_status": "verified",
+      "source_url": "https://github.com/Zgoly/Meteorist/blob/411009cb1945f2d6c91814c09b5c7a64b237f569/src/main/resources/fabric.mod.json",
+      "notes": "Complemento de Meteor Client."
+    },
+    {
+      "family": "Meteor Plus",
+      "coverage_status": "verified",
+      "source_url": "https://github.com/Nekiplay/MeteorPlus/blob/517dc032b5bfebf6ead8daabd37dd3be7c2b2308/src/main/resources/fabric.mod.json",
+      "notes": "Complemento de Meteor Client. Firma corroborada en el repositorio original."
+    },
+    {
+      "family": "Meteor Rejects",
+      "coverage_status": "verified",
+      "source_url": "https://github.com/AntiCope/meteor-rejects/blob/6a56030ca7481daf9655ca67d3c0750b9fdf1f8b/src/main/resources/fabric.mod.json",
+      "notes": "Complemento de Meteor Client."
+    },
+    {
+      "family": "Trouser Streak",
+      "coverage_status": "verified",
+      "source_url": "https://github.com/etianl/Trouser-Streak/blob/fc906fa3405ef1e65d4aea3ca2f7e42531871282/src/main/resources/fabric.mod.json",
+      "notes": "Complemento de Meteor Client. El ID interno difiere del nombre comercial."
+    },
+    {
+      "family": "Boze",
+      "coverage_status": "partial",
+      "source_url": "https://boze.dev/documentation/install/fabric-mod",
+      "notes": "Loader documentado para Fabric. Binarios privados, descargas internas y variantes antiguas pendientes."
+    },
+    {
+      "family": "Mio",
+      "coverage_status": "partial",
+      "source_url": "https://docs.mioclient.me/configs/",
+      "notes": "Presets e instalador documentados. Identidad del binario privado pendiente."
+    },
+    {
+      "family": "Future",
+      "coverage_status": "partial",
+      "source_url": "https://www.futureclient.net/forum/announcements.php?aid=8",
+      "notes": "Ruta de configuración publicada en el foro oficial. Variantes recientes y binarios privados pendientes."
+    },
+    {
+      "family": "RusherHack",
+      "coverage_status": "partial",
+      "source_url": "https://rusherhack.org/changelog.html",
+      "notes": "Ruta de plugins documentada. Identificador y nombre del loader corroborados por un reporte público en el repositorio del proveedor."
+    },
+    {
+      "family": "Vape",
+      "coverage_status": "pending",
+      "source_url": "https://www.vape.gg/",
+      "notes": "Familia identificada en su sitio oficial. Pendiente de señales precisas, verificables y acotadas."
+    },
+    {
+      "family": "Orion",
+      "coverage_status": "verified",
+      "source_url": "https://github.com/AntiCope/orion/blob/63f481a48c1fe461e0560fcb7fa2e8d5ed54de30/src/main/resources/fabric.mod.json",
+      "notes": "Complemento de Meteor para Fabric. Su identificador corto tiene confianza baja."
+    },
+    {
+      "family": "BlackOut",
+      "coverage_status": "verified",
+      "source_url": "https://github.com/KassuK1/BlackOut/blob/fd813e1356eb98eefa9707a40c8e47707bae1ba6/src/main/resources/fabric.mod.json",
+      "notes": "Complemento de Meteor para Fabric."
+    },
+    {
+      "family": "Lambda",
+      "coverage_status": "verified",
+      "source_url": "https://github.com/lambda-client/lambda/blob/1.21.11/gradle.properties",
+      "notes": "Edición Fabric comprobada. Las ramas Legacy requieren sus propias fuentes."
+    },
+    {
+      "family": "KAMI Blue",
+      "coverage_status": "verified",
+      "source_url": "https://github.com/kami-blue/client/blob/55008ea0ad1a9c691ebd19d3bbeee0eddf0ba823/src/main/resources/mcmod.info",
+      "notes": "Identificador en metadatos Forge clásicos."
+    },
+    {
+      "family": "3arthh4ck",
+      "coverage_status": "verified",
+      "source_url": "https://github.com/3arthqu4ke/3arthh4ck/blob/0410a0a04c5c2964a041097e273fde917dc38c54/src/main/resources/mcmod.info",
+      "notes": "Proyecto clásico de Forge bajo el identificador earthhack."
+    },
+    {
+      "family": "SalHack",
+      "coverage_status": "verified",
+      "source_url": "https://github.com/ionar2/salhack/blob/1c979f2415f503fe954e13cf76594b353f5199f3/src/main/resources/mcmod.info",
+      "notes": "Identificador principal del proyecto en sus metadatos Forge clásicos."
+    }
+  ],
+  "rules": [
+    {
+      "id": "meteor-client-fabric-id",
+      "family": "Meteor Client",
+      "category": "jar_metadata",
+      "pattern_type": "exact",
+      "pattern": "fabric:meteor-client",
+      "locations": [
+        "minecraft_mods",
+        "minecraft_versions",
+        "minecraft_cache",
+        "selected"
+      ],
+      "confidence": "medium",
+      "description": "Identificador meteor-client en los metadatos de un mod Fabric.",
+      "source_url": "https://github.com/MeteorDevelopment/meteor-client/blob/4f662b0470469f83ac1724fa7d52a4a121343fc2/src/main/resources/fabric.mod.json",
+      "verified_at": "2026-11-23",
+      "enabled": true
+    },
+    {
+      "id": "meteor-client-fabric-log",
+      "family": "Meteor Client",
+      "category": "log_pattern",
+      "pattern_type": "regex",
+      "pattern": "^\\t- meteor-client [A-Za-z0-9][A-Za-z0-9+.~_-]{0,95}$",
+      "locations": [
+        "minecraft_logs"
+      ],
+      "confidence": "low",
+      "description": "Entrada de meteor-client en la lista de mods de Fabric Loader.",
+      "source_url": "https://github.com/MeteorDevelopment/meteor-client/blob/4f662b0470469f83ac1724fa7d52a4a121343fc2/src/main/resources/fabric.mod.json",
+      "verified_at": "2026-11-23",
+      "enabled": true,
+      "log_context": "fabric_mod_list"
+    },
+    {
+      "id": "wurst-fabric-id",
+      "family": "Wurst",
+      "category": "jar_metadata",
+      "pattern_type": "exact",
+      "pattern": "fabric:wurst",
+      "locations": [
+        "minecraft_mods",
+        "minecraft_versions",
+        "minecraft_cache",
+        "selected"
+      ],
+      "confidence": "medium",
+      "description": "Identificador wurst en los metadatos de un mod Fabric.",
+      "source_url": "https://github.com/Wurst-Imperium/Wurst7/blob/fc51a4ddf9fcac4d611623416b4d0823c70e5759/src/main/resources/fabric.mod.json",
+      "verified_at": "2026-11-23",
+      "enabled": true
+    },
+    {
+      "id": "wurst-fabric-log",
+      "family": "Wurst",
+      "category": "log_pattern",
+      "pattern_type": "regex",
+      "pattern": "^\\t- wurst [A-Za-z0-9][A-Za-z0-9+.~_-]{0,95}$",
+      "locations": [
+        "minecraft_logs"
+      ],
+      "confidence": "low",
+      "description": "Entrada de wurst en la lista de mods de Fabric Loader.",
+      "source_url": "https://github.com/Wurst-Imperium/Wurst7/blob/fc51a4ddf9fcac4d611623416b4d0823c70e5759/src/main/resources/fabric.mod.json",
+      "verified_at": "2026-11-23",
+      "enabled": true,
+      "log_context": "fabric_mod_list"
+    },
+    {
+      "id": "liquidbounce-fabric-id",
+      "family": "LiquidBounce",
+      "category": "jar_metadata",
+      "pattern_type": "exact",
+      "pattern": "fabric:liquidbounce",
+      "locations": [
+        "minecraft_mods",
+        "minecraft_versions",
+        "minecraft_cache",
+        "selected"
+      ],
+      "confidence": "medium",
+      "description": "Identificador liquidbounce en los metadatos de un mod Fabric.",
+      "source_url": "https://github.com/CCBlueX/LiquidBounce/blob/fcbd131fe5a86aa31cb999a75abf563b4c35bf7e/src/main/resources/fabric.mod.json",
+      "verified_at": "2026-11-23",
+      "enabled": true
+    },
+    {
+      "id": "liquidbounce-fabric-log",
+      "family": "LiquidBounce",
+      "category": "log_pattern",
+      "pattern_type": "regex",
+      "pattern": "^\\t- liquidbounce [A-Za-z0-9][A-Za-z0-9+.~_-]{0,95}$",
+      "locations": [
+        "minecraft_logs"
+      ],
+      "confidence": "low",
+      "description": "Entrada de liquidbounce en la lista de mods de Fabric Loader.",
+      "source_url": "https://github.com/CCBlueX/LiquidBounce/blob/fcbd131fe5a86aa31cb999a75abf563b4c35bf7e/src/main/resources/fabric.mod.json",
+      "verified_at": "2026-11-23",
+      "enabled": true,
+      "log_context": "fabric_mod_list"
+    },
+    {
+      "id": "bleachhack-fabric-id",
+      "family": "BleachHack",
+      "category": "jar_metadata",
+      "pattern_type": "exact",
+      "pattern": "fabric:bleachhack",
+      "locations": [
+        "minecraft_mods",
+        "minecraft_versions",
+        "minecraft_cache",
+        "selected"
+      ],
+      "confidence": "medium",
+      "description": "Identificador bleachhack en los metadatos de un mod Fabric.",
+      "source_url": "https://github.com/BleachDev/BleachHack/blob/05974f7ee4328443e383f710625e3b6fd75fa973/src/main/resources/fabric.mod.json",
+      "verified_at": "2026-11-23",
+      "enabled": true
+    },
+    {
+      "id": "bleachhack-fabric-log",
+      "family": "BleachHack",
+      "category": "log_pattern",
+      "pattern_type": "regex",
+      "pattern": "^\\t- bleachhack [A-Za-z0-9][A-Za-z0-9+.~_-]{0,95}$",
+      "locations": [
+        "minecraft_logs"
+      ],
+      "confidence": "low",
+      "description": "Entrada de bleachhack en la lista de mods de Fabric Loader.",
+      "source_url": "https://github.com/BleachDev/BleachHack/blob/05974f7ee4328443e383f710625e3b6fd75fa973/src/main/resources/fabric.mod.json",
+      "verified_at": "2026-11-23",
+      "enabled": true,
+      "log_context": "fabric_mod_list"
+    },
+    {
+      "id": "thunderhack-fabric-id",
+      "family": "ThunderHack Recode",
+      "category": "jar_metadata",
+      "pattern_type": "exact",
+      "pattern": "fabric:thunderhack",
+      "locations": [
+        "minecraft_mods",
+        "minecraft_versions",
+        "minecraft_cache",
+        "selected"
+      ],
+      "confidence": "medium",
+      "description": "Identificador thunderhack en los metadatos de un mod Fabric.",
+      "source_url": "https://github.com/Pan4ur/ThunderHack-Recode/blob/c85b8292832a77fedf0d2bf8670b652e22a793e4/src/main/resources/fabric.mod.json",
+      "verified_at": "2026-11-23",
+      "enabled": true
+    },
+    {
+      "id": "thunderhack-fabric-log",
+      "family": "ThunderHack Recode",
+      "category": "log_pattern",
+      "pattern_type": "regex",
+      "pattern": "^\\t- thunderhack [A-Za-z0-9][A-Za-z0-9+.~_-]{0,95}$",
+      "locations": [
+        "minecraft_logs"
+      ],
+      "confidence": "low",
+      "description": "Entrada de thunderhack en la lista de mods de Fabric Loader.",
+      "source_url": "https://github.com/Pan4ur/ThunderHack-Recode/blob/c85b8292832a77fedf0d2bf8670b652e22a793e4/src/main/resources/fabric.mod.json",
+      "verified_at": "2026-11-23",
+      "enabled": true,
+      "log_context": "fabric_mod_list"
+    },
+    {
+      "id": "meteorist-fabric-id",
+      "family": "Meteorist",
+      "category": "jar_metadata",
+      "pattern_type": "exact",
+      "pattern": "fabric:meteorist",
+      "locations": [
+        "minecraft_mods",
+        "minecraft_versions",
+        "minecraft_cache",
+        "selected"
+      ],
+      "confidence": "medium",
+      "description": "Identificador meteorist en los metadatos de un mod Fabric.",
+      "source_url": "https://github.com/Zgoly/Meteorist/blob/411009cb1945f2d6c91814c09b5c7a64b237f569/src/main/resources/fabric.mod.json",
+      "verified_at": "2026-11-23",
+      "enabled": true
+    },
+    {
+      "id": "meteorist-fabric-log",
+      "family": "Meteorist",
+      "category": "log_pattern",
+      "pattern_type": "regex",
+      "pattern": "^\\t- meteorist [A-Za-z0-9][A-Za-z0-9+.~_-]{0,95}$",
+      "locations": [
+        "minecraft_logs"
+      ],
+      "confidence": "low",
+      "description": "Entrada de meteorist en la lista de mods de Fabric Loader.",
+      "source_url": "https://github.com/Zgoly/Meteorist/blob/411009cb1945f2d6c91814c09b5c7a64b237f569/src/main/resources/fabric.mod.json",
+      "verified_at": "2026-11-23",
+      "enabled": true,
+      "log_context": "fabric_mod_list"
+    },
+    {
+      "id": "meteorplus-fabric-id",
+      "family": "Meteor Plus",
+      "category": "jar_metadata",
+      "pattern_type": "exact",
+      "pattern": "fabric:meteorplus",
+      "locations": [
+        "minecraft_mods",
+        "minecraft_versions",
+        "minecraft_cache",
+        "selected"
+      ],
+      "confidence": "medium",
+      "description": "Identificador meteorplus en los metadatos de un mod Fabric.",
+      "source_url": "https://github.com/Nekiplay/MeteorPlus/blob/517dc032b5bfebf6ead8daabd37dd3be7c2b2308/src/main/resources/fabric.mod.json",
+      "verified_at": "2026-11-23",
+      "enabled": true
+    },
+    {
+      "id": "meteorplus-fabric-log",
+      "family": "Meteor Plus",
+      "category": "log_pattern",
+      "pattern_type": "regex",
+      "pattern": "^\\t- meteorplus [A-Za-z0-9][A-Za-z0-9+.~_-]{0,95}$",
+      "locations": [
+        "minecraft_logs"
+      ],
+      "confidence": "low",
+      "description": "Entrada de meteorplus en la lista de mods de Fabric Loader.",
+      "source_url": "https://github.com/Nekiplay/MeteorPlus/blob/517dc032b5bfebf6ead8daabd37dd3be7c2b2308/src/main/resources/fabric.mod.json",
+      "verified_at": "2026-11-23",
+      "enabled": true,
+      "log_context": "fabric_mod_list"
+    },
+    {
+      "id": "meteor-rejects-fabric-id",
+      "family": "Meteor Rejects",
+      "category": "jar_metadata",
+      "pattern_type": "exact",
+      "pattern": "fabric:meteor-rejects",
+      "locations": [
+        "minecraft_mods",
+        "minecraft_versions",
+        "minecraft_cache",
+        "selected"
+      ],
+      "confidence": "medium",
+      "description": "Identificador meteor-rejects en los metadatos de un mod Fabric.",
+      "source_url": "https://github.com/AntiCope/meteor-rejects/blob/6a56030ca7481daf9655ca67d3c0750b9fdf1f8b/src/main/resources/fabric.mod.json",
+      "verified_at": "2026-11-23",
+      "enabled": true
+    },
+    {
+      "id": "meteor-rejects-fabric-log",
+      "family": "Meteor Rejects",
+      "category": "log_pattern",
+      "pattern_type": "regex",
+      "pattern": "^\\t- meteor-rejects [A-Za-z0-9][A-Za-z0-9+.~_-]{0,95}$",
+      "locations": [
+        "minecraft_logs"
+      ],
+      "confidence": "low",
+      "description": "Entrada de meteor-rejects en la lista de mods de Fabric Loader.",
+      "source_url": "https://github.com/AntiCope/meteor-rejects/blob/6a56030ca7481daf9655ca67d3c0750b9fdf1f8b/src/main/resources/fabric.mod.json",
+      "verified_at": "2026-11-23",
+      "enabled": true,
+      "log_context": "fabric_mod_list"
+    },
+    {
+      "id": "streak-addon-fabric-id",
+      "family": "Trouser Streak",
+      "category": "jar_metadata",
+      "pattern_type": "exact",
+      "pattern": "fabric:streak-addon",
+      "locations": [
+        "minecraft_mods",
+        "minecraft_versions",
+        "minecraft_cache",
+        "selected"
+      ],
+      "confidence": "medium",
+      "description": "Identificador streak-addon en los metadatos de un mod Fabric.",
+      "source_url": "https://github.com/etianl/Trouser-Streak/blob/fc906fa3405ef1e65d4aea3ca2f7e42531871282/src/main/resources/fabric.mod.json",
+      "verified_at": "2026-11-23",
+      "enabled": true
+    },
+    {
+      "id": "streak-addon-fabric-log",
+      "family": "Trouser Streak",
+      "category": "log_pattern",
+      "pattern_type": "regex",
+      "pattern": "^\\t- streak-addon [A-Za-z0-9][A-Za-z0-9+.~_-]{0,95}$",
+      "locations": [
+        "minecraft_logs"
+      ],
+      "confidence": "low",
+      "description": "Entrada de streak-addon en la lista de mods de Fabric Loader.",
+      "source_url": "https://github.com/etianl/Trouser-Streak/blob/fc906fa3405ef1e65d4aea3ca2f7e42531871282/src/main/resources/fabric.mod.json",
+      "verified_at": "2026-11-23",
+      "enabled": true,
+      "log_context": "fabric_mod_list"
+    },
+    {
+      "id": "boze-loader-name",
+      "family": "Boze",
+      "category": "filename",
+      "pattern_type": "regex",
+      "pattern": "^(?i:boze-loader(?:-[0-9][a-z0-9.+_-]{0,40})?\\.jar(?:\\.disabled)?)$",
+      "locations": [
+        "minecraft_mods",
+        "selected"
+      ],
+      "confidence": "medium",
+      "description": "Nombre base del loader publicado por Boze para mods de Fabric.",
+      "source_url": "https://boze.dev/documentation/install/fabric-mod",
+      "verified_at": "2026-11-23",
+      "enabled": true
+    },
+    {
+      "id": "mio-config-presets",
+      "family": "Mio",
+      "category": "path",
+      "pattern_type": "exact",
+      "pattern": "mio-fabric",
+      "locations": [
+        "minecraft_root"
+      ],
+      "confidence": "medium",
+      "description": "Carpeta de configuración de Mio con el subdirectorio de presets documentado.",
+      "source_url": "https://docs.mioclient.me/configs/",
+      "verified_at": "2026-11-23",
+      "enabled": true,
+      "required_children": [
+        {
+          "name": "presets",
+          "kind": "directory"
+        }
+      ]
+    },
+    {
+      "id": "mio-installer-name",
+      "family": "Mio",
+      "category": "filename",
+      "pattern_type": "exact",
+      "pattern": "MioInstaller.jar",
+      "locations": [
+        "minecraft_mods",
+        "launcher",
+        "selected"
+      ],
+      "confidence": "low",
+      "description": "Nombre del instalador documentado por Mio.",
+      "source_url": "https://docs.mioclient.me/installation/",
+      "verified_at": "2026-11-23",
+      "enabled": true
+    },
+    {
+      "id": "future-user-config",
+      "family": "Future",
+      "category": "path",
+      "pattern_type": "exact",
+      "pattern": "future",
+      "locations": [
+        "user_home",
+        "selected"
+      ],
+      "confidence": "medium",
+      "description": "Carpeta Future con el archivo de configuración citado en el foro oficial.",
+      "source_url": "https://www.futureclient.net/forum/announcements.php?aid=8",
+      "verified_at": "2026-11-23",
+      "enabled": true,
+      "required_children": [
+        {
+          "name": "command_prefix.txt",
+          "kind": "file"
+        }
+      ]
+    },
+    {
+      "id": "rusherhack-fabric-id",
+      "family": "RusherHack",
+      "category": "jar_metadata",
+      "pattern_type": "exact",
+      "pattern": "fabric:rusherhack",
+      "locations": [
+        "minecraft_mods",
+        "minecraft_versions",
+        "minecraft_cache",
+        "selected"
+      ],
+      "confidence": "medium",
+      "description": "Identificador rusherhack en los metadatos de un mod Fabric.",
+      "source_url": "https://github.com/RusherDevelopment/rusherhack-issues/issues/2072",
+      "verified_at": "2026-11-23",
+      "enabled": true
+    },
+    {
+      "id": "rusherhack-fabric-log",
+      "family": "RusherHack",
+      "category": "log_pattern",
+      "pattern_type": "regex",
+      "pattern": "^\\t- rusherhack [A-Za-z0-9][A-Za-z0-9+.~_-]{0,95}$",
+      "locations": [
+        "minecraft_logs"
+      ],
+      "confidence": "low",
+      "description": "Entrada de rusherhack en la lista de mods de Fabric Loader.",
+      "source_url": "https://github.com/RusherDevelopment/rusherhack-issues/issues/2072",
+      "verified_at": "2026-11-23",
+      "enabled": true,
+      "log_context": "fabric_mod_list"
+    },
+    {
+      "id": "rusherhack-loader-name",
+      "family": "RusherHack",
+      "category": "filename",
+      "pattern_type": "exact",
+      "pattern": "rusherhack-loader.jar",
+      "locations": [
+        "minecraft_mods",
+        "selected"
+      ],
+      "confidence": "medium",
+      "description": "Nombre del loader observado en el informe de inicio reproducible del repositorio del proveedor.",
+      "source_url": "https://github.com/RusherDevelopment/rusherhack-issues/issues/2072",
+      "verified_at": "2026-11-23",
+      "enabled": true
+    },
+    {
+      "id": "rusherhack-plugins-path",
+      "family": "RusherHack",
+      "category": "path",
+      "pattern_type": "exact",
+      "pattern": "rusherhack",
+      "locations": [
+        "minecraft_root"
+      ],
+      "confidence": "medium",
+      "description": "Carpeta de RusherHack con subdirectorio de plugins documentado.",
+      "source_url": "https://rusherhack.org/changelog.html",
+      "verified_at": "2026-11-23",
+      "enabled": true,
+      "required_children": [
+        {
+          "name": "plugins",
+          "kind": "directory"
+        }
+      ]
+    },
+    {
+      "id": "bleachhack-126-sha-1-17-1",
+      "family": "BleachHack",
+      "category": "sha256",
+      "pattern_type": "exact",
+      "pattern": "d1b46d449915ecdb5d41c0bbb18714ba1facb495d7de0459d8f7487121a67fe6",
+      "locations": [
+        "minecraft_mods",
+        "minecraft_versions",
+        "minecraft_cache",
+        "selected"
+      ],
+      "confidence": "confirmed",
+      "description": "SHA-256 de un JAR oficial descargado y comprobado en metadatos, sin ejecución.",
+      "source_url": "https://github.com/BleachDev/BleachHack/releases/tag/1.2.6",
+      "verified_at": "2026-11-23",
+      "enabled": true,
+      "release_tag": "1.2.6",
+      "artifact_name": "bleachhack-1.17.1.jar"
+    },
+    {
+      "id": "bleachhack-126-sha-1-18-2",
+      "family": "BleachHack",
+      "category": "sha256",
+      "pattern_type": "exact",
+      "pattern": "45b1669a4422e35a3badaed31c8e15a496684c21e32758611f3c6feeac684354",
+      "locations": [
+        "minecraft_mods",
+        "minecraft_versions",
+        "minecraft_cache",
+        "selected"
+      ],
+      "confidence": "confirmed",
+      "description": "SHA-256 de un JAR oficial descargado y comprobado en metadatos, sin ejecución.",
+      "source_url": "https://github.com/BleachDev/BleachHack/releases/tag/1.2.6",
+      "verified_at": "2026-11-23",
+      "enabled": true,
+      "release_tag": "1.2.6",
+      "artifact_name": "bleachhack-1.18.2.jar"
+    },
+    {
+      "id": "bleachhack-126-sha-1-19-1",
+      "family": "BleachHack",
+      "category": "sha256",
+      "pattern_type": "exact",
+      "pattern": "effe59186121bb283e7953ad0cec2ddcea4ba803f398c97ae1973b8a305621ad",
+      "locations": [
+        "minecraft_mods",
+        "minecraft_versions",
+        "minecraft_cache",
+        "selected"
+      ],
+      "confidence": "confirmed",
+      "description": "SHA-256 de un JAR oficial descargado y comprobado en metadatos, sin ejecución.",
+      "source_url": "https://github.com/BleachDev/BleachHack/releases/tag/1.2.6",
+      "verified_at": "2026-11-23",
+      "enabled": true,
+      "release_tag": "1.2.6",
+      "artifact_name": "bleachhack-1.19.1.jar"
+    },
+    {
+      "id": "bleachhack-126-sha-1-19-3",
+      "family": "BleachHack",
+      "category": "sha256",
+      "pattern_type": "exact",
+      "pattern": "bffbdfb0f6e1e8e3eeeefb1a9d4d54e435606285a0d249ac39e56310769661a7",
+      "locations": [
+        "minecraft_mods",
+        "minecraft_versions",
+        "minecraft_cache",
+        "selected"
+      ],
+      "confidence": "confirmed",
+      "description": "SHA-256 de un JAR oficial descargado y comprobado en metadatos, sin ejecución.",
+      "source_url": "https://github.com/BleachDev/BleachHack/releases/tag/1.2.6",
+      "verified_at": "2026-11-23",
+      "enabled": true,
+      "release_tag": "1.2.6",
+      "artifact_name": "bleachhack-1.19.3.jar"
+    },
+    {
+      "id": "meteor-client-filename-word",
+      "family": "Meteor Client",
+      "category": "filename",
+      "pattern_type": "word",
+      "pattern": "meteor-client",
+      "locations": [
+        "minecraft_mods",
+        "minecraft_cache",
+        "selected"
+      ],
+      "extensions": [
+        "jar",
+        "jar.disabled"
+      ],
+      "confidence": "low",
+      "description": "Nombre de Meteor Client delimitado dentro del nombre de un JAR en el ámbito de mods.",
+      "source_url": "https://github.com/MeteorDevelopment/meteor-client/wiki/Installation",
+      "verified_at": "2026-11-23",
+      "enabled": true
+    },
+    {
+      "id": "liquidbounce-filename-word",
+      "family": "LiquidBounce",
+      "category": "filename",
+      "pattern_type": "word",
+      "pattern": "liquidbounce",
+      "locations": [
+        "minecraft_mods",
+        "minecraft_cache",
+        "selected"
+      ],
+      "extensions": [
+        "jar",
+        "jar.disabled"
+      ],
+      "confidence": "low",
+      "description": "Nombre de LiquidBounce delimitado dentro del nombre de un JAR en el ámbito de mods.",
+      "source_url": "https://github.com/CCBlueX/LiquidBounce/releases",
+      "verified_at": "2026-11-23",
+      "enabled": true
+    },
+    {
+      "id": "wurst-filename-word",
+      "family": "Wurst",
+      "category": "filename",
+      "pattern_type": "word",
+      "pattern": "wurst",
+      "locations": [
+        "minecraft_mods",
+        "minecraft_cache",
+        "selected"
+      ],
+      "extensions": [
+        "jar",
+        "jar.disabled"
+      ],
+      "confidence": "low",
+      "description": "Nombre de Wurst delimitado dentro del nombre de un JAR en el ámbito de mods.",
+      "source_url": "https://github.com/Wurst-Imperium/Wurst7/blob/master/README.md",
+      "verified_at": "2026-11-23",
+      "enabled": true
+    },
+    {
+      "id": "meteorplus-filename-word",
+      "family": "Meteor Plus",
+      "category": "filename",
+      "pattern_type": "word",
+      "pattern": "meteorplus",
+      "locations": [
+        "minecraft_mods",
+        "minecraft_cache",
+        "selected"
+      ],
+      "extensions": [
+        "jar",
+        "jar.disabled"
+      ],
+      "confidence": "low",
+      "description": "Nombre de MeteorPlus delimitado dentro del nombre de un JAR en el ámbito de mods.",
+      "source_url": "https://github.com/Nekiplay/MeteorPlus/releases",
+      "verified_at": "2026-11-23",
+      "enabled": true
+    },
+    {
+      "id": "bleachhack-filename-version",
+      "family": "BleachHack",
+      "category": "filename",
+      "pattern_type": "regex",
+      "pattern": "^(?i:bleachhack-1\\.(?:17|18|19|20)(?:\\.[0-9]{1,2})?\\.jar(?:\\.disabled)?)$",
+      "locations": [
+        "minecraft_mods",
+        "minecraft_cache",
+        "selected"
+      ],
+      "extensions": [
+        "jar",
+        "jar.disabled"
+      ],
+      "confidence": "medium",
+      "description": "Formato de nombre de los JAR de BleachHack de la release 1.2.6.",
+      "source_url": "https://github.com/BleachDev/BleachHack/releases/tag/1.2.6",
+      "verified_at": "2026-11-23",
+      "enabled": true
+    },
+    {
+      "id": "meteorist-filename-version",
+      "family": "Meteorist",
+      "category": "filename",
+      "pattern_type": "regex",
+      "pattern": "^(?i:meteorist-[0-9]{1,2}\\.[0-9]{1,2}(?:\\.[0-9]{1,2})?-[0-9]{1,5}\\.jar(?:\\.disabled)?)$",
+      "locations": [
+        "minecraft_mods",
+        "minecraft_cache",
+        "selected"
+      ],
+      "extensions": [
+        "jar",
+        "jar.disabled"
+      ],
+      "confidence": "medium",
+      "description": "Formato de archivo documentado por el mantenedor de Meteorist.",
+      "source_url": "https://meteorist.pages.dev/",
+      "verified_at": "2026-11-23",
+      "enabled": true
+    },
+    {
+      "id": "orion-fabric-id",
+      "family": "Orion",
+      "category": "jar_metadata",
+      "pattern_type": "exact",
+      "pattern": "fabric:orion",
+      "locations": [
+        "minecraft_mods",
+        "minecraft_versions",
+        "minecraft_cache",
+        "selected"
+      ],
+      "confidence": "low",
+      "description": "Identificador orion publicado en el proyecto para Fabric.",
+      "source_url": "https://github.com/AntiCope/orion/blob/63f481a48c1fe461e0560fcb7fa2e8d5ed54de30/src/main/resources/fabric.mod.json",
+      "verified_at": "2026-11-23",
+      "enabled": true
+    },
+    {
+      "id": "orion-fabric-log",
+      "family": "Orion",
+      "category": "log_pattern",
+      "pattern_type": "regex",
+      "pattern": "^\\t- orion [A-Za-z0-9][A-Za-z0-9+.~_-]{0,95}$",
+      "locations": [
+        "minecraft_logs"
+      ],
+      "confidence": "low",
+      "description": "Identificador orion en una lista de mods de Fabric Loader.",
+      "source_url": "https://github.com/AntiCope/orion/blob/63f481a48c1fe461e0560fcb7fa2e8d5ed54de30/src/main/resources/fabric.mod.json",
+      "verified_at": "2026-11-23",
+      "enabled": true,
+      "log_context": "fabric_mod_list"
+    },
+    {
+      "id": "blackout-fabric-id",
+      "family": "BlackOut",
+      "category": "jar_metadata",
+      "pattern_type": "exact",
+      "pattern": "fabric:blackout",
+      "locations": [
+        "minecraft_mods",
+        "minecraft_versions",
+        "minecraft_cache",
+        "selected"
+      ],
+      "confidence": "medium",
+      "description": "Identificador blackout publicado en el proyecto para Fabric.",
+      "source_url": "https://github.com/KassuK1/BlackOut/blob/fd813e1356eb98eefa9707a40c8e47707bae1ba6/src/main/resources/fabric.mod.json",
+      "verified_at": "2026-11-23",
+      "enabled": true
+    },
+    {
+      "id": "blackout-fabric-log",
+      "family": "BlackOut",
+      "category": "log_pattern",
+      "pattern_type": "regex",
+      "pattern": "^\\t- blackout [A-Za-z0-9][A-Za-z0-9+.~_-]{0,95}$",
+      "locations": [
+        "minecraft_logs"
+      ],
+      "confidence": "low",
+      "description": "Identificador blackout en una lista de mods de Fabric Loader.",
+      "source_url": "https://github.com/KassuK1/BlackOut/blob/fd813e1356eb98eefa9707a40c8e47707bae1ba6/src/main/resources/fabric.mod.json",
+      "verified_at": "2026-11-23",
+      "enabled": true,
+      "log_context": "fabric_mod_list"
+    },
+    {
+      "id": "lambda-fabric-id",
+      "family": "Lambda",
+      "category": "jar_metadata",
+      "pattern_type": "exact",
+      "pattern": "fabric:lambda",
+      "locations": [
+        "minecraft_mods",
+        "minecraft_versions",
+        "minecraft_cache",
+        "selected"
+      ],
+      "confidence": "low",
+      "description": "Identificador lambda publicado en el proyecto para Fabric.",
+      "source_url": "https://github.com/lambda-client/lambda/blob/1.21.11/gradle.properties",
+      "verified_at": "2026-11-23",
+      "enabled": true
+    },
+    {
+      "id": "lambda-fabric-log",
+      "family": "Lambda",
+      "category": "log_pattern",
+      "pattern_type": "regex",
+      "pattern": "^\\t- lambda [A-Za-z0-9][A-Za-z0-9+.~_-]{0,95}$",
+      "locations": [
+        "minecraft_logs"
+      ],
+      "confidence": "low",
+      "description": "Identificador lambda en una lista de mods de Fabric Loader.",
+      "source_url": "https://github.com/lambda-client/lambda/blob/1.21.11/gradle.properties",
+      "verified_at": "2026-11-23",
+      "enabled": true,
+      "log_context": "fabric_mod_list"
+    },
+    {
+      "id": "kamiblue-forge-id",
+      "family": "KAMI Blue",
+      "category": "jar_metadata",
+      "pattern_type": "exact",
+      "pattern": "forge:kamiblue",
+      "locations": [
+        "minecraft_mods",
+        "minecraft_versions",
+        "minecraft_cache",
+        "selected"
+      ],
+      "confidence": "medium",
+      "description": "Identificador kamiblue publicado en el proyecto para Forge.",
+      "source_url": "https://github.com/kami-blue/client/blob/55008ea0ad1a9c691ebd19d3bbeee0eddf0ba823/src/main/resources/mcmod.info",
+      "verified_at": "2026-11-23",
+      "enabled": true
+    },
+    {
+      "id": "earthhack-forge-id",
+      "family": "3arthh4ck",
+      "category": "jar_metadata",
+      "pattern_type": "exact",
+      "pattern": "forge:earthhack",
+      "locations": [
+        "minecraft_mods",
+        "minecraft_versions",
+        "minecraft_cache",
+        "selected"
+      ],
+      "confidence": "medium",
+      "description": "Identificador earthhack publicado en el proyecto para Forge.",
+      "source_url": "https://github.com/3arthqu4ke/3arthh4ck/blob/0410a0a04c5c2964a041097e273fde917dc38c54/src/main/resources/mcmod.info",
+      "verified_at": "2026-11-23",
+      "enabled": true
+    },
+    {
+      "id": "salhack-forge-id",
+      "family": "SalHack",
+      "category": "jar_metadata",
+      "pattern_type": "exact",
+      "pattern": "forge:salhack",
+      "locations": [
+        "minecraft_mods",
+        "minecraft_versions",
+        "minecraft_cache",
+        "selected"
+      ],
+      "confidence": "medium",
+      "description": "Identificador salhack publicado en el proyecto para Forge.",
+      "source_url": "https://github.com/ionar2/salhack/blob/1c979f2415f503fe954e13cf76594b353f5199f3/src/main/resources/mcmod.info",
+      "verified_at": "2026-11-23",
+      "enabled": true
+    },
+    {
+      "id": "meteor-declared-name",
+      "family": "Meteor Client",
+      "category": "jar_content",
+      "jar_field": "name",
+      "pattern_type": "exact",
+      "pattern": "Meteor Client",
+      "locations": [
+        "minecraft_mods",
+        "minecraft_versions",
+        "minecraft_cache",
+        "selected"
+      ],
+      "confidence": "low",
+      "description": "Nombre declarado en el descriptor oficial de Meteor Client.",
+      "source_url": "https://github.com/MeteorDevelopment/meteor-client/blob/4f662b0470469f83ac1724fa7d52a4a121343fc2/src/main/resources/fabric.mod.json",
+      "verified_at": "2026-11-25",
+      "enabled": true
+    },
+    {
+      "id": "meteor-main-class",
+      "family": "Meteor Client",
+      "category": "jar_content",
+      "jar_field": "class",
+      "pattern_type": "exact",
+      "pattern": "meteordevelopment.meteorclient.MeteorClient",
+      "locations": [
+        "minecraft_mods",
+        "minecraft_versions",
+        "minecraft_cache",
+        "selected"
+      ],
+      "confidence": "medium",
+      "description": "Entrada de la clase principal de Meteor Client.",
+      "source_url": "https://github.com/MeteorDevelopment/meteor-client/blob/4f662b0470469f83ac1724fa7d52a4a121343fc2/src/main/java/meteordevelopment/meteorclient/MeteorClient.java",
+      "verified_at": "2026-11-25",
+      "enabled": true
+    },
+    {
+      "id": "meteor-main-package",
+      "family": "Meteor Client",
+      "category": "jar_content",
+      "jar_field": "package",
+      "pattern_type": "exact",
+      "pattern": "meteordevelopment.meteorclient",
+      "locations": [
+        "minecraft_mods",
+        "minecraft_versions",
+        "minecraft_cache",
+        "selected"
+      ],
+      "confidence": "low",
+      "description": "Paquete de la clase principal en el repositorio original.",
+      "source_url": "https://github.com/MeteorDevelopment/meteor-client/blob/4f662b0470469f83ac1724fa7d52a4a121343fc2/src/main/java/meteordevelopment/meteorclient/MeteorClient.java",
+      "verified_at": "2026-11-25",
+      "enabled": true
+    },
+    {
+      "id": "meteor-client-entrypoint",
+      "family": "Meteor Client",
+      "category": "jar_content",
+      "jar_field": "entrypoint",
+      "pattern_type": "exact",
+      "pattern": "meteordevelopment.meteorclient.MeteorClient",
+      "locations": [
+        "minecraft_mods",
+        "minecraft_versions",
+        "minecraft_cache",
+        "selected"
+      ],
+      "confidence": "medium",
+      "description": "Clase que el descriptor oficial declara como entrypoint de cliente.",
+      "source_url": "https://github.com/MeteorDevelopment/meteor-client/blob/4f662b0470469f83ac1724fa7d52a4a121343fc2/src/main/resources/fabric.mod.json",
+      "verified_at": "2026-11-25",
+      "enabled": true
+    },
+    {
+      "id": "meteor-mixin-config",
+      "family": "Meteor Client",
+      "category": "jar_content",
+      "jar_field": "mixin_config",
+      "pattern_type": "exact",
+      "pattern": "meteor-client.mixins.json",
+      "locations": [
+        "minecraft_mods",
+        "minecraft_versions",
+        "minecraft_cache",
+        "selected"
+      ],
+      "confidence": "medium",
+      "description": "Configuración principal de mixins del repositorio de Meteor Client.",
+      "source_url": "https://github.com/MeteorDevelopment/meteor-client/blob/4f662b0470469f83ac1724fa7d52a4a121343fc2/src/main/resources/meteor-client.mixins.json",
+      "verified_at": "2026-11-25",
+      "enabled": true
+    },
+    {
+      "id": "meteor-mixin-package",
+      "family": "Meteor Client",
+      "category": "jar_content",
+      "jar_field": "mixin_package",
+      "pattern_type": "exact",
+      "pattern": "meteordevelopment.meteorclient.mixin",
+      "locations": [
+        "minecraft_mods",
+        "minecraft_versions",
+        "minecraft_cache",
+        "selected"
+      ],
+      "confidence": "low",
+      "description": "Paquete declarado por la configuración principal de mixins.",
+      "source_url": "https://github.com/MeteorDevelopment/meteor-client/blob/4f662b0470469f83ac1724fa7d52a4a121343fc2/src/main/resources/meteor-client.mixins.json",
+      "verified_at": "2026-11-25",
+      "enabled": true
+    },
+    {
+      "id": "meteor-mixin-plugin",
+      "family": "Meteor Client",
+      "category": "jar_content",
+      "jar_field": "mixin_plugin",
+      "pattern_type": "exact",
+      "pattern": "meteordevelopment.meteorclient.MixinPlugin",
+      "locations": [
+        "minecraft_mods",
+        "minecraft_versions",
+        "minecraft_cache",
+        "selected"
+      ],
+      "confidence": "medium",
+      "description": "Plugin declarado en la configuración oficial de mixins.",
+      "source_url": "https://github.com/MeteorDevelopment/meteor-client/blob/4f662b0470469f83ac1724fa7d52a4a121343fc2/src/main/resources/meteor-client.mixins.json",
+      "verified_at": "2026-11-25",
+      "enabled": true
+    },
+    {
+      "id": "meteor-icon-resource",
+      "family": "Meteor Client",
+      "category": "jar_content",
+      "jar_field": "resource",
+      "pattern_type": "exact",
+      "pattern": "assets/meteor-client/icon.png",
+      "locations": [
+        "minecraft_mods",
+        "minecraft_versions",
+        "minecraft_cache",
+        "selected"
+      ],
+      "confidence": "low",
+      "description": "Ubicación del icono declarado en el descriptor oficial.",
+      "source_url": "https://github.com/MeteorDevelopment/meteor-client/blob/4f662b0470469f83ac1724fa7d52a4a121343fc2/src/main/resources/fabric.mod.json",
+      "verified_at": "2026-11-25",
+      "enabled": true
+    },
+    {
+      "id": "wurst-declared-name",
+      "family": "Wurst",
+      "category": "jar_content",
+      "jar_field": "name",
+      "pattern_type": "exact",
+      "pattern": "Wurst Client",
+      "locations": [
+        "minecraft_mods",
+        "minecraft_versions",
+        "minecraft_cache",
+        "selected"
+      ],
+      "confidence": "low",
+      "description": "Nombre exacto declarado en el descriptor oficial de Wurst.",
+      "source_url": "https://github.com/Wurst-Imperium/Wurst7/blob/fc51a4ddf9fcac4d611623416b4d0823c70e5759/src/main/resources/fabric.mod.json",
+      "verified_at": "2026-11-25",
+      "enabled": true
+    },
+    {
+      "id": "wurst-main-entrypoint",
+      "family": "Wurst",
+      "category": "jar_content",
+      "jar_field": "entrypoint",
+      "pattern_type": "exact",
+      "pattern": "net.wurstclient.WurstInitializer",
+      "locations": [
+        "minecraft_mods",
+        "minecraft_versions",
+        "minecraft_cache",
+        "selected"
+      ],
+      "confidence": "medium",
+      "description": "Clase de inicialización declarada en el descriptor oficial de Wurst.",
+      "source_url": "https://github.com/Wurst-Imperium/Wurst7/blob/fc51a4ddf9fcac4d611623416b4d0823c70e5759/src/main/resources/fabric.mod.json",
+      "verified_at": "2026-11-25",
+      "enabled": true
+    },
+    {
+      "id": "wurst-icon-resource",
+      "family": "Wurst",
+      "category": "jar_content",
+      "jar_field": "resource",
+      "pattern_type": "exact",
+      "pattern": "assets/wurst/icon.png",
+      "locations": [
+        "minecraft_mods",
+        "minecraft_versions",
+        "minecraft_cache",
+        "selected"
+      ],
+      "confidence": "low",
+      "description": "Ubicación del icono declarado en el descriptor oficial de Wurst.",
+      "source_url": "https://github.com/Wurst-Imperium/Wurst7/blob/fc51a4ddf9fcac4d611623416b4d0823c70e5759/src/main/resources/fabric.mod.json",
+      "verified_at": "2026-11-25",
+      "enabled": true
+    },
+    {
+      "id": "meteor-quilt-log",
+      "family": "Meteor Client",
+      "category": "log_pattern",
+      "pattern_type": "exact",
+      "pattern": "meteor-client",
+      "locations": [
+        "minecraft_logs"
+      ],
+      "confidence": "medium",
+      "description": "Identificador del mod en la tabla de arranque de Quilt.",
+      "source_url": "https://github.com/MeteorDevelopment/meteor-client/blob/4f662b0470469f83ac1724fa7d52a4a121343fc2/src/main/resources/fabric.mod.json",
+      "verified_at": "2026-11-25",
+      "enabled": true,
+      "log_context": "quilt_mod_list"
+    },
+    {
+      "id": "wurst-quilt-log",
+      "family": "Wurst",
+      "category": "log_pattern",
+      "pattern_type": "exact",
+      "pattern": "wurst",
+      "locations": [
+        "minecraft_logs"
+      ],
+      "confidence": "medium",
+      "description": "Identificador del mod en la tabla de arranque de Quilt.",
+      "source_url": "https://github.com/Wurst-Imperium/Wurst7/blob/fc51a4ddf9fcac4d611623416b4d0823c70e5759/src/main/resources/fabric.mod.json",
+      "verified_at": "2026-11-25",
+      "enabled": true,
+      "log_context": "quilt_mod_list"
+    }
+  ],
+  "module_detection": {
+    "prefixes": [
+      "module",
+      "hack",
+      "feature",
+      "mixin"
+    ],
+    "suffixes": [
+      "module",
+      "hack",
+      "feature",
+      "kt"
+    ],
+    "context_segments": [
+      "client",
+      "module",
+      "modules",
+      "hack",
+      "hacks",
+      "feature",
+      "features",
+      "combat",
+      "movement",
+      "pvp",
+      "legit",
+      "ghost"
+    ],
+    "exclude_segments": [
+      "anticheat",
+      "anticheats",
+      "tests",
+      "test",
+      "fixtures",
+      "examples",
+      "checks",
+      "accessibility",
+      "benchmark"
+    ],
+    "config_keys": [
+      "modules",
+      "module",
+      "hacks",
+      "features"
+    ],
+    "minimum_classes": 2,
+    "medium_classes": 3,
+    "minimum_references": 2,
+    "entries": [
+      {
+        "id": "module-killaura",
+        "name": "KillAura",
+        "categories": [
+          "combat"
+        ],
+        "sources": [
+          "https://github.com/MeteorDevelopment/meteor-client/blob/4f662b0470469f83ac1724fa7d52a4a121343fc2/src/main/java/meteordevelopment/meteorclient/systems/modules/combat/KillAura.java",
+          "https://github.com/Wurst-Imperium/Wurst7/blob/fc51a4ddf9fcac4d611623416b4d0823c70e5759/src/main/java/net/wurstclient/hacks/KillauraHack.java",
+          "https://github.com/CCBlueX/LiquidBounce/blob/8e62c71af604374a4f5a0ea37ad4aa9f23a06826/src/main/kotlin/net/ccbluex/liquidbounce/features/module/modules/combat/killaura/ModuleKillAura.kt",
+          "https://github.com/BleachDev/BleachHack/blob/05974f7ee4328443e383f710625e3b6fd75fa973/src/main/java/org/bleachhack/module/mods/Killaura.java",
+          "https://github.com/kami-blue/client/blob/55008ea0ad1a9c691ebd19d3bbeee0eddf0ba823/src/main/java/me/zeroeightsix/kami/module/modules/combat/KillAura.kt",
+          "https://github.com/3arthqu4ke/3arthh4ck/blob/0410a0a04c5c2964a041097e273fde917dc38c54/src/main/java/me/earth/earthhack/impl/modules/combat/killaura/KillAura.java",
+          "https://github.com/ionar2/salhack/blob/1c979f2415f503fe954e13cf76594b353f5199f3/src/main/java/me/ionar/salhack/module/combat/KillAuraModule.java",
+          "https://github.com/SkidderMC/FDPClient/blob/67834c528b9ef0af47d785dbf8a1c6f033b65611/src/main/java/net/ccbluex/liquidbounce/features/module/modules/combat/KillAura.kt"
+        ],
+        "distinctive": true,
+        "enabled": true
+      },
+      {
+        "id": "module-autocrystal",
+        "name": "AutoCrystal",
+        "categories": [
+          "combat"
+        ],
+        "sources": [
+          "https://boze.dev/features",
+          "https://boze.dev/",
+          "https://futureclient.net/",
+          "https://github.com/Pan4ur/ThunderHack-Recode/blob/c85b8292832a77fedf0d2bf8670b652e22a793e4/src/main/java/thunder/hack/modules/combat/AutoCrystal.java",
+          "https://github.com/3arthqu4ke/3arthh4ck/blob/0410a0a04c5c2964a041097e273fde917dc38c54/src/main/java/me/earth/earthhack/impl/modules/combat/autocrystal/AutoCrystal.java",
+          "https://github.com/ionar2/salhack/blob/1c979f2415f503fe954e13cf76594b353f5199f3/src/main/java/me/ionar/salhack/module/combat/AutoCrystalModule.java"
+        ],
+        "distinctive": true,
+        "enabled": true
+      },
+      {
+        "id": "module-crystalaura",
+        "name": "CrystalAura",
+        "categories": [
+          "combat"
+        ],
+        "sources": [
+          "https://www.vape.gg/changelog/v4",
+          "https://github.com/MeteorDevelopment/meteor-client/blob/4f662b0470469f83ac1724fa7d52a4a121343fc2/src/main/java/meteordevelopment/meteorclient/systems/modules/combat/CrystalAura.java",
+          "https://github.com/Wurst-Imperium/Wurst7/blob/fc51a4ddf9fcac4d611623416b4d0823c70e5759/src/main/java/net/wurstclient/hacks/CrystalAuraHack.java",
+          "https://github.com/CCBlueX/LiquidBounce/blob/8e62c71af604374a4f5a0ea37ad4aa9f23a06826/src/main/kotlin/net/ccbluex/liquidbounce/features/module/modules/combat/crystalaura/ModuleCrystalAura.kt",
+          "https://github.com/BleachDev/BleachHack/blob/05974f7ee4328443e383f710625e3b6fd75fa973/src/main/java/org/bleachhack/module/mods/CrystalAura.java",
+          "https://github.com/kami-blue/client/blob/55008ea0ad1a9c691ebd19d3bbeee0eddf0ba823/src/main/java/me/zeroeightsix/kami/module/modules/combat/CrystalAura.kt",
+          "https://github.com/Lambda-Client/lambda/blob/e826e15a8c74c09b80075eee41156cdec53ffcc2/src/main/kotlin/com/lambda/module/modules/combat/crystalaura/CrystalAura.kt"
+        ],
+        "distinctive": true,
+        "enabled": true
+      },
+      {
+        "id": "module-autotrap",
+        "name": "AutoTrap",
+        "categories": [
+          "combat"
+        ],
+        "sources": [
+          "https://boze.dev/features",
+          "https://boze.dev/",
+          "https://futureclient.net/",
+          "https://github.com/skiddermc/fdpclient/releases",
+          "https://github.com/MeteorDevelopment/meteor-client/blob/4f662b0470469f83ac1724fa7d52a4a121343fc2/src/main/java/meteordevelopment/meteorclient/systems/modules/combat/AutoTrap.java",
+          "https://github.com/CCBlueX/LiquidBounce/blob/8e62c71af604374a4f5a0ea37ad4aa9f23a06826/src/main/kotlin/net/ccbluex/liquidbounce/features/module/modules/world/traps/ModuleAutoTrap.kt",
+          "https://github.com/Pan4ur/ThunderHack-Recode/blob/c85b8292832a77fedf0d2bf8670b652e22a793e4/src/main/java/thunder/hack/modules/combat/AutoTrap.java",
+          "https://github.com/kami-blue/client/blob/55008ea0ad1a9c691ebd19d3bbeee0eddf0ba823/src/main/java/me/zeroeightsix/kami/module/modules/combat/AutoTrap.kt"
+        ],
+        "distinctive": true,
+        "enabled": true
+      },
+      {
+        "id": "module-autoweb",
+        "name": "AutoWeb",
+        "categories": [
+          "combat"
+        ],
+        "sources": [
+          "https://boze.dev/features",
+          "https://github.com/MeteorDevelopment/meteor-client/blob/4f662b0470469f83ac1724fa7d52a4a121343fc2/src/main/java/meteordevelopment/meteorclient/systems/modules/combat/AutoWeb.java",
+          "https://github.com/Pan4ur/ThunderHack-Recode/blob/c85b8292832a77fedf0d2bf8670b652e22a793e4/src/main/java/thunder/hack/modules/combat/AutoWeb.java"
+        ],
+        "distinctive": true,
+        "enabled": true
+      },
+      {
+        "id": "module-attributeswap",
+        "name": "AttributeSwap",
+        "categories": [
+          "combat"
+        ],
+        "sources": [
+          "https://boze.dev/features",
+          "https://boze.dev/",
+          "https://github.com/MeteorDevelopment/meteor-client/blob/4f662b0470469f83ac1724fa7d52a4a121343fc2/src/main/java/meteordevelopment/meteorclient/systems/modules/combat/AttributeSwap.java",
+          "https://github.com/Wurst-Imperium/Wurst7/blob/fc51a4ddf9fcac4d611623416b4d0823c70e5759/src/main/java/net/wurstclient/hacks/AttributeSwapHack.java",
+          "https://github.com/etianl/Trouser-Streak/blob/fc906fa3405ef1e65d4aea3ca2f7e42531871282/src/main/java/pwn/noobs/trouserstreak/modules/AttributeSwap.java"
+        ],
+        "distinctive": true,
+        "enabled": true
+      },
+      {
+        "id": "module-backtrack",
+        "name": "BackTrack",
+        "categories": [
+          "combat",
+          "movement"
+        ],
+        "sources": [
+          "https://boze.dev/features",
+          "https://boze.dev/",
+          "https://github.com/CCBlueX/LiquidBounce/blob/8e62c71af604374a4f5a0ea37ad4aa9f23a06826/src/main/kotlin/net/ccbluex/liquidbounce/features/module/modules/combat/backtrack/ModuleBacktrack.kt",
+          "https://github.com/SkidderMC/FDPClient/blob/67834c528b9ef0af47d785dbf8a1c6f033b65611/src/main/java/net/ccbluex/liquidbounce/features/module/modules/combat/Backtrack.kt",
+          "https://github.com/Lambda-Client/lambda/blob/e826e15a8c74c09b80075eee41156cdec53ffcc2/src/main/kotlin/com/lambda/module/modules/movement/BackTrack.kt"
+        ],
+        "distinctive": true,
+        "enabled": true
+      },
+      {
+        "id": "module-bowaim",
+        "name": "BowAim",
+        "categories": [
+          "combat"
+        ],
+        "sources": [
+          "https://boze.dev/features",
+          "https://futureclient.net/"
+        ],
+        "distinctive": true,
+        "enabled": true
+      },
+      {
+        "id": "module-bowspam",
+        "name": "BowSpam",
+        "categories": [
+          "combat"
+        ],
+        "sources": [
+          "https://boze.dev/features",
+          "https://github.com/MeteorDevelopment/meteor-client/blob/4f662b0470469f83ac1724fa7d52a4a121343fc2/src/main/java/meteordevelopment/meteorclient/systems/modules/combat/BowSpam.java",
+          "https://github.com/Pan4ur/ThunderHack-Recode/blob/c85b8292832a77fedf0d2bf8670b652e22a793e4/src/main/java/thunder/hack/modules/combat/BowSpam.java",
+          "https://github.com/3arthqu4ke/3arthh4ck/blob/0410a0a04c5c2964a041097e273fde917dc38c54/src/main/java/me/earth/earthhack/impl/modules/combat/bowspam/BowSpam.java",
+          "https://github.com/ionar2/salhack/blob/1c979f2415f503fe954e13cf76594b353f5199f3/src/main/java/me/ionar/salhack/module/combat/BowSpamModule.java"
+        ],
+        "distinctive": true,
+        "enabled": true
+      },
+      {
+        "id": "module-choruspostpone",
+        "name": "ChorusPostpone",
+        "categories": [
+          "combat"
+        ],
+        "sources": [
+          "https://boze.dev/features"
+        ],
+        "distinctive": true,
+        "enabled": true
+      },
+      {
+        "id": "module-crawltrap",
+        "name": "CrawlTrap",
+        "categories": [
+          "combat"
+        ],
+        "sources": [
+          "https://boze.dev/features"
+        ],
+        "distinctive": true,
+        "enabled": true
+      },
+      {
+        "id": "module-elytramace",
+        "name": "ElytraMace",
+        "categories": [
+          "combat",
+          "movement",
+          "legit_ghost"
+        ],
+        "sources": [
+          "https://boze.dev/features",
+          "https://boze.dev/",
+          "https://boze.dev/blog/boze-2-0-7"
+        ],
+        "distinctive": true,
+        "enabled": true
+      },
+      {
+        "id": "module-fakelag",
+        "name": "FakeLag",
+        "categories": [
+          "combat"
+        ],
+        "sources": [
+          "https://boze.dev/features",
+          "https://www.vape.gg/changelog/v4",
+          "https://github.com/CCBlueX/LiquidBounce/blob/8e62c71af604374a4f5a0ea37ad4aa9f23a06826/src/main/kotlin/net/ccbluex/liquidbounce/features/module/modules/combat/ModuleFakeLag.kt",
+          "https://github.com/BleachDev/BleachHack/blob/05974f7ee4328443e383f710625e3b6fd75fa973/src/main/java/org/bleachhack/module/mods/FakeLag.java",
+          "https://github.com/SkidderMC/FDPClient/blob/67834c528b9ef0af47d785dbf8a1c6f033b65611/src/main/java/net/ccbluex/liquidbounce/features/module/modules/combat/FakeLag.kt"
+        ],
+        "distinctive": true,
+        "enabled": true
+      },
+      {
+        "id": "module-fastprojectile",
+        "name": "FastProjectile",
+        "categories": [
+          "combat"
+        ],
+        "sources": [
+          "https://boze.dev/features"
+        ],
+        "distinctive": false,
+        "enabled": true
+      },
+      {
+        "id": "module-godmode",
+        "name": "GodMode",
+        "categories": [
+          "combat"
+        ],
+        "sources": [
+          "https://boze.dev/features"
+        ],
+        "distinctive": false,
+        "enabled": true
+      },
+      {
+        "id": "module-holefill",
+        "name": "HoleFill",
+        "categories": [
+          "combat"
+        ],
+        "sources": [
+          "https://boze.dev/features",
+          "https://boze.dev/",
+          "https://futureclient.net/",
+          "https://github.com/Pan4ur/ThunderHack-Recode/blob/c85b8292832a77fedf0d2bf8670b652e22a793e4/src/main/java/thunder/hack/modules/combat/HoleFill.java"
+        ],
+        "distinctive": true,
+        "enabled": true
+      },
+      {
+        "id": "module-keepsprint",
+        "name": "KeepSprint",
+        "categories": [
+          "combat"
+        ],
+        "sources": [
+          "https://boze.dev/features",
+          "https://futureclient.net/",
+          "https://github.com/CCBlueX/LiquidBounce/blob/8e62c71af604374a4f5a0ea37ad4aa9f23a06826/src/main/kotlin/net/ccbluex/liquidbounce/features/module/modules/combat/ModuleKeepSprint.kt",
+          "https://github.com/SkidderMC/FDPClient/blob/67834c528b9ef0af47d785dbf8a1c6f033b65611/src/main/java/net/ccbluex/liquidbounce/features/module/modules/combat/KeepSprint.kt"
+        ],
+        "distinctive": false,
+        "enabled": true
+      },
+      {
+        "id": "module-macedtap",
+        "name": "MaceDTap",
+        "categories": [
+          "combat"
+        ],
+        "sources": [
+          "https://boze.dev/features"
+        ],
+        "distinctive": true,
+        "enabled": true
+      },
+      {
+        "id": "module-pearlphase",
+        "name": "PearlPhase",
+        "categories": [
+          "combat",
+          "movement"
+        ],
+        "sources": [
+          "https://boze.dev/features",
+          "https://boze.dev/"
+        ],
+        "distinctive": true,
+        "enabled": true
+      },
+      {
+        "id": "module-selfbow",
+        "name": "SelfBow",
+        "categories": [
+          "combat"
+        ],
+        "sources": [
+          "https://boze.dev/features"
+        ],
+        "distinctive": true,
+        "enabled": true
+      },
+      {
+        "id": "module-selffill",
+        "name": "SelfFill",
+        "categories": [
+          "combat"
+        ],
+        "sources": [
+          "https://boze.dev/features",
+          "https://futureclient.net/"
+        ],
+        "distinctive": true,
+        "enabled": true
+      },
+      {
+        "id": "module-selftrap",
+        "name": "SelfTrap",
+        "categories": [
+          "combat"
+        ],
+        "sources": [
+          "https://boze.dev/features",
+          "https://futureclient.net/",
+          "https://github.com/MeteorDevelopment/meteor-client/blob/4f662b0470469f83ac1724fa7d52a4a121343fc2/src/main/java/meteordevelopment/meteorclient/systems/modules/combat/SelfTrap.java",
+          "https://github.com/Pan4ur/ThunderHack-Recode/blob/c85b8292832a77fedf0d2bf8670b652e22a793e4/src/main/java/thunder/hack/modules/combat/SelfTrap.java",
+          "https://github.com/3arthqu4ke/3arthh4ck/blob/0410a0a04c5c2964a041097e273fde917dc38c54/src/main/java/me/earth/earthhack/impl/modules/combat/selftrap/SelfTrap.java",
+          "https://github.com/ionar2/salhack/blob/1c979f2415f503fe954e13cf76594b353f5199f3/src/main/java/me/ionar/salhack/module/combat/SelfTrapModule.java"
+        ],
+        "distinctive": true,
+        "enabled": true
+      },
+      {
+        "id": "module-spearlunge",
+        "name": "SpearLunge",
+        "categories": [
+          "combat"
+        ],
+        "sources": [
+          "https://boze.dev/features"
+        ],
+        "distinctive": true,
+        "enabled": true
+      },
+      {
+        "id": "module-stickytargets",
+        "name": "StickyTargets",
+        "categories": [
+          "combat"
+        ],
+        "sources": [
+          "https://boze.dev/features"
+        ],
+        "distinctive": true,
+        "enabled": true
+      },
+      {
+        "id": "module-autototem",
+        "name": "AutoTotem",
+        "categories": [
+          "combat"
+        ],
+        "sources": [
+          "https://futureclient.net/",
+          "https://www.vape.gg/changelog/v4",
+          "https://github.com/MeteorDevelopment/meteor-client/blob/4f662b0470469f83ac1724fa7d52a4a121343fc2/src/main/java/meteordevelopment/meteorclient/systems/modules/combat/AutoTotem.java",
+          "https://github.com/Wurst-Imperium/Wurst7/blob/fc51a4ddf9fcac4d611623416b4d0823c70e5759/src/main/java/net/wurstclient/hacks/AutoTotemHack.java",
+          "https://github.com/BleachDev/BleachHack/blob/05974f7ee4328443e383f710625e3b6fd75fa973/src/main/java/org/bleachhack/module/mods/AutoTotem.java",
+          "https://github.com/Pan4ur/ThunderHack-Recode/blob/c85b8292832a77fedf0d2bf8670b652e22a793e4/src/main/java/thunder/hack/modules/combat/AutoTotem.java",
+          "https://github.com/ionar2/salhack/blob/1c979f2415f503fe954e13cf76594b353f5199f3/src/main/java/me/ionar/salhack/module/combat/AutoTotemModule.java",
+          "https://github.com/Lambda-Client/lambda/blob/e826e15a8c74c09b80075eee41156cdec53ffcc2/src/main/kotlin/com/lambda/module/modules/combat/AutoTotem.kt"
+        ],
+        "distinctive": true,
+        "enabled": true
+      },
+      {
+        "id": "module-autoanchor",
+        "name": "AutoAnchor",
+        "categories": [
+          "combat"
+        ],
+        "sources": [
+          "https://www.vape.gg/changelog/v4",
+          "https://github.com/Pan4ur/ThunderHack-Recode/blob/c85b8292832a77fedf0d2bf8670b652e22a793e4/src/main/java/thunder/hack/modules/combat/AutoAnchor.java"
+        ],
+        "distinctive": true,
+        "enabled": true
+      },
+      {
+        "id": "module-anchoraura",
+        "name": "AnchorAura",
+        "categories": [
+          "combat"
+        ],
+        "sources": [
+          "https://github.com/MeteorDevelopment/meteor-client/blob/4f662b0470469f83ac1724fa7d52a4a121343fc2/src/main/java/meteordevelopment/meteorclient/systems/modules/combat/AnchorAura.java",
+          "https://github.com/Wurst-Imperium/Wurst7/blob/fc51a4ddf9fcac4d611623416b4d0823c70e5759/src/main/java/net/wurstclient/hacks/AnchorAuraHack.java",
+          "https://github.com/AntiCope/orion/blob/63f481a48c1fe461e0560fcb7fa2e8d5ed54de30/src/main/java/me/ghosttypes/orion/modules/main/AnchorAura.java"
+        ],
+        "distinctive": true,
+        "enabled": true
+      },
+      {
+        "id": "module-antiknockback",
+        "name": "AntiKnockback",
+        "categories": [
+          "combat"
+        ],
+        "sources": [
+          "https://github.com/Wurst-Imperium/Wurst7/blob/fc51a4ddf9fcac4d611623416b4d0823c70e5759/src/main/java/net/wurstclient/hacks/AntiKnockbackHack.java"
+        ],
+        "distinctive": true,
+        "enabled": true
+      },
+      {
+        "id": "module-autocity",
+        "name": "AutoCity",
+        "categories": [
+          "combat"
+        ],
+        "sources": [
+          "https://github.com/MeteorDevelopment/meteor-client/blob/4f662b0470469f83ac1724fa7d52a4a121343fc2/src/main/java/meteordevelopment/meteorclient/systems/modules/combat/AutoCity.java",
+          "https://github.com/ionar2/salhack/blob/1c979f2415f503fe954e13cf76594b353f5199f3/src/main/java/me/ionar/salhack/module/combat/AutoCityModule.java"
+        ],
+        "distinctive": true,
+        "enabled": true
+      },
+      {
+        "id": "module-autoburrow",
+        "name": "AutoBurrow",
+        "categories": [
+          "combat"
+        ],
+        "sources": [],
+        "distinctive": true,
+        "enabled": false
+      },
+      {
+        "id": "module-targetstrafe",
+        "name": "TargetStrafe",
+        "categories": [
+          "combat",
+          "movement"
+        ],
+        "sources": [
+          "https://github.com/CCBlueX/LiquidBounce/blob/8e62c71af604374a4f5a0ea37ad4aa9f23a06826/src/main/kotlin/net/ccbluex/liquidbounce/features/module/modules/movement/ModuleTargetStrafe.kt",
+          "https://github.com/Pan4ur/ThunderHack-Recode/blob/c85b8292832a77fedf0d2bf8670b652e22a793e4/src/main/java/thunder/hack/modules/combat/TargetStrafe.java",
+          "https://github.com/SkidderMC/FDPClient/blob/67834c528b9ef0af47d785dbf8a1c6f033b65611/src/main/java/net/ccbluex/liquidbounce/features/module/modules/movement/TargetStrafe.kt",
+          "https://github.com/Lambda-Client/lambda/blob/e826e15a8c74c09b80075eee41156cdec53ffcc2/src/main/kotlin/com/lambda/module/modules/movement/TargetStrafe.kt"
+        ],
+        "distinctive": true,
+        "enabled": true
+      },
+      {
+        "id": "module-hitselect",
+        "name": "HitSelect",
+        "categories": [
+          "combat"
+        ],
+        "sources": [
+          "https://github.com/SkidderMC/FDPClient/blob/67834c528b9ef0af47d785dbf8a1c6f033b65611/src/main/java/net/ccbluex/liquidbounce/features/module/modules/combat/HitSelect.kt"
+        ],
+        "distinctive": true,
+        "enabled": true
+      },
+      {
+        "id": "module-silentaura",
+        "name": "SilentAura",
+        "categories": [
+          "combat",
+          "legit_ghost"
+        ],
+        "sources": [
+          "https://www.vape.gg/changelog/v4"
+        ],
+        "distinctive": true,
+        "enabled": true
+      },
+      {
+        "id": "module-bedaura",
+        "name": "BedAura",
+        "categories": [
+          "combat"
+        ],
+        "sources": [
+          "https://github.com/MeteorDevelopment/meteor-client/blob/4f662b0470469f83ac1724fa7d52a4a121343fc2/src/main/java/meteordevelopment/meteorclient/systems/modules/combat/BedAura.java",
+          "https://github.com/AntiCope/orion/blob/63f481a48c1fe461e0560fcb7fa2e8d5ed54de30/src/main/java/me/ghosttypes/orion/modules/main/BedAura.java",
+          "https://github.com/kami-blue/client/blob/55008ea0ad1a9c691ebd19d3bbeee0eddf0ba823/src/main/java/me/zeroeightsix/kami/module/modules/combat/BedAura.kt"
+        ],
+        "distinctive": true,
+        "enabled": true
+      },
+      {
+        "id": "module-totemaura",
+        "name": "TotemAura",
+        "categories": [
+          "combat"
+        ],
+        "sources": [],
+        "distinctive": true,
+        "enabled": false
+      },
+      {
+        "id": "module-antilevitation",
+        "name": "AntiLevitation",
+        "categories": [
+          "movement"
+        ],
+        "sources": [
+          "https://boze.dev/features",
+          "https://github.com/CCBlueX/LiquidBounce/blob/8e62c71af604374a4f5a0ea37ad4aa9f23a06826/src/main/kotlin/net/ccbluex/liquidbounce/features/module/modules/movement/ModuleAntiLevitation.kt",
+          "https://github.com/kami-blue/client/blob/55008ea0ad1a9c691ebd19d3bbeee0eddf0ba823/src/main/java/me/zeroeightsix/kami/module/modules/movement/AntiLevitation.kt",
+          "https://github.com/ionar2/salhack/blob/1c979f2415f503fe954e13cf76594b353f5199f3/src/main/java/me/ionar/salhack/module/movement/AntiLevitationModule.java"
+        ],
+        "distinctive": true,
+        "enabled": true
+      },
+      {
+        "id": "module-antivoid",
+        "name": "AntiVoid",
+        "categories": [
+          "movement",
+          "misc"
+        ],
+        "sources": [
+          "https://boze.dev/features",
+          "https://github.com/MeteorDevelopment/meteor-client/blob/4f662b0470469f83ac1724fa7d52a4a121343fc2/src/main/java/meteordevelopment/meteorclient/systems/modules/movement/AntiVoid.java",
+          "https://github.com/CCBlueX/LiquidBounce/blob/8e62c71af604374a4f5a0ea37ad4aa9f23a06826/src/main/kotlin/net/ccbluex/liquidbounce/features/module/modules/player/antivoid/ModuleAntiVoid.kt",
+          "https://github.com/BleachDev/BleachHack/blob/05974f7ee4328443e383f710625e3b6fd75fa973/src/main/java/org/bleachhack/module/mods/AntiVoid.java",
+          "https://github.com/Pan4ur/ThunderHack-Recode/blob/c85b8292832a77fedf0d2bf8670b652e22a793e4/src/main/java/thunder/hack/modules/movement/AntiVoid.java",
+          "https://github.com/SkidderMC/FDPClient/blob/67834c528b9ef0af47d785dbf8a1c6f033b65611/src/main/java/net/ccbluex/liquidbounce/features/module/modules/movement/AntiVoid.kt"
+        ],
+        "distinctive": true,
+        "enabled": true
+      },
+      {
+        "id": "module-avoidunloaded",
+        "name": "AvoidUnloaded",
+        "categories": [
+          "movement"
+        ],
+        "sources": [
+          "https://boze.dev/features"
+        ],
+        "distinctive": false,
+        "enabled": true
+      },
+      {
+        "id": "module-boatfly",
+        "name": "BoatFly",
+        "categories": [
+          "movement"
+        ],
+        "sources": [
+          "https://boze.dev/features",
+          "https://boze.dev/",
+          "https://github.com/Wurst-Imperium/Wurst7/blob/fc51a4ddf9fcac4d611623416b4d0823c70e5759/src/main/java/net/wurstclient/hacks/BoatFlyHack.java",
+          "https://github.com/Pan4ur/ThunderHack-Recode/blob/c85b8292832a77fedf0d2bf8670b652e22a793e4/src/main/java/thunder/hack/modules/movement/BoatFly.java",
+          "https://github.com/3arthqu4ke/3arthh4ck/blob/0410a0a04c5c2964a041097e273fde917dc38c54/src/main/java/me/earth/earthhack/impl/modules/movement/boatfly/BoatFly.java"
+        ],
+        "distinctive": true,
+        "enabled": true
+      },
+      {
+        "id": "module-clickfly",
+        "name": "ClickFly",
+        "categories": [
+          "movement"
+        ],
+        "sources": [
+          "https://boze.dev/features"
+        ],
+        "distinctive": true,
+        "enabled": true
+      },
+      {
+        "id": "module-clicktp",
+        "name": "ClickTP",
+        "categories": [
+          "movement"
+        ],
+        "sources": [
+          "https://boze.dev/features",
+          "https://github.com/skiddermc/fdpclient/releases",
+          "https://github.com/MeteorDevelopment/meteor-client/blob/4f662b0470469f83ac1724fa7d52a4a121343fc2/src/main/java/meteordevelopment/meteorclient/systems/modules/movement/ClickTP.java",
+          "https://github.com/BleachDev/BleachHack/blob/05974f7ee4328443e383f710625e3b6fd75fa973/src/main/java/org/bleachhack/module/mods/ClickTp.java",
+          "https://github.com/Pan4ur/ThunderHack-Recode/blob/c85b8292832a77fedf0d2bf8670b652e22a793e4/src/main/java/thunder/hack/modules/movement/ClickTP.java",
+          "https://github.com/SkidderMC/FDPClient/blob/67834c528b9ef0af47d785dbf8a1c6f033b65611/src/main/java/net/ccbluex/liquidbounce/features/module/modules/exploit/ClickTp.kt"
+        ],
+        "distinctive": true,
+        "enabled": true
+      },
+      {
+        "id": "module-elytraboost",
+        "name": "ElytraBoost",
+        "categories": [
+          "movement"
+        ],
+        "sources": [
+          "https://boze.dev/features",
+          "https://github.com/MeteorDevelopment/meteor-client/blob/4f662b0470469f83ac1724fa7d52a4a121343fc2/src/main/java/meteordevelopment/meteorclient/systems/modules/movement/ElytraBoost.java"
+        ],
+        "distinctive": true,
+        "enabled": true
+      },
+      {
+        "id": "module-elytrafly",
+        "name": "ElytraFly",
+        "categories": [
+          "movement"
+        ],
+        "sources": [
+          "https://boze.dev/features",
+          "https://boze.dev/",
+          "https://boze.dev/blog/boze-2-0-7",
+          "https://github.com/MeteorDevelopment/meteor-client/blob/4f662b0470469f83ac1724fa7d52a4a121343fc2/src/main/java/meteordevelopment/meteorclient/systems/modules/movement/elytrafly/ElytraFly.java",
+          "https://github.com/CCBlueX/LiquidBounce/blob/8e62c71af604374a4f5a0ea37ad4aa9f23a06826/src/main/kotlin/net/ccbluex/liquidbounce/features/module/modules/movement/elytrafly/ModuleElytraFly.kt",
+          "https://github.com/BleachDev/BleachHack/blob/05974f7ee4328443e383f710625e3b6fd75fa973/src/main/java/org/bleachhack/module/mods/ElytraFly.java",
+          "https://github.com/Nekiplay/MeteorPlus/blob/517dc032b5bfebf6ead8daabd37dd3be7c2b2308/src/main/java/nekiplay/meteorplus/features/modules/movement/nofall/modes/ElytraFly.java",
+          "https://github.com/ionar2/salhack/blob/1c979f2415f503fe954e13cf76594b353f5199f3/src/main/java/me/ionar/salhack/module/movement/ElytraFlyModule.java"
+        ],
+        "distinctive": true,
+        "enabled": true
+      },
+      {
+        "id": "module-fastfall",
+        "name": "FastFall",
+        "categories": [
+          "movement"
+        ],
+        "sources": [
+          "https://boze.dev/features",
+          "https://github.com/kami-blue/client/blob/55008ea0ad1a9c691ebd19d3bbeee0eddf0ba823/src/main/java/me/zeroeightsix/kami/module/modules/movement/FastFall.kt"
+        ],
+        "distinctive": true,
+        "enabled": true
+      },
+      {
+        "id": "module-fastswim",
+        "name": "FastSwim",
+        "categories": [
+          "movement"
+        ],
+        "sources": [
+          "https://boze.dev/features",
+          "https://github.com/3arthqu4ke/3arthh4ck/blob/0410a0a04c5c2964a041097e273fde917dc38c54/src/main/java/me/earth/earthhack/impl/modules/movement/fastswim/FastSwim.java"
+        ],
+        "distinctive": true,
+        "enabled": true
+      },
+      {
+        "id": "module-grimdisabler",
+        "name": "GrimDisabler",
+        "categories": [
+          "movement"
+        ],
+        "sources": [
+          "https://boze.dev/features"
+        ],
+        "distinctive": true,
+        "enabled": true
+      },
+      {
+        "id": "module-hitboxclip",
+        "name": "HitBoxClip",
+        "categories": [
+          "movement"
+        ],
+        "sources": [
+          "https://boze.dev/features"
+        ],
+        "distinctive": true,
+        "enabled": true
+      },
+      {
+        "id": "module-holetp",
+        "name": "HoleTP",
+        "categories": [
+          "movement"
+        ],
+        "sources": [
+          "https://boze.dev/features",
+          "https://boze.dev/"
+        ],
+        "distinctive": true,
+        "enabled": true
+      },
+      {
+        "id": "module-icespeed",
+        "name": "IceSpeed",
+        "categories": [
+          "movement"
+        ],
+        "sources": [
+          "https://boze.dev/features",
+          "https://github.com/skiddermc/fdpclient/releases",
+          "https://github.com/CCBlueX/LiquidBounce/blob/8e62c71af604374a4f5a0ea37ad4aa9f23a06826/src/main/kotlin/net/ccbluex/liquidbounce/features/module/modules/movement/terrainspeed/icespeed/IceSpeed.kt",
+          "https://github.com/kami-blue/client/blob/55008ea0ad1a9c691ebd19d3bbeee0eddf0ba823/src/main/java/me/zeroeightsix/kami/module/modules/movement/IceSpeed.kt",
+          "https://github.com/3arthqu4ke/3arthh4ck/blob/0410a0a04c5c2964a041097e273fde917dc38c54/src/main/java/me/earth/earthhack/impl/modules/movement/icespeed/IceSpeed.java",
+          "https://github.com/SkidderMC/FDPClient/blob/67834c528b9ef0af47d785dbf8a1c6f033b65611/src/main/java/net/ccbluex/liquidbounce/features/module/modules/movement/IceSpeed.kt"
+        ],
+        "distinctive": true,
+        "enabled": true
+      },
+      {
+        "id": "module-longjump",
+        "name": "LongJump",
+        "categories": [
+          "movement"
+        ],
+        "sources": [
+          "https://docs.mioclient.me/servers/",
+          "https://boze.dev/features",
+          "https://github.com/MeteorDevelopment/meteor-client/blob/4f662b0470469f83ac1724fa7d52a4a121343fc2/src/main/java/meteordevelopment/meteorclient/systems/modules/movement/LongJump.java",
+          "https://github.com/CCBlueX/LiquidBounce/blob/8e62c71af604374a4f5a0ea37ad4aa9f23a06826/src/main/kotlin/net/ccbluex/liquidbounce/features/module/modules/movement/longjump/ModuleLongJump.kt",
+          "https://github.com/Pan4ur/ThunderHack-Recode/blob/c85b8292832a77fedf0d2bf8670b652e22a793e4/src/main/java/thunder/hack/modules/movement/LongJump.java",
+          "https://github.com/3arthqu4ke/3arthh4ck/blob/0410a0a04c5c2964a041097e273fde917dc38c54/src/main/java/me/earth/earthhack/impl/modules/movement/longjump/LongJump.java",
+          "https://github.com/SkidderMC/FDPClient/blob/67834c528b9ef0af47d785dbf8a1c6f033b65611/src/main/java/net/ccbluex/liquidbounce/features/module/modules/movement/LongJump.kt"
+        ],
+        "distinctive": true,
+        "enabled": true
+      },
+      {
+        "id": "module-nofall",
+        "name": "NoFall",
+        "categories": [
+          "movement",
+          "misc"
+        ],
+        "sources": [
+          "https://boze.dev/features",
+          "https://boze.dev/",
+          "https://github.com/MeteorDevelopment/meteor-client/blob/4f662b0470469f83ac1724fa7d52a4a121343fc2/src/main/java/meteordevelopment/meteorclient/systems/modules/movement/NoFall.java",
+          "https://github.com/Wurst-Imperium/Wurst7/blob/fc51a4ddf9fcac4d611623416b4d0823c70e5759/src/main/java/net/wurstclient/hacks/NoFallHack.java",
+          "https://github.com/CCBlueX/LiquidBounce/blob/8e62c71af604374a4f5a0ea37ad4aa9f23a06826/src/main/kotlin/net/ccbluex/liquidbounce/features/module/modules/player/nofall/ModuleNoFall.kt",
+          "https://github.com/BleachDev/BleachHack/blob/05974f7ee4328443e383f710625e3b6fd75fa973/src/main/java/org/bleachhack/module/mods/Nofall.java",
+          "https://github.com/Pan4ur/ThunderHack-Recode/blob/c85b8292832a77fedf0d2bf8670b652e22a793e4/src/main/java/thunder/hack/modules/movement/NoFall.java",
+          "https://github.com/kami-blue/client/blob/55008ea0ad1a9c691ebd19d3bbeee0eddf0ba823/src/main/java/me/zeroeightsix/kami/module/modules/player/NoFall.kt"
+        ],
+        "distinctive": false,
+        "enabled": true
+      },
+      {
+        "id": "module-noslow",
+        "name": "NoSlow",
+        "categories": [
+          "movement"
+        ],
+        "sources": [
+          "https://docs.mioclient.me/servers/",
+          "https://boze.dev/features",
+          "https://boze.dev/",
+          "https://github.com/MeteorDevelopment/meteor-client/blob/4f662b0470469f83ac1724fa7d52a4a121343fc2/src/main/java/meteordevelopment/meteorclient/systems/modules/movement/NoSlow.java",
+          "https://github.com/CCBlueX/LiquidBounce/blob/8e62c71af604374a4f5a0ea37ad4aa9f23a06826/src/main/kotlin/net/ccbluex/liquidbounce/features/module/modules/movement/noslow/ModuleNoSlow.kt",
+          "https://github.com/BleachDev/BleachHack/blob/05974f7ee4328443e383f710625e3b6fd75fa973/src/main/java/org/bleachhack/module/mods/NoSlow.java",
+          "https://github.com/Pan4ur/ThunderHack-Recode/blob/c85b8292832a77fedf0d2bf8670b652e22a793e4/src/main/java/thunder/hack/modules/movement/NoSlow.java",
+          "https://github.com/ionar2/salhack/blob/1c979f2415f503fe954e13cf76594b353f5199f3/src/main/java/me/ionar/salhack/module/movement/NoSlowModule.java"
+        ],
+        "distinctive": false,
+        "enabled": true
+      },
+      {
+        "id": "module-noswimpose",
+        "name": "NoSwimPose",
+        "categories": [
+          "movement"
+        ],
+        "sources": [
+          "https://boze.dev/features"
+        ],
+        "distinctive": false,
+        "enabled": true
+      },
+      {
+        "id": "module-packetfly",
+        "name": "PacketFly",
+        "categories": [
+          "movement"
+        ],
+        "sources": [
+          "https://boze.dev/features",
+          "https://boze.dev/",
+          "https://github.com/BleachDev/BleachHack/blob/05974f7ee4328443e383f710625e3b6fd75fa973/src/main/java/org/bleachhack/module/mods/PacketFly.java",
+          "https://github.com/Pan4ur/ThunderHack-Recode/blob/c85b8292832a77fedf0d2bf8670b652e22a793e4/src/main/java/thunder/hack/modules/movement/PacketFly.java",
+          "https://github.com/AntiCope/meteor-rejects/blob/6a56030ca7481daf9655ca67d3c0750b9fdf1f8b/src/main/java/anticope/rejects/modules/PacketFly.java",
+          "https://github.com/KassuK1/BlackOut/blob/fd813e1356eb98eefa9707a40c8e47707bae1ba6/src/main/java/kassuk/addon/blackout/modules/PacketFly.java",
+          "https://github.com/3arthqu4ke/3arthh4ck/blob/0410a0a04c5c2964a041097e273fde917dc38c54/src/main/java/me/earth/earthhack/impl/modules/movement/packetfly/PacketFly.java",
+          "https://github.com/ionar2/salhack/blob/1c979f2415f503fe954e13cf76594b353f5199f3/src/main/java/me/ionar/salhack/module/exploit/PacketFlyModule.java"
+        ],
+        "distinctive": true,
+        "enabled": true
+      },
+      {
+        "id": "module-rockettweaks",
+        "name": "RocketTweaks",
+        "categories": [
+          "movement"
+        ],
+        "sources": [
+          "https://boze.dev/features"
+        ],
+        "distinctive": true,
+        "enabled": true
+      },
+      {
+        "id": "module-tickshift",
+        "name": "TickShift",
+        "categories": [
+          "movement"
+        ],
+        "sources": [
+          "https://boze.dev/features",
+          "https://github.com/Pan4ur/ThunderHack-Recode/blob/c85b8292832a77fedf0d2bf8670b652e22a793e4/src/main/java/thunder/hack/modules/movement/TickShift.java",
+          "https://github.com/KassuK1/BlackOut/blob/fd813e1356eb98eefa9707a40c8e47707bae1ba6/src/main/java/kassuk/addon/blackout/modules/TickShift.java",
+          "https://github.com/3arthqu4ke/3arthh4ck/blob/0410a0a04c5c2964a041097e273fde917dc38c54/src/main/java/me/earth/earthhack/impl/modules/movement/tickshift/TickShift.java",
+          "https://github.com/Lambda-Client/lambda/blob/e826e15a8c74c09b80075eee41156cdec53ffcc2/src/main/kotlin/com/lambda/module/modules/movement/TickShift.kt"
+        ],
+        "distinctive": true,
+        "enabled": true
+      },
+      {
+        "id": "module-tridentplus",
+        "name": "TridentPlus",
+        "categories": [
+          "movement"
+        ],
+        "sources": [
+          "https://boze.dev/features"
+        ],
+        "distinctive": false,
+        "enabled": true
+      },
+      {
+        "id": "module-highjump",
+        "name": "HighJump",
+        "categories": [
+          "movement"
+        ],
+        "sources": [
+          "https://github.com/MeteorDevelopment/meteor-client/blob/4f662b0470469f83ac1724fa7d52a4a121343fc2/src/main/java/meteordevelopment/meteorclient/systems/modules/movement/HighJump.java",
+          "https://github.com/Wurst-Imperium/Wurst7/blob/fc51a4ddf9fcac4d611623416b4d0823c70e5759/src/main/java/net/wurstclient/hacks/HighJumpHack.java",
+          "https://github.com/CCBlueX/LiquidBounce/blob/8e62c71af604374a4f5a0ea37ad4aa9f23a06826/src/main/kotlin/net/ccbluex/liquidbounce/features/module/modules/movement/highjump/ModuleHighJump.kt",
+          "https://github.com/3arthqu4ke/3arthh4ck/blob/0410a0a04c5c2964a041097e273fde917dc38c54/src/main/java/me/earth/earthhack/impl/modules/movement/highjump/HighJump.java",
+          "https://github.com/SkidderMC/FDPClient/blob/67834c528b9ef0af47d785dbf8a1c6f033b65611/src/main/java/net/ccbluex/liquidbounce/features/module/modules/movement/HighJump.kt"
+        ],
+        "distinctive": true,
+        "enabled": true
+      },
+      {
+        "id": "module-waterwalk",
+        "name": "WaterWalk",
+        "categories": [
+          "movement"
+        ],
+        "sources": [],
+        "distinctive": true,
+        "enabled": false
+      },
+      {
+        "id": "module-wallclimb",
+        "name": "WallClimb",
+        "categories": [
+          "movement"
+        ],
+        "sources": [
+          "https://github.com/SkidderMC/FDPClient/blob/67834c528b9ef0af47d785dbf8a1c6f033b65611/src/main/java/net/ccbluex/liquidbounce/features/module/modules/movement/WallClimb.kt"
+        ],
+        "distinctive": true,
+        "enabled": true
+      },
+      {
+        "id": "module-antifall",
+        "name": "AntiFall",
+        "categories": [
+          "movement"
+        ],
+        "sources": [],
+        "distinctive": false,
+        "enabled": false
+      },
+      {
+        "id": "module-noclip",
+        "name": "NoClip",
+        "categories": [
+          "movement"
+        ],
+        "sources": [
+          "https://github.com/Wurst-Imperium/Wurst7/blob/fc51a4ddf9fcac4d611623416b4d0823c70e5759/src/main/java/net/wurstclient/hacks/NoClipHack.java",
+          "https://github.com/CCBlueX/LiquidBounce/blob/8e62c71af604374a4f5a0ea37ad4aa9f23a06826/src/main/kotlin/net/ccbluex/liquidbounce/features/module/modules/movement/ModuleNoClip.kt",
+          "https://github.com/SkidderMC/FDPClient/blob/67834c528b9ef0af47d785dbf8a1c6f033b65611/src/main/java/net/ccbluex/liquidbounce/features/module/modules/movement/NoClip.kt"
+        ],
+        "distinctive": true,
+        "enabled": true
+      },
+      {
+        "id": "module-noweb",
+        "name": "NoWeb",
+        "categories": [
+          "movement"
+        ],
+        "sources": [
+          "https://github.com/Wurst-Imperium/Wurst7/blob/fc51a4ddf9fcac4d611623416b4d0823c70e5759/src/main/java/net/wurstclient/hacks/NoWebHack.java",
+          "https://github.com/CCBlueX/LiquidBounce/blob/8e62c71af604374a4f5a0ea37ad4aa9f23a06826/src/main/kotlin/net/ccbluex/liquidbounce/features/module/modules/movement/noweb/ModuleNoWeb.kt",
+          "https://github.com/SkidderMC/FDPClient/blob/67834c528b9ef0af47d785dbf8a1c6f033b65611/src/main/java/net/ccbluex/liquidbounce/features/module/modules/movement/NoWeb.kt"
+        ],
+        "distinctive": false,
+        "enabled": true
+      },
+      {
+        "id": "module-inventorymove",
+        "name": "InventoryMove",
+        "categories": [
+          "movement",
+          "misc"
+        ],
+        "sources": [
+          "https://github.com/CCBlueX/LiquidBounce/blob/8e62c71af604374a4f5a0ea37ad4aa9f23a06826/src/main/kotlin/net/ccbluex/liquidbounce/features/module/modules/movement/inventorymove/ModuleInventoryMove.kt",
+          "https://github.com/kami-blue/client/blob/55008ea0ad1a9c691ebd19d3bbeee0eddf0ba823/src/main/java/me/zeroeightsix/kami/module/modules/movement/InventoryMove.kt",
+          "https://github.com/Lambda-Client/lambda/blob/e826e15a8c74c09b80075eee41156cdec53ffcc2/src/main/kotlin/com/lambda/module/modules/player/InventoryMove.kt",
+          "https://github.com/SkidderMC/FDPClient/blob/67834c528b9ef0af47d785dbf8a1c6f033b65611/src/main/java/net/ccbluex/liquidbounce/features/module/modules/movement/InvMove.kt",
+          "https://github.com/MeteorDevelopment/meteor-client/blob/4f662b0470469f83ac1724fa7d52a4a121343fc2/src/main/java/meteordevelopment/meteorclient/systems/modules/movement/GUIMove.java",
+          "https://github.com/Pan4ur/ThunderHack-Recode/blob/c85b8292832a77fedf0d2bf8670b652e22a793e4/src/main/java/thunder/hack/modules/movement/GuiMove.java"
+        ],
+        "distinctive": false,
+        "enabled": true,
+        "aliases": [
+          "InvMove",
+          "GuiMove"
+        ]
+      },
+      {
+        "id": "module-airplace",
+        "name": "AirPlace",
+        "categories": [
+          "misc"
+        ],
+        "sources": [
+          "https://boze.dev/features",
+          "https://boze.dev/",
+          "https://github.com/skiddermc/fdpclient/releases",
+          "https://github.com/MeteorDevelopment/meteor-client/blob/4f662b0470469f83ac1724fa7d52a4a121343fc2/src/main/java/meteordevelopment/meteorclient/systems/modules/player/AirPlace.java",
+          "https://github.com/Wurst-Imperium/Wurst7/blob/fc51a4ddf9fcac4d611623416b4d0823c70e5759/src/main/java/net/wurstclient/hacks/AirPlaceHack.java",
+          "https://github.com/CCBlueX/LiquidBounce/blob/8e62c71af604374a4f5a0ea37ad4aa9f23a06826/src/main/kotlin/net/ccbluex/liquidbounce/features/module/modules/world/ModuleAirPlace.kt",
+          "https://github.com/BleachDev/BleachHack/blob/05974f7ee4328443e383f710625e3b6fd75fa973/src/main/java/org/bleachhack/module/mods/AirPlace.java",
+          "https://github.com/Pan4ur/ThunderHack-Recode/blob/c85b8292832a77fedf0d2bf8670b652e22a793e4/src/main/java/thunder/hack/modules/player/AirPlace.java"
+        ],
+        "distinctive": true,
+        "enabled": true
+      },
+      {
+        "id": "module-antiaim",
+        "name": "AntiAim",
+        "categories": [
+          "combat",
+          "misc"
+        ],
+        "sources": [
+          "https://boze.dev/features",
+          "https://github.com/skiddermc/fdpclient/releases",
+          "https://github.com/Pan4ur/ThunderHack-Recode/blob/c85b8292832a77fedf0d2bf8670b652e22a793e4/src/main/java/thunder/hack/modules/player/AntiAim.java",
+          "https://github.com/KassuK1/BlackOut/blob/fd813e1356eb98eefa9707a40c8e47707bae1ba6/src/main/java/kassuk/addon/blackout/modules/AntiAim.java",
+          "https://github.com/3arthqu4ke/3arthh4ck/blob/0410a0a04c5c2964a041097e273fde917dc38c54/src/main/java/me/earth/earthhack/impl/modules/misc/antiaim/AntiAim.java",
+          "https://github.com/SkidderMC/FDPClient/blob/67834c528b9ef0af47d785dbf8a1c6f033b65611/src/main/java/net/ccbluex/liquidbounce/features/module/modules/combat/AntiAim.kt",
+          "https://github.com/Lambda-Client/lambda/blob/e826e15a8c74c09b80075eee41156cdec53ffcc2/src/main/kotlin/com/lambda/module/modules/player/AntiAim.kt"
+        ],
+        "distinctive": true,
+        "enabled": true
+      },
+      {
+        "id": "module-antihunger",
+        "name": "AntiHunger",
+        "categories": [
+          "movement",
+          "misc"
+        ],
+        "sources": [
+          "https://boze.dev/features",
+          "https://github.com/MeteorDevelopment/meteor-client/blob/4f662b0470469f83ac1724fa7d52a4a121343fc2/src/main/java/meteordevelopment/meteorclient/systems/modules/player/AntiHunger.java",
+          "https://github.com/Wurst-Imperium/Wurst7/blob/fc51a4ddf9fcac4d611623416b4d0823c70e5759/src/main/java/net/wurstclient/hacks/AntiHungerHack.java",
+          "https://github.com/CCBlueX/LiquidBounce/blob/8e62c71af604374a4f5a0ea37ad4aa9f23a06826/src/main/kotlin/net/ccbluex/liquidbounce/features/module/modules/exploit/ModuleAntiHunger.kt",
+          "https://github.com/BleachDev/BleachHack/blob/05974f7ee4328443e383f710625e3b6fd75fa973/src/main/java/org/bleachhack/module/mods/AntiHunger.java",
+          "https://github.com/Pan4ur/ThunderHack-Recode/blob/c85b8292832a77fedf0d2bf8670b652e22a793e4/src/main/java/thunder/hack/modules/player/AntiHunger.java",
+          "https://github.com/kami-blue/client/blob/55008ea0ad1a9c691ebd19d3bbeee0eddf0ba823/src/main/java/me/zeroeightsix/kami/module/modules/movement/AntiHunger.kt",
+          "https://github.com/ionar2/salhack/blob/1c979f2415f503fe954e13cf76594b353f5199f3/src/main/java/me/ionar/salhack/module/exploit/AntiHungerModule.java"
+        ],
+        "distinctive": true,
+        "enabled": true
+      },
+      {
+        "id": "module-autoarmor",
+        "name": "AutoArmor",
+        "categories": [
+          "combat",
+          "misc"
+        ],
+        "sources": [
+          "https://boze.dev/features",
+          "https://boze.dev/",
+          "https://futureclient.net/",
+          "https://www.vape.gg/changelog/v4",
+          "https://github.com/MeteorDevelopment/meteor-client/blob/4f662b0470469f83ac1724fa7d52a4a121343fc2/src/main/java/meteordevelopment/meteorclient/systems/modules/combat/AutoArmor.java",
+          "https://github.com/Wurst-Imperium/Wurst7/blob/fc51a4ddf9fcac4d611623416b4d0823c70e5759/src/main/java/net/wurstclient/hacks/AutoArmorHack.java",
+          "https://github.com/CCBlueX/LiquidBounce/blob/8e62c71af604374a4f5a0ea37ad4aa9f23a06826/src/main/kotlin/net/ccbluex/liquidbounce/features/module/modules/combat/autoarmor/ModuleAutoArmor.kt",
+          "https://github.com/BleachDev/BleachHack/blob/05974f7ee4328443e383f710625e3b6fd75fa973/src/main/java/org/bleachhack/module/mods/AutoArmor.java"
+        ],
+        "distinctive": false,
+        "enabled": true
+      },
+      {
+        "id": "module-clientspoof",
+        "name": "ClientSpoof",
+        "categories": [
+          "misc"
+        ],
+        "sources": [
+          "https://boze.dev/features",
+          "https://github.com/Pan4ur/ThunderHack-Recode/blob/c85b8292832a77fedf0d2bf8670b652e22a793e4/src/main/java/thunder/hack/modules/client/ClientSpoof.java"
+        ],
+        "distinctive": true,
+        "enabled": true
+      },
+      {
+        "id": "module-fakeplayer",
+        "name": "FakePlayer",
+        "categories": [
+          "combat",
+          "misc"
+        ],
+        "sources": [
+          "https://boze.dev/features",
+          "https://boze.dev/",
+          "https://github.com/MeteorDevelopment/meteor-client/blob/4f662b0470469f83ac1724fa7d52a4a121343fc2/src/main/java/meteordevelopment/meteorclient/systems/modules/player/FakePlayer.java",
+          "https://github.com/CCBlueX/LiquidBounce/blob/8e62c71af604374a4f5a0ea37ad4aa9f23a06826/src/main/kotlin/net/ccbluex/liquidbounce/features/command/commands/ingame/fakeplayer/FakePlayer.kt",
+          "https://github.com/Pan4ur/ThunderHack-Recode/blob/c85b8292832a77fedf0d2bf8670b652e22a793e4/src/main/java/thunder/hack/modules/misc/FakePlayer.java",
+          "https://github.com/kami-blue/client/blob/55008ea0ad1a9c691ebd19d3bbeee0eddf0ba823/src/main/java/me/zeroeightsix/kami/module/modules/misc/FakePlayer.kt",
+          "https://github.com/3arthqu4ke/3arthh4ck/blob/0410a0a04c5c2964a041097e273fde917dc38c54/src/main/java/me/earth/earthhack/impl/modules/player/fakeplayer/FakePlayer.java",
+          "https://github.com/ionar2/salhack/blob/1c979f2415f503fe954e13cf76594b353f5199f3/src/main/java/me/ionar/salhack/module/misc/FakePlayer.java"
+        ],
+        "distinctive": false,
+        "enabled": true
+      },
+      {
+        "id": "module-fastlatency",
+        "name": "FastLatency",
+        "categories": [
+          "misc"
+        ],
+        "sources": [
+          "https://boze.dev/features",
+          "https://github.com/Pan4ur/ThunderHack-Recode/blob/c85b8292832a77fedf0d2bf8670b652e22a793e4/src/main/java/thunder/hack/modules/client/FastLatency.java"
+        ],
+        "distinctive": true,
+        "enabled": true
+      },
+      {
+        "id": "module-fastuse",
+        "name": "FastUse",
+        "categories": [
+          "misc"
+        ],
+        "sources": [
+          "https://boze.dev/features",
+          "https://github.com/MeteorDevelopment/meteor-client/blob/4f662b0470469f83ac1724fa7d52a4a121343fc2/src/main/java/meteordevelopment/meteorclient/systems/modules/player/FastUse.java",
+          "https://github.com/CCBlueX/LiquidBounce/blob/8e62c71af604374a4f5a0ea37ad4aa9f23a06826/src/main/kotlin/net/ccbluex/liquidbounce/features/module/modules/player/ModuleFastUse.kt",
+          "https://github.com/BleachDev/BleachHack/blob/05974f7ee4328443e383f710625e3b6fd75fa973/src/main/java/org/bleachhack/module/mods/FastUse.java",
+          "https://github.com/Pan4ur/ThunderHack-Recode/blob/c85b8292832a77fedf0d2bf8670b652e22a793e4/src/main/java/thunder/hack/modules/player/FastUse.java",
+          "https://github.com/kami-blue/client/blob/55008ea0ad1a9c691ebd19d3bbeee0eddf0ba823/src/main/java/me/zeroeightsix/kami/module/modules/player/FastUse.kt",
+          "https://github.com/SkidderMC/FDPClient/blob/67834c528b9ef0af47d785dbf8a1c6f033b65611/src/main/java/net/ccbluex/liquidbounce/features/module/modules/player/FastUse.kt"
+        ],
+        "distinctive": false,
+        "enabled": true
+      },
+      {
+        "id": "module-invcleaner",
+        "name": "InvCleaner",
+        "categories": [
+          "misc"
+        ],
+        "sources": [
+          "https://boze.dev/features",
+          "https://boze.dev/",
+          "https://www.vape.gg/changelog/v4"
+        ],
+        "distinctive": true,
+        "enabled": true
+      },
+      {
+        "id": "module-noentitytrace",
+        "name": "NoEntityTrace",
+        "categories": [
+          "misc"
+        ],
+        "sources": [
+          "https://boze.dev/features",
+          "https://github.com/Pan4ur/ThunderHack-Recode/blob/c85b8292832a77fedf0d2bf8670b652e22a793e4/src/main/java/thunder/hack/modules/player/NoEntityTrace.java",
+          "https://github.com/kami-blue/client/blob/55008ea0ad1a9c691ebd19d3bbeee0eddf0ba823/src/main/java/me/zeroeightsix/kami/module/modules/player/NoEntityTrace.kt"
+        ],
+        "distinctive": false,
+        "enabled": true
+      },
+      {
+        "id": "module-noghostblocks",
+        "name": "NoGhostBlocks",
+        "categories": [
+          "misc"
+        ],
+        "sources": [
+          "https://boze.dev/features",
+          "https://github.com/MeteorDevelopment/meteor-client/blob/4f662b0470469f83ac1724fa7d52a4a121343fc2/src/main/java/meteordevelopment/meteorclient/systems/modules/world/NoGhostBlocks.java"
+        ],
+        "distinctive": true,
+        "enabled": true
+      },
+      {
+        "id": "module-nojumpdelay",
+        "name": "NoJumpDelay",
+        "categories": [
+          "movement",
+          "misc"
+        ],
+        "sources": [
+          "https://boze.dev/features",
+          "https://github.com/CCBlueX/LiquidBounce/blob/8e62c71af604374a4f5a0ea37ad4aa9f23a06826/src/main/kotlin/net/ccbluex/liquidbounce/features/module/modules/movement/ModuleNoJumpDelay.kt",
+          "https://github.com/Pan4ur/ThunderHack-Recode/blob/c85b8292832a77fedf0d2bf8670b652e22a793e4/src/main/java/thunder/hack/modules/player/NoJumpDelay.java",
+          "https://github.com/Nekiplay/MeteorPlus/blob/517dc032b5bfebf6ead8daabd37dd3be7c2b2308/src/main/java/nekiplay/meteorplus/features/modules/movement/NoJumpDelay.java",
+          "https://github.com/AntiCope/meteor-rejects/blob/6a56030ca7481daf9655ca67d3c0750b9fdf1f8b/src/main/java/anticope/rejects/modules/NoJumpDelay.java",
+          "https://github.com/SkidderMC/FDPClient/blob/67834c528b9ef0af47d785dbf8a1c6f033b65611/src/main/java/net/ccbluex/liquidbounce/features/module/modules/movement/NoJumpDelay.kt"
+        ],
+        "distinctive": false,
+        "enabled": true
+      },
+      {
+        "id": "module-norotate",
+        "name": "NoRotate",
+        "categories": [
+          "movement",
+          "misc"
+        ],
+        "sources": [
+          "https://boze.dev/features",
+          "https://github.com/MeteorDevelopment/meteor-client/blob/4f662b0470469f83ac1724fa7d52a4a121343fc2/src/main/java/meteordevelopment/meteorclient/systems/modules/player/NoRotate.java",
+          "https://github.com/3arthqu4ke/3arthh4ck/blob/0410a0a04c5c2964a041097e273fde917dc38c54/src/main/java/me/earth/earthhack/impl/modules/player/norotate/NoRotate.java",
+          "https://github.com/ionar2/salhack/blob/1c979f2415f503fe954e13cf76594b353f5199f3/src/main/java/me/ionar/salhack/module/movement/NoRotateModule.java"
+        ],
+        "distinctive": false,
+        "enabled": true
+      },
+      {
+        "id": "module-nuker",
+        "name": "Nuker",
+        "categories": [
+          "misc"
+        ],
+        "sources": [
+          "https://boze.dev/features",
+          "https://boze.dev/",
+          "https://github.com/MeteorDevelopment/meteor-client/blob/4f662b0470469f83ac1724fa7d52a4a121343fc2/src/main/java/meteordevelopment/meteorclient/systems/modules/world/Nuker.java",
+          "https://github.com/Wurst-Imperium/Wurst7/blob/fc51a4ddf9fcac4d611623416b4d0823c70e5759/src/main/java/net/wurstclient/hacks/NukerHack.java",
+          "https://github.com/CCBlueX/LiquidBounce/blob/8e62c71af604374a4f5a0ea37ad4aa9f23a06826/src/main/kotlin/net/ccbluex/liquidbounce/features/module/modules/world/nuker/ModuleNuker.kt",
+          "https://github.com/BleachDev/BleachHack/blob/05974f7ee4328443e383f710625e3b6fd75fa973/src/main/java/org/bleachhack/module/mods/Nuker.java",
+          "https://github.com/Pan4ur/ThunderHack-Recode/blob/c85b8292832a77fedf0d2bf8670b652e22a793e4/src/main/java/thunder/hack/modules/misc/Nuker.java",
+          "https://github.com/3arthqu4ke/3arthh4ck/blob/0410a0a04c5c2964a041097e273fde917dc38c54/src/main/java/me/earth/earthhack/impl/modules/misc/nuker/Nuker.java"
+        ],
+        "distinctive": true,
+        "enabled": true
+      },
+      {
+        "id": "module-packetcanceller",
+        "name": "PacketCanceller",
+        "categories": [
+          "misc"
+        ],
+        "sources": [
+          "https://boze.dev/features",
+          "https://github.com/MeteorDevelopment/meteor-client/blob/4f662b0470469f83ac1724fa7d52a4a121343fc2/src/main/java/meteordevelopment/meteorclient/systems/modules/misc/PacketCanceller.java",
+          "https://github.com/ionar2/salhack/blob/1c979f2415f503fe954e13cf76594b353f5199f3/src/main/java/me/ionar/salhack/module/exploit/PacketCancellerModule.java"
+        ],
+        "distinctive": true,
+        "enabled": true
+      },
+      {
+        "id": "module-pingspoof",
+        "name": "PingSpoof",
+        "categories": [
+          "misc"
+        ],
+        "sources": [
+          "https://boze.dev/features",
+          "https://github.com/CCBlueX/LiquidBounce/blob/8e62c71af604374a4f5a0ea37ad4aa9f23a06826/src/main/kotlin/net/ccbluex/liquidbounce/features/module/modules/exploit/ModulePingSpoof.kt",
+          "https://github.com/KassuK1/BlackOut/blob/fd813e1356eb98eefa9707a40c8e47707bae1ba6/src/main/java/kassuk/addon/blackout/modules/PingSpoof.java",
+          "https://github.com/kami-blue/client/blob/55008ea0ad1a9c691ebd19d3bbeee0eddf0ba823/src/main/java/me/zeroeightsix/kami/module/modules/misc/PingSpoof.kt",
+          "https://github.com/3arthqu4ke/3arthh4ck/blob/0410a0a04c5c2964a041097e273fde917dc38c54/src/main/java/me/earth/earthhack/impl/modules/misc/pingspoof/PingSpoof.java",
+          "https://github.com/SkidderMC/FDPClient/blob/67834c528b9ef0af47d785dbf8a1c6f033b65611/src/main/java/net/ccbluex/liquidbounce/features/module/modules/exploit/PingSpoof.kt"
+        ],
+        "distinctive": false,
+        "enabled": true
+      },
+      {
+        "id": "module-portalgodmode",
+        "name": "PortalGodMode",
+        "categories": [
+          "misc"
+        ],
+        "sources": [
+          "https://boze.dev/features",
+          "https://github.com/Pan4ur/ThunderHack-Recode/blob/c85b8292832a77fedf0d2bf8670b652e22a793e4/src/main/java/thunder/hack/modules/player/PortalGodMode.java",
+          "https://github.com/etianl/Trouser-Streak/blob/fc906fa3405ef1e65d4aea3ca2f7e42531871282/src/main/java/pwn/noobs/trouserstreak/modules/PortalGodMode.java",
+          "https://github.com/kami-blue/client/blob/55008ea0ad1a9c691ebd19d3bbeee0eddf0ba823/src/main/java/me/zeroeightsix/kami/module/modules/player/PortalGodMode.kt",
+          "https://github.com/ionar2/salhack/blob/1c979f2415f503fe954e13cf76594b353f5199f3/src/main/java/me/ionar/salhack/module/exploit/PortalGodModeModule.java"
+        ],
+        "distinctive": true,
+        "enabled": true
+      },
+      {
+        "id": "module-rotationlock",
+        "name": "RotationLock",
+        "categories": [
+          "misc"
+        ],
+        "sources": [
+          "https://boze.dev/features",
+          "https://github.com/Lambda-Client/lambda/blob/e826e15a8c74c09b80075eee41156cdec53ffcc2/src/main/kotlin/com/lambda/module/modules/player/RotationLock.kt"
+        ],
+        "distinctive": true,
+        "enabled": true
+      },
+      {
+        "id": "module-scaffold",
+        "name": "Scaffold",
+        "categories": [
+          "movement",
+          "misc"
+        ],
+        "sources": [
+          "https://docs.mioclient.me/faq/",
+          "https://boze.dev/features",
+          "https://boze.dev/",
+          "https://github.com/MeteorDevelopment/meteor-client/blob/4f662b0470469f83ac1724fa7d52a4a121343fc2/src/main/java/meteordevelopment/meteorclient/systems/modules/movement/Scaffold.java",
+          "https://github.com/CCBlueX/LiquidBounce/blob/8e62c71af604374a4f5a0ea37ad4aa9f23a06826/src/main/kotlin/net/ccbluex/liquidbounce/features/module/modules/world/scaffold/ModuleScaffold.kt",
+          "https://github.com/BleachDev/BleachHack/blob/05974f7ee4328443e383f710625e3b6fd75fa973/src/main/java/org/bleachhack/module/mods/Scaffold.java",
+          "https://github.com/Pan4ur/ThunderHack-Recode/blob/c85b8292832a77fedf0d2bf8670b652e22a793e4/src/main/java/thunder/hack/modules/movement/Scaffold.java",
+          "https://github.com/kami-blue/client/blob/55008ea0ad1a9c691ebd19d3bbeee0eddf0ba823/src/main/java/me/zeroeightsix/kami/module/modules/player/Scaffold.kt"
+        ],
+        "distinctive": true,
+        "enabled": true
+      },
+      {
+        "id": "module-skinblinker",
+        "name": "SkinBlinker",
+        "categories": [
+          "misc"
+        ],
+        "sources": [
+          "https://boze.dev/features"
+        ],
+        "distinctive": true,
+        "enabled": true
+      },
+      {
+        "id": "module-wallinteract",
+        "name": "WallInteract",
+        "categories": [
+          "misc"
+        ],
+        "sources": [
+          "https://boze.dev/features"
+        ],
+        "distinctive": true,
+        "enabled": true
+      },
+      {
+        "id": "module-xcarry",
+        "name": "XCarry",
+        "categories": [
+          "misc"
+        ],
+        "sources": [
+          "https://boze.dev/features",
+          "https://github.com/Pan4ur/ThunderHack-Recode/blob/c85b8292832a77fedf0d2bf8670b652e22a793e4/src/main/java/thunder/hack/modules/player/XCarry.java",
+          "https://github.com/kami-blue/client/blob/55008ea0ad1a9c691ebd19d3bbeee0eddf0ba823/src/main/java/me/zeroeightsix/kami/module/modules/player/XCarry.kt",
+          "https://github.com/3arthqu4ke/3arthh4ck/blob/0410a0a04c5c2964a041097e273fde917dc38c54/src/main/java/me/earth/earthhack/impl/modules/player/xcarry/XCarry.java",
+          "https://github.com/ionar2/salhack/blob/1c979f2415f503fe954e13cf76594b353f5199f3/src/main/java/me/ionar/salhack/module/misc/XCarryModule.java"
+        ],
+        "distinctive": true,
+        "enabled": true
+      },
+      {
+        "id": "module-fastplace",
+        "name": "FastPlace",
+        "categories": [
+          "misc"
+        ],
+        "sources": [
+          "https://github.com/Wurst-Imperium/Wurst7/blob/fc51a4ddf9fcac4d611623416b4d0823c70e5759/src/main/java/net/wurstclient/hacks/FastPlaceHack.java",
+          "https://github.com/CCBlueX/LiquidBounce/blob/8e62c71af604374a4f5a0ea37ad4aa9f23a06826/src/main/kotlin/net/ccbluex/liquidbounce/features/module/modules/world/ModuleFastPlace.kt",
+          "https://github.com/3arthqu4ke/3arthh4ck/blob/0410a0a04c5c2964a041097e273fde917dc38c54/src/main/java/me/earth/earthhack/impl/modules/player/fastplace/FastPlace.java",
+          "https://github.com/ionar2/salhack/blob/1c979f2415f503fe954e13cf76594b353f5199f3/src/main/java/me/ionar/salhack/module/world/FastPlaceModule.java",
+          "https://github.com/SkidderMC/FDPClient/blob/67834c528b9ef0af47d785dbf8a1c6f033b65611/src/main/java/net/ccbluex/liquidbounce/features/module/modules/other/FastPlace.kt"
+        ],
+        "distinctive": false,
+        "enabled": true
+      },
+      {
+        "id": "module-fastbreak",
+        "name": "FastBreak",
+        "categories": [
+          "movement",
+          "misc"
+        ],
+        "sources": [
+          "https://github.com/Wurst-Imperium/Wurst7/blob/fc51a4ddf9fcac4d611623416b4d0823c70e5759/src/main/java/net/wurstclient/hacks/FastBreakHack.java",
+          "https://github.com/CCBlueX/LiquidBounce/blob/8e62c71af604374a4f5a0ea37ad4aa9f23a06826/src/main/kotlin/net/ccbluex/liquidbounce/features/module/modules/world/ModuleFastBreak.kt",
+          "https://github.com/kami-blue/client/blob/55008ea0ad1a9c691ebd19d3bbeee0eddf0ba823/src/main/java/me/zeroeightsix/kami/module/modules/player/FastBreak.kt",
+          "https://github.com/SkidderMC/FDPClient/blob/67834c528b9ef0af47d785dbf8a1c6f033b65611/src/main/java/net/ccbluex/liquidbounce/features/module/modules/movement/FastBreak.kt",
+          "https://github.com/Lambda-Client/lambda/blob/e826e15a8c74c09b80075eee41156cdec53ffcc2/src/main/kotlin/com/lambda/module/modules/player/FastBreak.kt"
+        ],
+        "distinctive": false,
+        "enabled": true
+      },
+      {
+        "id": "module-fastmine",
+        "name": "FastMine",
+        "categories": [
+          "misc"
+        ],
+        "sources": [],
+        "distinctive": false,
+        "enabled": false
+      },
+      {
+        "id": "module-antispectator",
+        "name": "AntiSpectator",
+        "categories": [
+          "misc"
+        ],
+        "sources": [],
+        "distinctive": true,
+        "enabled": false
+      },
+      {
+        "id": "module-chestaura",
+        "name": "ChestAura",
+        "categories": [
+          "misc"
+        ],
+        "sources": [
+          "https://github.com/CCBlueX/LiquidBounce/blob/8e62c71af604374a4f5a0ea37ad4aa9f23a06826/src/main/kotlin/net/ccbluex/liquidbounce/features/module/modules/player/cheststealer/features/FeatureChestAura.kt",
+          "https://github.com/AntiCope/meteor-rejects/blob/6a56030ca7481daf9655ca67d3c0750b9fdf1f8b/src/main/java/anticope/rejects/modules/ChestAura.java",
+          "https://github.com/SkidderMC/FDPClient/blob/67834c528b9ef0af47d785dbf8a1c6f033b65611/src/main/java/net/ccbluex/liquidbounce/features/module/modules/other/ChestAura.kt"
+        ],
+        "distinctive": true,
+        "enabled": true
+      },
+      {
+        "id": "module-bednuker",
+        "name": "BedNuker",
+        "categories": [
+          "misc"
+        ],
+        "sources": [],
+        "distinctive": true,
+        "enabled": false
+      },
+      {
+        "id": "module-chams",
+        "name": "Chams",
+        "categories": [
+          "render"
+        ],
+        "sources": [
+          "https://boze.dev/features",
+          "https://boze.dev/",
+          "https://github.com/MeteorDevelopment/meteor-client/blob/4f662b0470469f83ac1724fa7d52a4a121343fc2/src/main/java/meteordevelopment/meteorclient/systems/modules/render/Chams.java",
+          "https://github.com/CCBlueX/LiquidBounce/blob/8e62c71af604374a4f5a0ea37ad4aa9f23a06826/src/main/kotlin/net/ccbluex/liquidbounce/features/module/modules/render/ModuleChams.kt",
+          "https://github.com/Pan4ur/ThunderHack-Recode/blob/c85b8292832a77fedf0d2bf8670b652e22a793e4/src/main/java/thunder/hack/modules/render/Chams.java",
+          "https://github.com/kami-blue/client/blob/55008ea0ad1a9c691ebd19d3bbeee0eddf0ba823/src/main/java/me/zeroeightsix/kami/module/modules/render/Chams.kt",
+          "https://github.com/3arthqu4ke/3arthh4ck/blob/0410a0a04c5c2964a041097e273fde917dc38c54/src/main/java/me/earth/earthhack/impl/modules/render/chams/Chams.java",
+          "https://github.com/SkidderMC/FDPClient/blob/67834c528b9ef0af47d785dbf8a1c6f033b65611/src/main/java/net/ccbluex/liquidbounce/features/module/modules/visual/Chams.kt"
+        ],
+        "distinctive": false,
+        "enabled": true
+      },
+      {
+        "id": "module-esp",
+        "name": "ESP",
+        "categories": [
+          "render"
+        ],
+        "sources": [
+          "https://boze.dev/features",
+          "https://boze.dev/",
+          "https://docs.vape.gg/intro/quick-start",
+          "https://github.com/MeteorDevelopment/meteor-client/blob/4f662b0470469f83ac1724fa7d52a4a121343fc2/src/main/java/meteordevelopment/meteorclient/systems/modules/render/ESP.java",
+          "https://github.com/CCBlueX/LiquidBounce/blob/8e62c71af604374a4f5a0ea37ad4aa9f23a06826/src/main/kotlin/net/ccbluex/liquidbounce/features/module/modules/render/esp/ModuleESP.kt",
+          "https://github.com/BleachDev/BleachHack/blob/05974f7ee4328443e383f710625e3b6fd75fa973/src/main/java/org/bleachhack/module/mods/ESP.java",
+          "https://github.com/Pan4ur/ThunderHack-Recode/blob/c85b8292832a77fedf0d2bf8670b652e22a793e4/src/main/java/thunder/hack/modules/render/ESP.java",
+          "https://github.com/kami-blue/client/blob/55008ea0ad1a9c691ebd19d3bbeee0eddf0ba823/src/main/java/me/zeroeightsix/kami/module/modules/render/ESP.kt"
+        ],
+        "distinctive": false,
+        "enabled": true
+      },
+      {
+        "id": "module-logoutspots",
+        "name": "LogoutSpots",
+        "categories": [
+          "render"
+        ],
+        "sources": [
+          "https://boze.dev/features",
+          "https://github.com/MeteorDevelopment/meteor-client/blob/4f662b0470469f83ac1724fa7d52a4a121343fc2/src/main/java/meteordevelopment/meteorclient/systems/modules/render/LogoutSpots.java",
+          "https://github.com/Pan4ur/ThunderHack-Recode/blob/c85b8292832a77fedf0d2bf8670b652e22a793e4/src/main/java/thunder/hack/modules/render/LogoutSpots.java",
+          "https://github.com/3arthqu4ke/3arthh4ck/blob/0410a0a04c5c2964a041097e273fde917dc38c54/src/main/java/me/earth/earthhack/impl/modules/render/logoutspots/LogoutSpots.java"
+        ],
+        "distinctive": false,
+        "enabled": true
+      },
+      {
+        "id": "module-popchams",
+        "name": "PopChams",
+        "categories": [
+          "render"
+        ],
+        "sources": [
+          "https://boze.dev/features",
+          "https://github.com/MeteorDevelopment/meteor-client/blob/4f662b0470469f83ac1724fa7d52a4a121343fc2/src/main/java/meteordevelopment/meteorclient/systems/modules/render/PopChams.java",
+          "https://github.com/Pan4ur/ThunderHack-Recode/blob/c85b8292832a77fedf0d2bf8670b652e22a793e4/src/main/java/thunder/hack/modules/render/PopChams.java",
+          "https://github.com/3arthqu4ke/3arthh4ck/blob/0410a0a04c5c2964a041097e273fde917dc38c54/src/main/java/me/earth/earthhack/impl/modules/render/popchams/PopChams.java"
+        ],
+        "distinctive": true,
+        "enabled": true
+      },
+      {
+        "id": "module-reachcircles",
+        "name": "ReachCircles",
+        "categories": [
+          "render"
+        ],
+        "sources": [
+          "https://boze.dev/features"
+        ],
+        "distinctive": true,
+        "enabled": true
+      },
+      {
+        "id": "module-worldesp",
+        "name": "WorldESP",
+        "categories": [
+          "render"
+        ],
+        "sources": [
+          "https://boze.dev/features"
+        ],
+        "distinctive": false,
+        "enabled": true
+      },
+      {
+        "id": "module-xray",
+        "name": "XRay",
+        "categories": [
+          "render"
+        ],
+        "sources": [
+          "https://docs.mioclient.me/faq/",
+          "https://boze.dev/features",
+          "https://boze.dev/",
+          "https://github.com/MeteorDevelopment/meteor-client/blob/4f662b0470469f83ac1724fa7d52a4a121343fc2/src/main/java/meteordevelopment/meteorclient/systems/modules/render/Xray.java",
+          "https://github.com/Wurst-Imperium/Wurst7/blob/fc51a4ddf9fcac4d611623416b4d0823c70e5759/src/main/java/net/wurstclient/hacks/XRayHack.java",
+          "https://github.com/CCBlueX/LiquidBounce/blob/8e62c71af604374a4f5a0ea37ad4aa9f23a06826/src/main/kotlin/net/ccbluex/liquidbounce/features/module/modules/render/ModuleXRay.kt",
+          "https://github.com/BleachDev/BleachHack/blob/05974f7ee4328443e383f710625e3b6fd75fa973/src/main/java/org/bleachhack/module/mods/Xray.java",
+          "https://github.com/Pan4ur/ThunderHack-Recode/blob/c85b8292832a77fedf0d2bf8670b652e22a793e4/src/main/java/thunder/hack/modules/render/XRay.java"
+        ],
+        "distinctive": false,
+        "enabled": true
+      },
+      {
+        "id": "module-entityesp",
+        "name": "EntityESP",
+        "categories": [
+          "render"
+        ],
+        "sources": [],
+        "distinctive": false,
+        "enabled": false
+      },
+      {
+        "id": "module-chestesp",
+        "name": "ChestESP",
+        "categories": [
+          "render"
+        ],
+        "sources": [
+          "https://github.com/Wurst-Imperium/Wurst7/blob/fc51a4ddf9fcac4d611623416b4d0823c70e5759/src/main/java/net/wurstclient/hacks/ChestEspHack.java"
+        ],
+        "distinctive": false,
+        "enabled": true
+      },
+      {
+        "id": "module-storageesp",
+        "name": "StorageESP",
+        "categories": [
+          "render"
+        ],
+        "sources": [
+          "https://github.com/MeteorDevelopment/meteor-client/blob/4f662b0470469f83ac1724fa7d52a4a121343fc2/src/main/java/meteordevelopment/meteorclient/systems/modules/render/StorageESP.java",
+          "https://github.com/CCBlueX/LiquidBounce/blob/8e62c71af604374a4f5a0ea37ad4aa9f23a06826/src/main/kotlin/net/ccbluex/liquidbounce/features/module/modules/render/ModuleStorageESP.kt",
+          "https://github.com/BleachDev/BleachHack/blob/05974f7ee4328443e383f710625e3b6fd75fa973/src/main/java/org/bleachhack/module/mods/StorageESP.java",
+          "https://github.com/Pan4ur/ThunderHack-Recode/blob/c85b8292832a77fedf0d2bf8670b652e22a793e4/src/main/java/thunder/hack/modules/render/StorageEsp.java",
+          "https://github.com/kami-blue/client/blob/55008ea0ad1a9c691ebd19d3bbeee0eddf0ba823/src/main/java/me/zeroeightsix/kami/module/modules/render/StorageESP.kt",
+          "https://github.com/SkidderMC/FDPClient/blob/67834c528b9ef0af47d785dbf8a1c6f033b65611/src/main/java/net/ccbluex/liquidbounce/features/module/modules/visual/StorageESP.kt"
+        ],
+        "distinctive": false,
+        "enabled": true
+      },
+      {
+        "id": "module-playeresp",
+        "name": "PlayerESP",
+        "categories": [
+          "render"
+        ],
+        "sources": [
+          "https://github.com/Wurst-Imperium/Wurst7/blob/fc51a4ddf9fcac4d611623416b4d0823c70e5759/src/main/java/net/wurstclient/hacks/PlayerEspHack.java"
+        ],
+        "distinctive": false,
+        "enabled": true
+      },
+      {
+        "id": "module-itemesp",
+        "name": "ItemESP",
+        "categories": [
+          "render"
+        ],
+        "sources": [
+          "https://github.com/Wurst-Imperium/Wurst7/blob/fc51a4ddf9fcac4d611623416b4d0823c70e5759/src/main/java/net/wurstclient/hacks/ItemEspHack.java",
+          "https://github.com/CCBlueX/LiquidBounce/blob/8e62c71af604374a4f5a0ea37ad4aa9f23a06826/src/main/kotlin/net/ccbluex/liquidbounce/features/module/modules/render/ModuleItemESP.kt",
+          "https://github.com/Pan4ur/ThunderHack-Recode/blob/c85b8292832a77fedf0d2bf8670b652e22a793e4/src/main/java/thunder/hack/modules/render/ItemESP.java",
+          "https://github.com/SkidderMC/FDPClient/blob/67834c528b9ef0af47d785dbf8a1c6f033b65611/src/main/java/net/ccbluex/liquidbounce/features/module/modules/visual/ItemESP.kt"
+        ],
+        "distinctive": false,
+        "enabled": true
+      },
+      {
+        "id": "module-mobesp",
+        "name": "MobESP",
+        "categories": [
+          "render"
+        ],
+        "sources": [
+          "https://github.com/Wurst-Imperium/Wurst7/blob/fc51a4ddf9fcac4d611623416b4d0823c70e5759/src/main/java/net/wurstclient/hacks/MobEspHack.java"
+        ],
+        "distinctive": false,
+        "enabled": true
+      },
+      {
+        "id": "module-bedesp",
+        "name": "BedESP",
+        "categories": [
+          "render"
+        ],
+        "sources": [],
+        "distinctive": false,
+        "enabled": false
+      },
+      {
+        "id": "module-blockesp",
+        "name": "BlockESP",
+        "categories": [
+          "render"
+        ],
+        "sources": [
+          "https://github.com/MeteorDevelopment/meteor-client/blob/4f662b0470469f83ac1724fa7d52a4a121343fc2/src/main/java/meteordevelopment/meteorclient/systems/modules/render/blockesp/BlockESP.java",
+          "https://github.com/CCBlueX/LiquidBounce/blob/8e62c71af604374a4f5a0ea37ad4aa9f23a06826/src/main/kotlin/net/ccbluex/liquidbounce/features/module/modules/render/ModuleBlockESP.kt",
+          "https://github.com/Pan4ur/ThunderHack-Recode/blob/c85b8292832a77fedf0d2bf8670b652e22a793e4/src/main/java/thunder/hack/modules/render/BlockESP.java",
+          "https://github.com/SkidderMC/FDPClient/blob/67834c528b9ef0af47d785dbf8a1c6f033b65611/src/main/java/net/ccbluex/liquidbounce/features/module/modules/visual/BlockESP.kt"
+        ],
+        "distinctive": false,
+        "enabled": true
+      },
+      {
+        "id": "module-cavefinder",
+        "name": "CaveFinder",
+        "categories": [
+          "render"
+        ],
+        "sources": [
+          "https://github.com/Wurst-Imperium/Wurst7/blob/fc51a4ddf9fcac4d611623416b4d0823c70e5759/src/main/java/net/wurstclient/hacks/CaveFinderHack.java"
+        ],
+        "distinctive": true,
+        "enabled": true
+      },
+      {
+        "id": "module-oreesp",
+        "name": "OreESP",
+        "categories": [
+          "render"
+        ],
+        "sources": [],
+        "distinctive": false,
+        "enabled": false
+      },
+      {
+        "id": "module-wallhack",
+        "name": "WallHack",
+        "categories": [
+          "render"
+        ],
+        "sources": [],
+        "distinctive": true,
+        "enabled": false
+      },
+      {
+        "id": "module-tracers",
+        "name": "Tracers",
+        "categories": [
+          "render"
+        ],
+        "sources": [
+          "https://boze.dev/features",
+          "https://boze.dev/",
+          "https://github.com/MeteorDevelopment/meteor-client/blob/4f662b0470469f83ac1724fa7d52a4a121343fc2/src/main/java/meteordevelopment/meteorclient/systems/modules/render/Tracers.java",
+          "https://github.com/CCBlueX/LiquidBounce/blob/8e62c71af604374a4f5a0ea37ad4aa9f23a06826/src/main/kotlin/net/ccbluex/liquidbounce/features/module/modules/render/ModuleTracers.kt",
+          "https://github.com/BleachDev/BleachHack/blob/05974f7ee4328443e383f710625e3b6fd75fa973/src/main/java/org/bleachhack/module/mods/Tracers.java",
+          "https://github.com/Pan4ur/ThunderHack-Recode/blob/c85b8292832a77fedf0d2bf8670b652e22a793e4/src/main/java/thunder/hack/modules/render/Tracers.java",
+          "https://github.com/kami-blue/client/blob/55008ea0ad1a9c691ebd19d3bbeee0eddf0ba823/src/main/java/me/zeroeightsix/kami/module/modules/render/Tracers.kt",
+          "https://github.com/3arthqu4ke/3arthh4ck/blob/0410a0a04c5c2964a041097e273fde917dc38c54/src/main/java/me/earth/earthhack/impl/modules/render/tracers/Tracers.java"
+        ],
+        "distinctive": false,
+        "enabled": true
+      },
+      {
+        "id": "module-newchunks",
+        "name": "NewChunks",
+        "categories": [
+          "render"
+        ],
+        "sources": [
+          "https://boze.dev/features",
+          "https://boze.dev/",
+          "https://github.com/Wurst-Imperium/Wurst7/blob/fc51a4ddf9fcac4d611623416b4d0823c70e5759/src/main/java/net/wurstclient/hacks/NewChunksHack.java",
+          "https://github.com/CCBlueX/LiquidBounce/blob/8e62c71af604374a4f5a0ea37ad4aa9f23a06826/src/main/kotlin/net/ccbluex/liquidbounce/features/module/modules/render/ModuleNewChunks.kt",
+          "https://github.com/BleachDev/BleachHack/blob/05974f7ee4328443e383f710625e3b6fd75fa973/src/main/java/org/bleachhack/module/mods/NewChunks.java",
+          "https://github.com/AntiCope/meteor-rejects/blob/6a56030ca7481daf9655ca67d3c0750b9fdf1f8b/src/main/java/anticope/rejects/modules/NewChunks.java",
+          "https://github.com/kami-blue/client/blob/55008ea0ad1a9c691ebd19d3bbeee0eddf0ba823/src/main/java/me/zeroeightsix/kami/module/modules/render/NewChunks.kt",
+          "https://github.com/3arthqu4ke/3arthh4ck/blob/0410a0a04c5c2964a041097e273fde917dc38c54/src/main/java/me/earth/earthhack/impl/modules/render/newchunks/NewChunks.java"
+        ],
+        "distinctive": false,
+        "enabled": true
+      },
+      {
+        "id": "module-norender",
+        "name": "NoRender",
+        "categories": [
+          "render"
+        ],
+        "sources": [
+          "https://boze.dev/features",
+          "https://github.com/MeteorDevelopment/meteor-client/blob/4f662b0470469f83ac1724fa7d52a4a121343fc2/src/main/java/meteordevelopment/meteorclient/systems/modules/render/NoRender.java",
+          "https://github.com/BleachDev/BleachHack/blob/05974f7ee4328443e383f710625e3b6fd75fa973/src/main/java/org/bleachhack/module/mods/NoRender.java",
+          "https://github.com/Pan4ur/ThunderHack-Recode/blob/c85b8292832a77fedf0d2bf8670b652e22a793e4/src/main/java/thunder/hack/modules/render/NoRender.java",
+          "https://github.com/kami-blue/client/blob/55008ea0ad1a9c691ebd19d3bbeee0eddf0ba823/src/main/java/me/zeroeightsix/kami/module/modules/render/NoRender.kt",
+          "https://github.com/3arthqu4ke/3arthh4ck/blob/0410a0a04c5c2964a041097e273fde917dc38c54/src/main/java/me/earth/earthhack/impl/modules/render/norender/NoRender.java",
+          "https://github.com/ionar2/salhack/blob/1c979f2415f503fe954e13cf76594b353f5199f3/src/main/java/me/ionar/salhack/module/render/NoRenderModule.java",
+          "https://github.com/SkidderMC/FDPClient/blob/67834c528b9ef0af47d785dbf8a1c6f033b65611/src/main/java/net/ccbluex/liquidbounce/features/module/modules/visual/NoRender.kt"
+        ],
+        "distinctive": false,
+        "enabled": true
+      },
+      {
+        "id": "module-aimbot",
+        "name": "AimBot",
+        "categories": [
+          "combat",
+          "legit_ghost"
+        ],
+        "sources": [
+          "https://github.com/CCBlueX/LiquidBounce/blob/8e62c71af604374a4f5a0ea37ad4aa9f23a06826/src/main/kotlin/net/ccbluex/liquidbounce/features/module/modules/combat/ModuleAimbot.kt",
+          "https://github.com/Pan4ur/ThunderHack-Recode/blob/c85b8292832a77fedf0d2bf8670b652e22a793e4/src/main/java/thunder/hack/modules/combat/AimBot.java",
+          "https://github.com/etianl/Trouser-Streak/blob/fc906fa3405ef1e65d4aea3ca2f7e42531871282/src/main/java/pwn/noobs/trouserstreak/modules/AimBot.java",
+          "https://github.com/kami-blue/client/blob/55008ea0ad1a9c691ebd19d3bbeee0eddf0ba823/src/main/java/me/zeroeightsix/kami/module/modules/combat/AimBot.kt",
+          "https://github.com/3arthqu4ke/3arthh4ck/blob/0410a0a04c5c2964a041097e273fde917dc38c54/src/main/java/me/earth/earthhack/impl/modules/combat/aimbot/AimBot.java",
+          "https://github.com/ionar2/salhack/blob/1c979f2415f503fe954e13cf76594b353f5199f3/src/main/java/me/ionar/salhack/module/combat/AimbotModule.java",
+          "https://github.com/SkidderMC/FDPClient/blob/67834c528b9ef0af47d785dbf8a1c6f033b65611/src/main/java/net/ccbluex/liquidbounce/features/module/modules/combat/Aimbot.kt"
+        ],
+        "distinctive": true,
+        "enabled": true
+      },
+      {
+        "id": "module-aimassist",
+        "name": "AimAssist",
+        "categories": [
+          "combat",
+          "legit_ghost"
+        ],
+        "sources": [
+          "https://boze.dev/features",
+          "https://boze.dev/",
+          "https://www.vape.gg/changelog/v4",
+          "https://docs.vape.gg/intro/quick-start",
+          "https://docs.slinky.gg/modules/combat/aim-assist/",
+          "https://github.com/Wurst-Imperium/Wurst7/blob/fc51a4ddf9fcac4d611623416b4d0823c70e5759/src/main/java/net/wurstclient/hacks/AimAssistHack.java",
+          "https://github.com/AntiCope/meteor-rejects/blob/6a56030ca7481daf9655ca67d3c0750b9fdf1f8b/src/main/java/anticope/rejects/modules/AimAssist.java"
+        ],
+        "distinctive": true,
+        "enabled": true
+      },
+      {
+        "id": "module-anchortrigger",
+        "name": "AnchorTrigger",
+        "categories": [
+          "legit_ghost"
+        ],
+        "sources": [
+          "https://boze.dev/features"
+        ],
+        "distinctive": true,
+        "enabled": true
+      },
+      {
+        "id": "module-antibots",
+        "name": "AntiBots",
+        "categories": [
+          "combat",
+          "legit_ghost"
+        ],
+        "sources": [
+          "https://boze.dev/features",
+          "https://futureclient.net/",
+          "https://github.com/ionar2/salhack/blob/1c979f2415f503fe954e13cf76594b353f5199f3/src/main/java/me/ionar/salhack/module/combat/AntiBots.java"
+        ],
+        "distinctive": true,
+        "enabled": true
+      },
+      {
+        "id": "module-antitrack",
+        "name": "AntiTrack",
+        "categories": [
+          "legit_ghost"
+        ],
+        "sources": [
+          "https://boze.dev/features"
+        ],
+        "distinctive": true,
+        "enabled": true
+      },
+      {
+        "id": "module-autoblock",
+        "name": "AutoBlock",
+        "categories": [
+          "combat",
+          "legit_ghost"
+        ],
+        "sources": [
+          "https://boze.dev/features",
+          "https://boze.dev/",
+          "https://docs.slinky.gg/modules/combat/auto-block/",
+          "https://github.com/SkidderMC/FDPClient/blob/67834c528b9ef0af47d785dbf8a1c6f033b65611/src/main/java/net/ccbluex/liquidbounce/features/module/modules/combat/AutoBlock.kt"
+        ],
+        "distinctive": true,
+        "enabled": true
+      },
+      {
+        "id": "module-autobridge",
+        "name": "AutoBridge",
+        "categories": [
+          "legit_ghost"
+        ],
+        "sources": [
+          "https://boze.dev/features",
+          "https://boze.dev/"
+        ],
+        "distinctive": true,
+        "enabled": true
+      },
+      {
+        "id": "module-autoclicker",
+        "name": "AutoClicker",
+        "categories": [
+          "combat",
+          "misc",
+          "legit_ghost"
+        ],
+        "sources": [
+          "https://boze.dev/features",
+          "https://boze.dev/",
+          "https://docs.vape.gg/intro/quick-start",
+          "https://github.com/MeteorDevelopment/meteor-client/blob/4f662b0470469f83ac1724fa7d52a4a121343fc2/src/main/java/meteordevelopment/meteorclient/systems/modules/player/AutoClicker.java",
+          "https://github.com/CCBlueX/LiquidBounce/blob/8e62c71af604374a4f5a0ea37ad4aa9f23a06826/src/main/kotlin/net/ccbluex/liquidbounce/features/module/modules/combat/autoclicker/ModuleAutoClicker.kt",
+          "https://github.com/SkidderMC/FDPClient/blob/67834c528b9ef0af47d785dbf8a1c6f033b65611/src/main/java/net/ccbluex/liquidbounce/features/module/modules/combat/AutoClicker.kt"
+        ],
+        "distinctive": false,
+        "enabled": true
+      },
+      {
+        "id": "module-autohop",
+        "name": "AutoHop",
+        "categories": [
+          "legit_ghost"
+        ],
+        "sources": [
+          "https://boze.dev/features"
+        ],
+        "distinctive": false,
+        "enabled": true
+      },
+      {
+        "id": "module-automace",
+        "name": "AutoMace",
+        "categories": [
+          "combat",
+          "legit_ghost"
+        ],
+        "sources": [
+          "https://boze.dev/features",
+          "https://boze.dev/",
+          "https://boze.dev/blog/boze-2-0-7"
+        ],
+        "distinctive": true,
+        "enabled": true
+      },
+      {
+        "id": "module-cheststealer",
+        "name": "ChestStealer",
+        "categories": [
+          "misc",
+          "legit_ghost"
+        ],
+        "sources": [
+          "https://boze.dev/features",
+          "https://boze.dev/",
+          "https://github.com/CCBlueX/LiquidBounce/blob/8e62c71af604374a4f5a0ea37ad4aa9f23a06826/src/main/kotlin/net/ccbluex/liquidbounce/features/module/modules/player/cheststealer/ModuleChestStealer.kt",
+          "https://github.com/Pan4ur/ThunderHack-Recode/blob/c85b8292832a77fedf0d2bf8670b652e22a793e4/src/main/java/thunder/hack/modules/misc/ChestStealer.java",
+          "https://github.com/kami-blue/client/blob/55008ea0ad1a9c691ebd19d3bbeee0eddf0ba823/src/main/java/me/zeroeightsix/kami/module/modules/player/ChestStealer.kt",
+          "https://github.com/ionar2/salhack/blob/1c979f2415f503fe954e13cf76594b353f5199f3/src/main/java/me/ionar/salhack/module/misc/ChestStealerModule.java",
+          "https://github.com/SkidderMC/FDPClient/blob/67834c528b9ef0af47d785dbf8a1c6f033b65611/src/main/java/net/ccbluex/liquidbounce/features/module/modules/other/ChestStealer.kt"
+        ],
+        "distinctive": true,
+        "enabled": true
+      },
+      {
+        "id": "module-crystalassist",
+        "name": "CrystalAssist",
+        "categories": [
+          "legit_ghost"
+        ],
+        "sources": [
+          "https://boze.dev/features"
+        ],
+        "distinctive": true,
+        "enabled": true
+      },
+      {
+        "id": "module-crystaloptimizer",
+        "name": "CrystalOptimizer",
+        "categories": [
+          "legit_ghost"
+        ],
+        "sources": [
+          "https://boze.dev/features"
+        ],
+        "distinctive": true,
+        "enabled": true
+      },
+      {
+        "id": "module-crystaltrigger",
+        "name": "CrystalTrigger",
+        "categories": [
+          "legit_ghost"
+        ],
+        "sources": [
+          "https://boze.dev/features",
+          "https://boze.dev/"
+        ],
+        "distinctive": true,
+        "enabled": true
+      },
+      {
+        "id": "module-ghostrotations",
+        "name": "GhostRotations",
+        "categories": [
+          "legit_ghost"
+        ],
+        "sources": [
+          "https://boze.dev/features",
+          "https://boze.dev/"
+        ],
+        "distinctive": true,
+        "enabled": true
+      },
+      {
+        "id": "module-jumpreset",
+        "name": "JumpReset",
+        "categories": [
+          "combat",
+          "movement",
+          "legit_ghost"
+        ],
+        "sources": [
+          "https://boze.dev/features",
+          "https://boze.dev/",
+          "https://www.vape.gg/changelog/v4",
+          "https://github.com/SkidderMC/FDPClient/blob/67834c528b9ef0af47d785dbf8a1c6f033b65611/src/main/java/net/ccbluex/liquidbounce/features/module/modules/movement/JumpReset.kt"
+        ],
+        "distinctive": true,
+        "enabled": true
+      },
+      {
+        "id": "module-nomissdelay",
+        "name": "NoMissDelay",
+        "categories": [
+          "legit_ghost"
+        ],
+        "sources": [
+          "https://boze.dev/features"
+        ],
+        "distinctive": false,
+        "enabled": true
+      },
+      {
+        "id": "module-pearlcatch",
+        "name": "PearlCatch",
+        "categories": [
+          "legit_ghost"
+        ],
+        "sources": [
+          "https://boze.dev/features",
+          "https://boze.dev/",
+          "https://boze.dev/blog/boze-2-0-7"
+        ],
+        "distinctive": true,
+        "enabled": true
+      },
+      {
+        "id": "module-shieldtrigger",
+        "name": "ShieldTrigger",
+        "categories": [
+          "legit_ghost"
+        ],
+        "sources": [
+          "https://boze.dev/features"
+        ],
+        "distinctive": true,
+        "enabled": true
+      },
+      {
+        "id": "module-throwpot",
+        "name": "ThrowPot",
+        "categories": [
+          "legit_ghost"
+        ],
+        "sources": [
+          "https://boze.dev/features",
+          "https://futureclient.net/"
+        ],
+        "distinctive": true,
+        "enabled": true
+      },
+      {
+        "id": "module-triggerbot",
+        "name": "TriggerBot",
+        "categories": [
+          "combat",
+          "legit_ghost"
+        ],
+        "sources": [
+          "https://www.vape.gg/changelog/v4",
+          "https://github.com/Wurst-Imperium/Wurst7/blob/fc51a4ddf9fcac4d611623416b4d0823c70e5759/src/main/java/net/wurstclient/hacks/TriggerBotHack.java",
+          "https://github.com/CCBlueX/LiquidBounce/blob/8e62c71af604374a4f5a0ea37ad4aa9f23a06826/src/main/kotlin/net/ccbluex/liquidbounce/features/module/modules/combat/autoclicker/ModuleTriggerBot.kt",
+          "https://github.com/Pan4ur/ThunderHack-Recode/blob/c85b8292832a77fedf0d2bf8670b652e22a793e4/src/main/java/thunder/hack/modules/combat/TriggerBot.java",
+          "https://github.com/Nekiplay/MeteorPlus/blob/517dc032b5bfebf6ead8daabd37dd3be7c2b2308/src/main/java/nekiplay/meteorplus/features/modules/combat/TriggerBot.java"
+        ],
+        "distinctive": true,
+        "enabled": true
+      },
+      {
+        "id": "module-wtap",
+        "name": "WTap",
+        "categories": [
+          "combat",
+          "legit_ghost"
+        ],
+        "sources": [
+          "https://boze.dev/features",
+          "https://boze.dev/",
+          "https://www.vape.gg/changelog/v4"
+        ],
+        "distinctive": true,
+        "enabled": true
+      },
+      {
+        "id": "module-silentaim",
+        "name": "SilentAim",
+        "categories": [
+          "legit_ghost"
+        ],
+        "sources": [],
+        "distinctive": true,
+        "enabled": false
+      },
+      {
+        "id": "module-silentrotation",
+        "name": "SilentRotation",
+        "categories": [
+          "legit_ghost"
+        ],
+        "sources": [],
+        "distinctive": true,
+        "enabled": false
+      },
+      {
+        "id": "module-autogapple",
+        "name": "AutoGapple",
+        "categories": [
+          "combat",
+          "legit_ghost"
+        ],
+        "sources": [
+          "https://github.com/Pan4ur/ThunderHack-Recode/blob/c85b8292832a77fedf0d2bf8670b652e22a793e4/src/main/java/thunder/hack/modules/combat/AutoGApple.java"
+        ],
+        "distinctive": true,
+        "enabled": true
+      },
+      {
+        "id": "module-autopot",
+        "name": "AutoPot",
+        "categories": [
+          "misc",
+          "legit_ghost"
+        ],
+        "sources": [
+          "https://futureclient.net/",
+          "https://github.com/AntiCope/meteor-rejects/blob/6a56030ca7481daf9655ca67d3c0750b9fdf1f8b/src/main/java/anticope/rejects/modules/AutoPot.java",
+          "https://github.com/SkidderMC/FDPClient/blob/67834c528b9ef0af47d785dbf8a1c6f033b65611/src/main/java/net/ccbluex/liquidbounce/features/module/modules/player/AutoPot.kt"
+        ],
+        "distinctive": true,
+        "enabled": true
+      },
+      {
+        "id": "module-autosoup",
+        "name": "AutoSoup",
+        "categories": [
+          "misc",
+          "legit_ghost"
+        ],
+        "sources": [
+          "https://futureclient.net/",
+          "https://github.com/Wurst-Imperium/Wurst7/blob/fc51a4ddf9fcac4d611623416b4d0823c70e5759/src/main/java/net/wurstclient/hacks/AutoSoupHack.java",
+          "https://github.com/Pan4ur/ThunderHack-Recode/blob/c85b8292832a77fedf0d2bf8670b652e22a793e4/src/main/java/thunder/hack/modules/misc/AutoSoup.java",
+          "https://github.com/AntiCope/meteor-rejects/blob/6a56030ca7481daf9655ca67d3c0750b9fdf1f8b/src/main/java/anticope/rejects/modules/AutoSoup.java",
+          "https://github.com/SkidderMC/FDPClient/blob/67834c528b9ef0af47d785dbf8a1c6f033b65611/src/main/java/net/ccbluex/liquidbounce/features/module/modules/player/AutoSoup.kt"
+        ],
+        "distinctive": true,
+        "enabled": true
+      },
+      {
+        "id": "module-autoheal",
+        "name": "AutoHeal",
+        "categories": [
+          "legit_ghost"
+        ],
+        "sources": [
+          "https://github.com/Zgoly/Meteorist/blob/411009cb1945f2d6c91814c09b5c7a64b237f569/src/main/java/zgoly/meteorist/modules/AutoHeal.java"
+        ],
+        "distinctive": true,
+        "enabled": true
+      }
+    ]
+  }
+}
