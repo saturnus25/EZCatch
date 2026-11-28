@@ -26,5 +26,6 @@ jobs:
           name: EZCatch-win-x64
           path: |
             artifacts/release/EZCatch-win-x64.zip
+            artifacts/release/install.ps1
             artifacts/release/SHA256SUMS.txt
           if-no-files-found: error

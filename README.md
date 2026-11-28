@@ -1,44 +1,71 @@
 <p align="center">
-  <img src=".github/assets/EZCatch_logo_text-stroke.png" alt="EZCatch" width="240">
+  <img src=".github/assets/EZCatch_logo-stroke.png" alt="" width="100">
 </p>
 
-# EZCatch
+<h1 align="center">EZCatch</h1>
 
-**A portable Windows scanner for Minecraft Java reviews.** Find client and module traces in game files, check running instances, and export the evidence behind each finding.
+<p align="center">
+  <strong>Minecraft Java scanner for Windows</strong><br>
+  Review mods, running games, and the evidence behind each finding.
+</p>
 
-[![Latest release](https://img.shields.io/github/v/release/saturnus25/EZCatch?style=for-the-badge&logo=github&label=Latest%20release&color=367344)](https://github.com/saturnus25/EZCatch/releases/latest)
-[![Windows x64](https://img.shields.io/badge/Portable-Windows%20x64-0078d4?style=for-the-badge)](#quick-start)
-[![Documentation](https://img.shields.io/badge/Docs-English%20%7C%20Espa%C3%B1ol-4b6070?style=for-the-badge)](README.es.md)
+<p align="center">
+  <a href="#install-on-windows"><img alt="Install with PowerShell" src="https://img.shields.io/badge/Install-PowerShell-367344?style=for-the-badge&amp;logo=powershell"></a>
+  <a href="https://github.com/saturnus25/EZCatch/releases/latest/download/EZCatch-win-x64.zip"><img alt="Download portable ZIP" src="https://img.shields.io/badge/ZIP-Windows%20x64-0078d4?style=for-the-badge"></a>
+  <a href="https://github.com/saturnus25/EZCatch/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/saturnus25/EZCatch?style=for-the-badge&amp;label=Release&amp;color=4b6052"></a>
+</p>
 
-[Download](https://github.com/saturnus25/EZCatch/releases/latest/download/EZCatch-win-x64.zip) · [Quick start](#quick-start) · [Controls](#controls) · [CLI](#command-line) · [Build](#build-from-source) · [Issues](https://github.com/saturnus25/EZCatch/issues) · [Español](README.es.md)
+<p align="center">
+  <a href="#first-scan">First scan</a> ·
+  <a href="#controls">Controls</a> ·
+  <a href="#command-line">CLI</a> ·
+  <a href="https://github.com/saturnus25/EZCatch/issues">Issues</a> ·
+  <a href="README.es.md">Español</a>
+</p>
 
-> [!NOTE]
-> **AI-assisted development.** AI helped implement, test and document EZCatch.
+## Install on Windows
 
-![EZCatch findings table with the evidence panel open](.github/assets/ezcatch-results.png)
+Paste this command into **Windows PowerShell 5.1** or **PowerShell 7**.
 
-*The preview uses synthetic JARs and a synthetic startup log.*
+```powershell
+& ([ScriptBlock]::Create((irm -UseBasicParsing 'https://github.com/saturnus25/EZCatch/releases/latest/download/install.ps1')))
+```
 
-## Quick start
+Setup suggests **%LOCALAPPDATA%\Programs\EZCatch**. Choose **Instalar** to use it or **Examinar** to browse. Create a folder in the picker or select **Crear una subcarpeta EZCatch** to add an EZCatch folder under the path you picked.
+
+<p align="center">
+  <img src=".github/assets/ezcatch-setup.png" alt="EZCatch setup with a destination field, a browse button and an option to create a subfolder">
+</p>
+
+**Have a path already?** Pass the exact destination. Setup creates it if needed.
+
+```powershell
+& ([ScriptBlock]::Create((irm -UseBasicParsing 'https://github.com/saturnus25/EZCatch/releases/latest/download/install.ps1'))) -InstallPath 'D:\Tools\EZCatch'
+```
+
+To create **EZCatch** inside a parent folder, use `-CreateFolder`.
+
+```powershell
+& ([ScriptBlock]::Create((irm -UseBasicParsing 'https://github.com/saturnus25/EZCatch/releases/latest/download/install.ps1'))) -InstallPath 'D:\Tools' -CreateFolder
+```
+
+`-ChoosePath` opens the folder picker immediately. `-NoLaunch` finishes without starting the app. `-Confirmed` confirms the destination for an unattended install.
+
+Setup verifies the size and SHA-256 published on GitHub, then installs **EZCatch.exe**, **dictionary.json**, and the third-party notices. Updates keep the existing local dictionary. [Installer source](install.ps1)
 
 ### Portable ZIP
 
-1. Download **EZCatch-win-x64.zip** from [GitHub Releases](https://github.com/saturnus25/EZCatch/releases/latest).
-2. Extract the ZIP and open **EZCatch.exe**. Keep **dictionary.json** beside it. The ZIP includes both files.
-3. Start with **Moderado** for common launcher folders and logs. To review one folder, choose **Elegir carpeta…** and clear **Incluir ubicaciones detectadas**.
-4. Click **Analizar**. Open **Inspeccionar** for the matched rule, or **Exportar…** to save the HTML and JSON reports.
+Download and extract the ZIP, then open **EZCatch.exe** beside **dictionary.json**. The built-in viewer uses WebView2 Evergreen. Exported HTML also opens directly in a browser. [Download ZIP](https://github.com/saturnus25/EZCatch/releases/latest/download/EZCatch-win-x64.zip)
 
-The desktop UI is in Spanish. The portable build embeds .NET and the Rust engine. The built-in report viewer uses WebView2 Evergreen. You can open exported HTML directly in a browser.
+## First scan
 
-### Verify or run from PowerShell
+1. Choose **Moderado** to cover common launcher folders and their logs.
+2. To review one folder, select **Elegir carpeta…** and clear **Incluir ubicaciones detectadas**.
+3. Click **Analizar**. Open **Inspeccionar** to review the evidence, or **Exportar…** to save HTML and JSON.
 
-Each release includes **SHA256SUMS.txt**. Compare its ZIP entry with the result of this command after downloading the archive. [Release assets](https://github.com/saturnus25/EZCatch/releases/latest)
+![EZCatch findings table with the evidence panel open](.github/assets/ezcatch-results.png)
 
-```powershell
-Get-FileHash .\EZCatch-win-x64.zip -Algorithm SHA256
-```
-
-The repository also includes [install.ps1](scripts/install.ps1) and [run.ps1](scripts/run.ps1) for an explicit release URL and a trusted SHA-256. They share [release.ps1](scripts/release.ps1). To scan from the installed folder, place a dictionary alongside the executable or import one in the app.
+*Preview captured with synthetic JARs and logs. The desktop UI is in Spanish.*
 
 ## What you can do
 
@@ -104,6 +131,8 @@ dotnet build gui/EZCatch.Wpf/EZCatch.Wpf.csproj -c Release
 powershell -NoProfile -File scripts/package.ps1
 ```
 
-Rust performs scanning and report generation. WPF drives the desktop UI. Both communicate through a versioned JSON Lines protocol. The packaging script writes the ZIP, individual assets and checksums to `artifacts/release`.
+Rust performs scanning and report generation. WPF drives the desktop UI. Both communicate through a versioned JSON Lines protocol. The packaging script writes the ZIP, installer, individual assets and checksums to `artifacts/release`.
+
+AI helped implement, test and document EZCatch.
 
 [Windows CI](https://github.com/saturnus25/EZCatch/actions/workflows/build.yml) · [Technical specification](docs/ESPECIFICACION.md) · [Changelog](CHANGELOG.md) · [Third-party notices](THIRD-PARTY-NOTICES.txt)

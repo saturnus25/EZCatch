@@ -2,6 +2,7 @@
 
 ## 0.7.0
 
+- Instalador autocontenido para PowerShell con selector de carpeta, verificación del ZIP publicado y conservación del diccionario al actualizar.
 - Motor separado en módulos de recorrido, registros y modelo de resultados. El diagnóstico de Windows separa la consulta de la captura del proceso.
 - Ventana WPF organizada por preparación del análisis y revisión de resultados. El repositorio incorpora empaquetado reproducible y documentación en inglés y español.
 - Consulta directa y optativa de clases JVM con jcmd en Minecraft abierto. Usa un diagnóstico compatible por instancia y admite tres formatos de inventario.

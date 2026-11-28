@@ -1,44 +1,71 @@
 <p align="center">
-  <img src=".github/assets/EZCatch_logo_text-stroke.png" alt="EZCatch" width="240">
+  <img src=".github/assets/EZCatch_logo-stroke.png" alt="" width="100">
 </p>
 
-# EZCatch
+<h1 align="center">EZCatch</h1>
 
-**Escáner portátil para revisar Minecraft Java en Windows.** Encuentra indicios de clientes y módulos en los archivos del juego, consulta las instancias abiertas y exporta las evidencias de cada hallazgo.
+<p align="center">
+  <strong>Escáner de Minecraft Java para Windows</strong><br>
+  Revisa mods, instancias abiertas y evidencias desde una sola aplicación.
+</p>
 
-[![Última versión](https://img.shields.io/github/v/release/saturnus25/EZCatch?style=for-the-badge&logo=github&label=Release&color=367344)](https://github.com/saturnus25/EZCatch/releases/latest)
-[![Windows x64](https://img.shields.io/badge/Port%C3%A1til-Windows%20x64-0078d4?style=for-the-badge)](#inicio-rápido)
-[![Documentación](https://img.shields.io/badge/Docs-Espa%C3%B1ol%20%7C%20English-4b6070?style=for-the-badge)](README.md)
+<p align="center">
+  <a href="#instalar-en-windows"><img alt="Instalar con PowerShell" src="https://img.shields.io/badge/Instalar-PowerShell-367344?style=for-the-badge&amp;logo=powershell"></a>
+  <a href="https://github.com/saturnus25/EZCatch/releases/latest/download/EZCatch-win-x64.zip"><img alt="Descargar ZIP portátil" src="https://img.shields.io/badge/ZIP-Windows%20x64-0078d4?style=for-the-badge"></a>
+  <a href="https://github.com/saturnus25/EZCatch/releases/latest"><img alt="Última versión" src="https://img.shields.io/github/v/release/saturnus25/EZCatch?style=for-the-badge&amp;label=Release&amp;color=4b6052"></a>
+</p>
 
-[Descargar](https://github.com/saturnus25/EZCatch/releases/latest/download/EZCatch-win-x64.zip) · [Inicio rápido](#inicio-rápido) · [Controles](#controles) · [CLI](#cli-de-diagnóstico) · [Compilación](#compilación) · [Incidencias](https://github.com/saturnus25/EZCatch/issues) · [English](README.md)
+<p align="center">
+  <a href="#primer-análisis">Primer análisis</a> ·
+  <a href="#controles">Controles</a> ·
+  <a href="#cli-de-diagnóstico">CLI</a> ·
+  <a href="https://github.com/saturnus25/EZCatch/issues">Incidencias</a> ·
+  <a href="README.md">English</a>
+</p>
 
-> [!NOTE]
-> **Desarrollo asistido por IA.** Se utilizó IA para ayudar a implementar, probar y documentar EZCatch.
+## Instalar en Windows
 
-![Tabla de hallazgos de EZCatch con el panel de evidencias abierto](.github/assets/ezcatch-results.png)
+Abre PowerShell y pega este comando. Funciona en Windows PowerShell 5.1 y PowerShell 7.
 
-*Captura tomada con JAR y registros de arranque sintéticos.*
+```powershell
+& ([ScriptBlock]::Create((irm -UseBasicParsing 'https://github.com/saturnus25/EZCatch/releases/latest/download/install.ps1')))
+```
 
-## Inicio rápido
+La ventana propone **%LOCALAPPDATA%\Programs\EZCatch**. Pulsa **Instalar** para usar esa ruta, o **Examinar** para escoger otra. Puedes crear la carpeta desde el selector o marcar **Crear una subcarpeta EZCatch**.
+
+<p align="center">
+  <img src=".github/assets/ezcatch-setup.png" alt="Instalador de EZCatch con la ruta de destino, el selector de carpeta y la opción de crear una subcarpeta">
+</p>
+
+**¿Ya sabes dónde va?** Indica la ruta exacta al final. El instalador la crea si todavía no existe.
+
+```powershell
+& ([ScriptBlock]::Create((irm -UseBasicParsing 'https://github.com/saturnus25/EZCatch/releases/latest/download/install.ps1'))) -InstallPath 'D:\Herramientas\EZCatch'
+```
+
+Para crear **EZCatch** dentro de una carpeta base, usa `-CreateFolder`.
+
+```powershell
+& ([ScriptBlock]::Create((irm -UseBasicParsing 'https://github.com/saturnus25/EZCatch/releases/latest/download/install.ps1'))) -InstallPath 'D:\Herramientas' -CreateFolder
+```
+
+`-ChoosePath` abre el selector directamente. `-NoLaunch` deja instalada la aplicación sin abrirla. `-Confirmed` confirma el destino para una instalación desatendida.
+
+El instalador verifica el tamaño y el SHA-256 del ZIP publicado en GitHub. Coloca **EZCatch.exe**, **dictionary.json** y los avisos de terceros en el destino. Al actualizar una instalación existente conserva su diccionario local. [Código del instalador](install.ps1)
 
 ### ZIP portátil
 
-1. Descarga **EZCatch-win-x64.zip** de [GitHub Releases](https://github.com/saturnus25/EZCatch/releases/latest).
-2. Extrae el ZIP y abre **EZCatch.exe**. Mantén **dictionary.json** junto al ejecutable. Ambos vienen en el ZIP.
-3. Empieza con **Moderado** para revisar rutas habituales de launchers y registros. Si quieres revisar una sola carpeta, pulsa **Elegir carpeta…** y desmarca **Incluir ubicaciones detectadas**.
-4. Pulsa **Analizar**. Usa **Inspeccionar** para ver la regla que coincidió o **Exportar…** para guardar los informes HTML y JSON.
+Descarga el ZIP, extráelo y abre **EZCatch.exe**. El ejecutable y **dictionary.json** van juntos. El visor integrado usa WebView2 Evergreen. Los informes exportados también se abren en el navegador. [Descargar ZIP](https://github.com/saturnus25/EZCatch/releases/latest/download/EZCatch-win-x64.zip)
 
-El ejecutable portátil incluye .NET y el motor Rust. El visor integrado usa WebView2 Evergreen. También puedes abrir el HTML exportado en un navegador.
+## Primer análisis
 
-### Verificar o abrir desde PowerShell
+1. Elige **Moderado** para revisar las rutas habituales de launchers y sus registros.
+2. Para revisar una sola carpeta, pulsa **Elegir carpeta…** y desmarca **Incluir ubicaciones detectadas**.
+3. Pulsa **Analizar**. Abre **Inspeccionar** para ver la evidencia o **Exportar…** para guardar el HTML y el JSON.
 
-Cada versión incluye **SHA256SUMS.txt**. Una vez descargado el ZIP, compara su entrada con el resultado de este comando. [Archivos de la versión](https://github.com/saturnus25/EZCatch/releases/latest)
+![Tabla de hallazgos de EZCatch con el panel de evidencias abierto](.github/assets/ezcatch-results.png)
 
-```powershell
-Get-FileHash .\EZCatch-win-x64.zip -Algorithm SHA256
-```
-
-Los scripts [install.ps1](scripts/install.ps1) y [run.ps1](scripts/run.ps1) reciben la URL de una versión concreta y un SHA-256 de confianza. Ambos usan [release.ps1](scripts/release.ps1). Para analizar con la copia instalada, coloca el diccionario junto al ejecutable o impórtalo desde la app.
+*Captura de un análisis con JAR y registros sintéticos.*
 
 ## Qué puedes hacer
 
@@ -104,6 +131,8 @@ dotnet build gui/EZCatch.Wpf/EZCatch.Wpf.csproj -c Release
 powershell -NoProfile -File scripts/package.ps1
 ```
 
-Rust analiza y genera los informes. WPF se comunica con el motor mediante un protocolo versionado de JSON Lines. El script de empaquetado genera el ZIP, los archivos individuales y sus sumas SHA-256 en `artifacts/release`.
+Rust analiza y genera los informes. WPF se comunica con el motor mediante un protocolo versionado de JSON Lines. El script de empaquetado genera el ZIP, el instalador, los archivos individuales y sus sumas SHA-256 en `artifacts/release`.
+
+Se utilizó IA para ayudar a implementar, probar y documentar EZCatch.
 
 [CI de Windows](https://github.com/saturnus25/EZCatch/actions/workflows/build.yml) · [Especificación](docs/ESPECIFICACION.md) · [Cambios por versión](CHANGELOG.md) · [Avisos de terceros](THIRD-PARTY-NOTICES.txt)
