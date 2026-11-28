@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="#install-on-windows"><img alt="Install with PowerShell" src="https://img.shields.io/badge/Install-PowerShell-367344?style=for-the-badge&amp;logo=powershell"></a>
+  <a href="#install-on-windows"><img alt="Windows installation" src="https://img.shields.io/badge/Setup-Windows-367344?style=for-the-badge"></a>
   <a href="https://github.com/saturnus25/EZCatch/releases/latest/download/EZCatch-win-x64.zip"><img alt="Download portable ZIP" src="https://img.shields.io/badge/ZIP-Windows%20x64-0078d4?style=for-the-badge"></a>
   <a href="https://github.com/saturnus25/EZCatch/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/saturnus25/EZCatch?style=for-the-badge&amp;label=Release&amp;color=4b6052"></a>
 </p>
@@ -25,37 +25,34 @@
 
 ## Install on Windows
 
-Paste this command into **Windows PowerShell 5.1** or **PowerShell 7**.
+### Portable ZIP
+
+Download the ZIP and extract it to the folder you want. Open **EZCatch.exe** with **dictionary.json** beside it. The built-in viewer uses WebView2 Evergreen. Exported HTML opens directly in a browser. [Download ZIP](https://github.com/saturnus25/EZCatch/releases/latest/download/EZCatch-win-x64.zip)
+
+### Installer with a folder picker
+
+Save **install.ps1** to disk and review the script. Then open Windows PowerShell 5.1 or PowerShell 7 in the folder where you saved it. [Download installer](https://github.com/saturnus25/EZCatch/releases/latest/download/install.ps1) · [Review source](install.ps1)
 
 ```powershell
-& ([ScriptBlock]::Create((irm -UseBasicParsing 'https://github.com/saturnus25/EZCatch/releases/latest/download/install.ps1')))
+.\install.ps1
 ```
 
-Setup suggests **%LOCALAPPDATA%\Programs\EZCatch**. Choose **Instalar** to use it or **Examinar** to browse. Create a folder in the picker or select **Crear una subcarpeta EZCatch** to add an EZCatch folder under the path you picked.
+Setup suggests **%LOCALAPPDATA%\Programs\EZCatch**. Choose **Examinar** to browse or **Crear una subcarpeta EZCatch** to add an EZCatch folder under the path you picked.
 
 <p align="center">
   <img src=".github/assets/ezcatch-setup.png" alt="EZCatch setup with a destination field, a browse button and an option to create a subfolder">
 </p>
 
-**Have a path already?** Pass the exact destination. Setup creates it if needed.
+To create **D:\Tools\EZCatch**, run the saved script with these arguments.
 
 ```powershell
-& ([ScriptBlock]::Create((irm -UseBasicParsing 'https://github.com/saturnus25/EZCatch/releases/latest/download/install.ps1'))) -InstallPath 'D:\Tools\EZCatch'
+.\install.ps1 -InstallPath 'D:\Tools' -CreateFolder
 ```
 
-To create **EZCatch** inside a parent folder, use `-CreateFolder`.
+For an exact destination, pass its full path with `-InstallPath`. `-ChoosePath` opens the folder picker immediately. `-NoLaunch` installs the files without starting the app.
 
-```powershell
-& ([ScriptBlock]::Create((irm -UseBasicParsing 'https://github.com/saturnus25/EZCatch/releases/latest/download/install.ps1'))) -InstallPath 'D:\Tools' -CreateFolder
-```
+Setup verifies the size and SHA-256 of the ZIP published on GitHub. It installs the executable, the dictionary and the third-party notices. Updates preserve your local dictionary. If Windows blocks the script, use the portable ZIP.
 
-`-ChoosePath` opens the folder picker immediately. `-NoLaunch` finishes without starting the app. `-Confirmed` confirms the destination for an unattended install.
-
-Setup verifies the size and SHA-256 published on GitHub, then installs **EZCatch.exe**, **dictionary.json**, and the third-party notices. Updates keep the existing local dictionary. [Installer source](install.ps1)
-
-### Portable ZIP
-
-Download and extract the ZIP, then open **EZCatch.exe** beside **dictionary.json**. The built-in viewer uses WebView2 Evergreen. Exported HTML also opens directly in a browser. [Download ZIP](https://github.com/saturnus25/EZCatch/releases/latest/download/EZCatch-win-x64.zip)
 
 ## First scan
 

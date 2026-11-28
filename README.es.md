@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="#instalar-en-windows"><img alt="Instalar con PowerShell" src="https://img.shields.io/badge/Instalar-PowerShell-367344?style=for-the-badge&amp;logo=powershell"></a>
+  <a href="#instalar-en-windows"><img alt="Instalar en Windows" src="https://img.shields.io/badge/Instalar-Windows-367344?style=for-the-badge"></a>
   <a href="https://github.com/saturnus25/EZCatch/releases/latest/download/EZCatch-win-x64.zip"><img alt="Descargar ZIP portátil" src="https://img.shields.io/badge/ZIP-Windows%20x64-0078d4?style=for-the-badge"></a>
   <a href="https://github.com/saturnus25/EZCatch/releases/latest"><img alt="Última versión" src="https://img.shields.io/github/v/release/saturnus25/EZCatch?style=for-the-badge&amp;label=Release&amp;color=4b6052"></a>
 </p>
@@ -25,37 +25,34 @@
 
 ## Instalar en Windows
 
-Abre PowerShell y pega este comando. Funciona en Windows PowerShell 5.1 y PowerShell 7.
+### ZIP portátil
+
+Descarga el ZIP y extráelo en la carpeta que quieras. Abre **EZCatch.exe** con **dictionary.json** al lado. El visor integrado usa WebView2 Evergreen. Los informes exportados también se abren en el navegador. [Descargar ZIP](https://github.com/saturnus25/EZCatch/releases/latest/download/EZCatch-win-x64.zip)
+
+### Instalador con selector de carpeta
+
+Guarda **install.ps1** en disco y revisa el script. Después abre Windows PowerShell 5.1 o PowerShell 7 en la carpeta donde lo guardaste. [Descargar instalador](https://github.com/saturnus25/EZCatch/releases/latest/download/install.ps1) · [Ver código](install.ps1)
 
 ```powershell
-& ([ScriptBlock]::Create((irm -UseBasicParsing 'https://github.com/saturnus25/EZCatch/releases/latest/download/install.ps1')))
+.\install.ps1
 ```
 
-La ventana propone **%LOCALAPPDATA%\Programs\EZCatch**. Pulsa **Instalar** para usar esa ruta, o **Examinar** para escoger otra. Puedes crear la carpeta desde el selector o marcar **Crear una subcarpeta EZCatch**.
+La ventana propone **%LOCALAPPDATA%\Programs\EZCatch**. Pulsa **Examinar** para elegir otra ruta o marca **Crear una subcarpeta EZCatch** para añadirla dentro de la carpeta elegida.
 
 <p align="center">
   <img src=".github/assets/ezcatch-setup.png" alt="Instalador de EZCatch con la ruta de destino, el selector de carpeta y la opción de crear una subcarpeta">
 </p>
 
-**¿Ya sabes dónde va?** Indica la ruta exacta al final. El instalador la crea si todavía no existe.
+Para crear **D:\Herramientas\EZCatch**, ejecuta el script guardado con estos parámetros.
 
 ```powershell
-& ([ScriptBlock]::Create((irm -UseBasicParsing 'https://github.com/saturnus25/EZCatch/releases/latest/download/install.ps1'))) -InstallPath 'D:\Herramientas\EZCatch'
+.\install.ps1 -InstallPath 'D:\Herramientas' -CreateFolder
 ```
 
-Para crear **EZCatch** dentro de una carpeta base, usa `-CreateFolder`.
+Si quieres indicar la carpeta exacta, pasa su ruta completa con `-InstallPath`. `-ChoosePath` abre el selector directamente y `-NoLaunch` deja los archivos instalados sin abrir la aplicación.
 
-```powershell
-& ([ScriptBlock]::Create((irm -UseBasicParsing 'https://github.com/saturnus25/EZCatch/releases/latest/download/install.ps1'))) -InstallPath 'D:\Herramientas' -CreateFolder
-```
+El instalador verifica el tamaño y el SHA-256 del ZIP publicado en GitHub. Instala el ejecutable, el diccionario y los avisos de terceros. Al actualizar conserva el diccionario local. Si Windows bloquea el script, usa el ZIP portátil.
 
-`-ChoosePath` abre el selector directamente. `-NoLaunch` deja instalada la aplicación sin abrirla. `-Confirmed` confirma el destino para una instalación desatendida.
-
-El instalador verifica el tamaño y el SHA-256 del ZIP publicado en GitHub. Coloca **EZCatch.exe**, **dictionary.json** y los avisos de terceros en el destino. Al actualizar una instalación existente conserva su diccionario local. [Código del instalador](install.ps1)
-
-### ZIP portátil
-
-Descarga el ZIP, extráelo y abre **EZCatch.exe**. El ejecutable y **dictionary.json** van juntos. El visor integrado usa WebView2 Evergreen. Los informes exportados también se abren en el navegador. [Descargar ZIP](https://github.com/saturnus25/EZCatch/releases/latest/download/EZCatch-win-x64.zip)
 
 ## Primer análisis
 
