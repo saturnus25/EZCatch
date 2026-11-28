@@ -1,11 +1,9 @@
-<p align="center">
-  <img src=".github/assets/EZCatch_logo-stroke.png" alt="" width="76">
-</p>
+<a name="ezcatch"></a>
 
-<h1 align="center">EZCatch</h1>
+<h1 align="center"><img src=".github/assets/EZCatch_logo_text-stroke.png" alt="EZCatch" width="210"></h1>
 
 <p align="center">
-  Review mods and running Minecraft Java sessions on Windows.
+  Review Minecraft Java mods on Windows and open the file, log, or class behind each finding.
 </p>
 
 <p align="center">
@@ -13,85 +11,52 @@
 </p>
 
 <p align="center">
-  <a href="#install-on-windows">Setup</a> ·
-  <a href="#first-scan">First scan</a> ·
-  <a href="https://github.com/saturnus25/EZCatch/releases/latest">Releases</a> ·
-  <a href="README.es.md">Español</a>
+  <a href="#install-on-windows">📦 Setup</a> ·
+  <a href="#first-scan">🔎 First scan</a> ·
+  <a href="#what-a-finding-tells-you">🧾 Findings</a> ·
+  <a href="#dictionary">🧩 Dictionary</a> ·
+  <a href="README.es.md">🌐 Español</a>
 </p>
 
-![EZCatch shows scan findings and the evidence behind the selected JAR](.github/assets/ezcatch-results.png)
+<a name="install-on-windows"></a>
 
-<p align="center"><sub>Findings from a scan of synthetic files and logs. The app UI is in Spanish.</sub></p>
+## 📦 Install on Windows
 
-## Install on Windows
+### ⚡ Quick install with PowerShell
 
-1. [Download the portable ZIP](https://github.com/saturnus25/EZCatch/releases/latest/download/EZCatch-win-x64.zip) and extract it to a folder of your choice.
-2. Open **EZCatch.exe** and keep **dictionary.json** next to it.
-
-The built-in viewer needs WebView2 Evergreen. Exported HTML reports open in a browser.
-
-<details>
-<summary><strong>Use the installer with a folder picker</strong></summary>
-
-Save the installer to disk and review the script. Open Windows PowerShell 5.1 or PowerShell 7 in that folder and run the saved file. [Download installer](https://github.com/saturnus25/EZCatch/releases/latest/download/install.ps1) · [Review source](install.ps1)
+Paste this command into Windows PowerShell 5.1 or PowerShell 7. It downloads the official installer and opens the setup wizard so you can choose a folder.
 
 ```powershell
-.\install.ps1
+& {
+    $setup = Join-Path ([IO.Path]::GetTempPath()) "EZCatch-install-$([guid]::NewGuid()).ps1"
+    irm 'https://raw.githubusercontent.com/saturnus25/EZCatch/84896c68b89951c136c934ad3ccf54374146ad15/install.ps1' -OutFile $setup -ErrorAction Stop
+    & $setup
+}
 ```
 
-Choose **Examinar** to browse, or select **Crear una subcarpeta EZCatch** to add an EZCatch folder under the path you picked. The suggested destination is `%LOCALAPPDATA%\Programs\EZCatch`.
+The suggested destination is `%LOCALAPPDATA%\Programs\EZCatch`. Use **Browse...** to pick another folder or select **Create an EZCatch subfolder**. To create `D:\Tools\EZCatch`, replace the `& $setup` line with `& $setup -InstallPath 'D:\Tools' -CreateFolder` and confirm the destination. `-ChoosePath` opens the folder picker directly and `-NoLaunch` leaves the app closed after setup.
 
-<p align="center">
-  <img src=".github/assets/ezcatch-setup.png" alt="EZCatch installer with a folder picker and an option to create a subfolder">
-</p>
+Setup checks the size and SHA-256 of the published ZIP and preserves the dictionary on updates. To save and review the installer first, run `.\install.ps1` from its folder afterward. [Download installer](https://raw.githubusercontent.com/saturnus25/EZCatch/84896c68b89951c136c934ad3ccf54374146ad15/install.ps1) · [Review source](https://github.com/saturnus25/EZCatch/blob/84896c68b89951c136c934ad3ccf54374146ad15/install.ps1)
 
-This example creates `D:\Tools\EZCatch` under the path you specify.
+### 📦 Portable ZIP
 
-```powershell
-.\install.ps1 -InstallPath 'D:\Tools' -CreateFolder
-```
+Extract the [Windows x64 ZIP](https://github.com/saturnus25/EZCatch/releases/latest/download/EZCatch-win-x64.zip) to a writable folder and open **EZCatch.exe**. Keep **dictionary.json** beside it. The built-in viewer requires WebView2 Evergreen. Exported HTML also opens in a browser. The desktop interface is in Spanish.
 
-Pass the full folder path with `-InstallPath` to use an exact destination. `-ChoosePath` opens the folder picker immediately. `-NoLaunch` installs the files without starting the app.
+<a name="first-scan"></a>
 
-Setup verifies the size and SHA-256 of the published ZIP and keeps your local dictionary when updating. If Windows blocks the script, use the portable ZIP.
+## 🔎 First scan
 
-</details>
+1. **Pick where to look.** Use **Moderado** to include launcher folders and recent logs. To scan a single folder, choose **Elegir carpeta…** and clear **Incluir ubicaciones detectadas**.
+2. **Click Analizar.** The **Hallazgos** screen shows matches, confidence levels and scan warnings.
+3. **Open a finding.** Choose **Inspeccionar** to see its source and matched rule. Use **Exportar…** to save the HTML and JSON reports.
 
-## First scan
-
-1. Select **Moderado** to cover common Minecraft locations, additional launchers and recent logs.
-2. To scan a single folder, choose **Elegir carpeta…** and clear **Incluir ubicaciones detectadas**.
-3. Click **Analizar**. Open **Inspeccionar** to see the matched rule, or choose **Exportar…** to save HTML and JSON.
-
-### What you can check
-
-- **Renamed mods.** EZCatch checks names, hashes and the contents of Fabric, Quilt, Forge and NeoForge JARs.
-- **Running Minecraft.** EZCatch identifies the game's Java processes, prioritizes their game folders and looks for the startup log associated with each session.
-- **The source of a finding.** The report distinguishes files on disk, historical traces, startup declarations and classes seen in the JVM. Each finding shows what was observed and the confidence behind it. Establishing whether someone used a module requires additional evidence.
-
-<details>
-<summary><strong>Scan profiles</strong></summary>
+[See the actual findings screen with test files](.github/assets/ezcatch-results.png)
 
 | Profile | Scope |
 | --- | --- |
-| **Básico** | Known locations, visible instances, mods and versions. |
-| **Moderado** | Adds launcher folders, recent logs, and renamed or disabled archives. |
-| **Profundo** | Expands the search and inspects additional artifacts and archive fields. |
-
-</details>
-
-<details>
-<summary><strong>Running Minecraft and Java diagnostics</strong></summary>
-
-Enable **Analizar Minecraft en ejecución** and open **Ver instancias** after the scan. This view shows the identified launcher and whether the startup log could be associated with the active run.
-
-<p align="center">
-  <img src=".github/assets/ezcatch-advanced.png" alt="EZCatch options for inspecting running Minecraft and reading Java logs">
-</p>
-
-Under **Opciones avanzadas**, **Consultar clases con jcmd (experimental)** uses a compatible local tool to query an open JVM and may briefly pause the game. **Leer registros de carga de Java** reads logs the JVM was already producing. Both options start off. [Compatibility, limits and test results](docs/MODULOS.md#consulta-directa-experimental-con-jcmd)
-
-</details>
+| **Básico** | Common locations, visible instances, mods and versions. |
+| **Moderado** | Adds launchers, recent logs, and renamed or disabled archives. |
+| **Profundo** | Expands the search and inspects additional JAR fields. |
 
 ### Controls
 
@@ -103,16 +68,37 @@ Under **Opciones avanzadas**, **Consultar clases con jcmd (experimental)** uses 
 | `Esc` | Return from details, warnings or instances |
 | `Ctrl+E` | Export HTML and JSON |
 
-## Dictionary
+<a name="what-a-finding-tells-you"></a>
 
-Scans and reports work offline. **dictionary.json** contains rules, aliases and sources. To change it, place a copy next to the executable or use **Importar JSON**. EZCatch validates the new copy before switching to it. [Download dictionary](https://github.com/saturnus25/EZCatch/releases/latest/download/dictionary.json) · [Schema](dictionary/schema.json) · [Matching and sources](docs/MODULOS.md)
+## 🧾 What a finding tells you
 
-## Command line
+![JAR files, logs and the optional JVM source converge on findings that can be exported to HTML and JSON](.github/assets/ezcatch-readme-evidence.png)
 
-<details>
-<summary><strong>Try the included synthetic fixture</strong></summary>
+- 🗃️ **Files on disk.** EZCatch checks names, hashes and contents of Fabric, Quilt, Forge and NeoForge JARs. Declared names and internal classes can help identify a renamed archive.
+- 📜 **Logs.** The report distinguishes historical traces from declarations in a loader's startup log.
+- 🔬 **Java classes.** A class observed in the JVM records what Java loaded. Establishing whether a module was used during play requires additional evidence.
+- 📄 **Reports.** HTML and JSON keep the source and matched rule with each finding.
 
-Run these lines from a Windows checkout. Reports go to `.validation`. One JAR is intentionally corrupt so you can see how EZCatch reports a warning.
+### Running Minecraft
+
+With **Analizar Minecraft en ejecución** enabled, EZCatch prioritizes the folders of detected Minecraft processes. Open **Ver instancias** after the scan to see the identified launcher and whether a startup log could be associated with the session.
+
+> [!CAUTION]
+> Experimental class inspection with `jcmd` can pause the game briefly. It is off by default, requires a compatible local tool and is available under **Opciones avanzadas**.
+
+**Leer registros de carga de Java** is a separate option, also off by default. It reads class-load events that Java was already logging. [Compatibility, limits and test results](docs/MODULOS.md#consulta-directa-experimental-con-jcmd)
+
+<a name="dictionary"></a>
+
+## 🧩 Dictionary
+
+**dictionary.json** contains rules, aliases and sources. Download it manually, keep it alongside the executable or select it with **Importar JSON**. EZCatch validates a replacement before switching to it. Scans and reports work offline. [Download dictionary](https://github.com/saturnus25/EZCatch/releases/latest/download/dictionary.json) · [Schema](dictionary/schema.json) · [Matching and sources](docs/MODULOS.md)
+
+<a name="command-line"></a>
+
+## 🖥️ Command line
+
+From the repository root, try the engine in PowerShell with the included synthetic files. The example writes `informe.html` and `informe.json` under `.validation`. The fixture contains a corrupt JAR so you can see a scan warning.
 
 ```powershell
 $output = Join-Path '.validation' ('demo-' + [guid]::NewGuid().ToString('N'))
@@ -120,16 +106,11 @@ cargo run --locked -p ezcatch-cli -- validate-dictionary dictionary/dictionary.j
 cargo run --locked -p ezcatch-cli -- --portable-dir dictionary --data-dir .validation/cli-data scan --profile moderate --root tests/fixtures/minecraft --only-selected --output $output
 ```
 
-Use `scan --help` for CLI options.
+<a name="build-from-source"></a>
 
-</details>
+## 🛠️ Build from source
 
-## Build from source
-
-<details>
-<summary><strong>Build and package for Windows x64</strong></summary>
-
-Use stable Rust with the MSVC target, the Windows C++ build tools, and the .NET 10 SDK.
+From the repository root, use Windows x64, stable Rust with the MSVC target, the Windows C++ build tools and the .NET 10 SDK. The ZIP, individual artifacts and their SHA-256 checksums go to `artifacts/release`.
 
 ```powershell
 cargo fmt --all --check
@@ -139,10 +120,6 @@ dotnet build gui/EZCatch.Wpf/EZCatch.Wpf.csproj -c Release
 powershell -NoProfile -File scripts/package.ps1
 ```
 
-Rust handles scanning and report generation. WPF communicates with the engine through a versioned JSON Lines protocol. The packaging script places the ZIP, installer, individual assets and SHA-256 checksums in `artifacts/release`.
-
-</details>
-
-[Issues](https://github.com/saturnus25/EZCatch/issues) · [Changelog](CHANGELOG.md) · [Technical specification](docs/ESPECIFICACION.md) · [Windows CI](https://github.com/saturnus25/EZCatch/actions/workflows/build.yml) · [Third-party notices](THIRD-PARTY-NOTICES.txt)
+[Releases](https://github.com/saturnus25/EZCatch/releases/latest) · [Issues](https://github.com/saturnus25/EZCatch/issues) · [Changelog](CHANGELOG.md) · [Technical specification](docs/ESPECIFICACION.md) · [Windows CI](https://github.com/saturnus25/EZCatch/actions/workflows/build.yml) · [Third-party notices](THIRD-PARTY-NOTICES.txt)
 
 _AI helped implement, test and document EZCatch._
