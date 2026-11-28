@@ -4,46 +4,97 @@
 
 # EZCatch
 
-**A portable Windows scanner for reviewing Minecraft Java client and module evidence.** Scan game files, correlate running instances, and save findings as HTML and JSON.
+**A portable Windows scanner for Minecraft Java reviews.** Find client and module traces in game files, check running instances, and export the evidence behind each finding.
 
 [![Latest release](https://img.shields.io/github/v/release/saturnus25/EZCatch?style=for-the-badge&logo=github&label=Latest%20release&color=367344)](https://github.com/saturnus25/EZCatch/releases/latest)
 [![Windows x64](https://img.shields.io/badge/Portable-Windows%20x64-0078d4?style=for-the-badge)](#quick-start)
-[![Windows CI](https://github.com/saturnus25/EZCatch/actions/workflows/build.yml/badge.svg)](https://github.com/saturnus25/EZCatch/actions/workflows/build.yml)
+[![Documentation](https://img.shields.io/badge/Docs-English%20%7C%20Espa%C3%B1ol-4b6070?style=for-the-badge)](README.es.md)
 
-[Download](https://github.com/saturnus25/EZCatch/releases/latest) · [Quick start](#quick-start) · [Dictionary](#dictionary) · [Build](#build-from-source) · [Issues](https://github.com/saturnus25/EZCatch/issues) · [Español](README.es.md)
+[Download](https://github.com/saturnus25/EZCatch/releases/latest/download/EZCatch-win-x64.zip) · [Quick start](#quick-start) · [Controls](#controls) · [CLI](#command-line) · [Build](#build-from-source) · [Issues](https://github.com/saturnus25/EZCatch/issues) · [Español](README.es.md)
 
-![EZCatch showing the findings table and evidence inspector](.github/assets/ezcatch-results.png)
+> [!NOTE]
+> **AI-assisted development.** AI helped implement, test and document EZCatch.
 
-*Preview captured with synthetic test files.*
+![EZCatch findings table with the evidence panel open](.github/assets/ezcatch-results.png)
+
+*The preview uses synthetic JARs and a synthetic startup log.*
 
 ## Quick start
 
+### Portable ZIP
+
 1. Download **EZCatch-win-x64.zip** from [GitHub Releases](https://github.com/saturnus25/EZCatch/releases/latest).
-2. Extract it and open **EZCatch.exe**. Keep **dictionary.json** alongside the executable.
-3. Select a scan profile or a folder and start the scan. Pick a finding to see the source, confidence and rule that matched.
+2. Extract the ZIP and open **EZCatch.exe**. Keep **dictionary.json** beside it. The ZIP includes both files.
+3. Start with **Moderado** for common launcher folders and logs. To review one folder, choose **Elegir carpeta…** and clear **Incluir ubicaciones detectadas**.
+4. Click **Analizar**. Open **Inspeccionar** for the matched rule, or **Exportar…** to save the HTML and JSON reports.
 
-The portable build includes .NET and the Rust scanner. The built-in report viewer uses Microsoft Edge WebView2 Evergreen. Exported HTML reports also open directly in a browser. The desktop interface is in Spanish.
+The desktop UI is in Spanish. The portable build embeds .NET and the Rust engine. The built-in report viewer uses WebView2 Evergreen. You can open exported HTML directly in a browser.
 
-## What you can review
+### Verify or run from PowerShell
 
-| Area | Details |
+Each release includes **SHA256SUMS.txt**. Compare its ZIP entry with the result of this command after downloading the archive. [Release assets](https://github.com/saturnus25/EZCatch/releases/latest)
+
+```powershell
+Get-FileHash .\EZCatch-win-x64.zip -Algorithm SHA256
+```
+
+The repository also includes [install.ps1](scripts/install.ps1) and [run.ps1](scripts/run.ps1) for an explicit release URL and a trusted SHA-256. They share [release.ps1](scripts/release.ps1). To scan from the installed folder, place a dictionary alongside the executable or import one in the app.
+
+## What you can do
+
+| Inspect game files | Correlate running instances |
+| :--- | :--- |
+| Check file names, hashes and JAR contents, including renamed mods. Reads metadata and internal entries from Fabric, Quilt, Forge and NeoForge archives. | Identify Minecraft Java processes, find their game directories and look for the startup log associated with each session. |
+| **Query JVM classes** | **Review and export findings** |
+| Enable experimental `jcmd` to query an already running game. Passive class-load logs are available through a separate option. | Search by family, path or rule. Filter by method or confidence, then export HTML and JSON. |
+
+| Profile | Scope |
 | --- | --- |
-| **Game files** | Check file names, hashes and JAR contents. Metadata and class names can match even after a JAR is renamed. The scanner reads Fabric, Quilt, Forge and NeoForge formats without executing the JARs. |
-| **Running instances** | Identify visible Minecraft Java processes and prioritize their game directories, including custom launcher layouts. Correlate startup logs where the session can be verified. |
-| **Class diagnostics** | Enable experimental `jcmd` inspection to query an already running instance with a compatible local tool. Passive class-load logs are a separate option. Both options start off. |
-| **Reports** | Review disk artifacts, historical traces, startup declarations and JVM class observations. Every match includes its source and what it establishes. A match does not establish that someone used a module. |
+| **Básico** | Known game locations, visible instances, mods and versions. |
+| **Moderado** | Adds more launcher locations, recent logs, and renamed or disabled archives. |
+| **Profundo** | Expands the search and checks additional artifacts and archive fields. |
 
-The scan and reports work offline. Direct JVM queries can pause the game temporarily, and EZCatch reports the cause when a compatible `jcmd` is missing or a JVM rejects the query. [JVM compatibility and limits](docs/MODULOS.md#consulta-directa-experimental-con-jcmd)
+### Controls
+
+| Action | Shortcut |
+| --- | --- |
+| Start the scan | `Ctrl+Enter` |
+| Focus search in the findings | `Ctrl+F` |
+| Inspect the selected finding | `Enter` in the table |
+| Return from details, warnings or instances | `Esc` |
+| Export HTML and JSON | `Ctrl+E` |
+
+### Running Minecraft and Java diagnostics
+
+The scan prioritizes the folders of running instances when **Analizar Minecraft en ejecución** is enabled. Open **Ver instancias** after scanning to see the identified launcher, Java process and startup correlation.
+
+![EZCatch setup showing active-instance analysis and advanced Java options](.github/assets/ezcatch-advanced.png)
+
+In **Opciones avanzadas**, enable **Consultar clases con jcmd (experimental)** to query an open JVM with a compatible local tool. It can briefly pause the game. **Leer registros de carga de Java** reads logs the JVM was already configured to produce. Both options start off. [JVM compatibility, limits and test results](docs/MODULOS.md#consulta-directa-experimental-con-jcmd)
+
+Disk files, historical traces, startup declarations and JVM observations have their own evidence labels. Use the source and confidence to interpret a finding. A match alone cannot establish that a player used a module.
 
 ## Dictionary
 
-The rule set is a separate JSON file. Get a copy from [GitHub Releases](https://github.com/saturnus25/EZCatch/releases/latest) or the [dictionary directory](dictionary/). Keep it alongside the portable executable or select **Importar JSON** in the app. The scanner validates a replacement before switching to it.
+`dictionary.json` contains the detection rules and their sources. Download a copy manually from [GitHub Releases](https://github.com/saturnus25/EZCatch/releases/latest) or the [dictionary directory](dictionary/), then keep it beside the executable or choose **Importar JSON**. EZCatch validates a replacement before switching to it. Scanning and reports work offline.
 
-Rules cover known artifact identities and generic module names. A generic name can belong to multiple categories and does not establish a specific client family. [Schema](dictionary/schema.json) · [Rules, sources and matching](docs/MODULOS.md)
+The dictionary tracks known artifact identities and generic module names. An alias can match several spellings, and a module can belong to several categories. [Schema](dictionary/schema.json) · [Matching and sources](docs/MODULOS.md)
+
+## Command line
+
+From a Windows checkout, run a scan against the included synthetic fixture. This example keeps reports in the ignored `.validation` directory.
+
+```powershell
+$output = Join-Path '.validation' ('demo-' + [guid]::NewGuid().ToString('N'))
+cargo run --locked -p ezcatch-cli -- validate-dictionary dictionary/dictionary.json
+cargo run --locked -p ezcatch-cli -- --portable-dir dictionary --data-dir .validation/cli-data scan --profile moderate --root tests/fixtures/minecraft --only-selected --output $output
+```
+
+The fixture includes an intentionally corrupt archive so you can inspect a warning. Use `scan --help` for the CLI options.
 
 ## Build from source
 
-Use a Windows x64 machine with stable Rust, the Windows MSVC build tools and the .NET 10 SDK.
+Use Windows x64, stable Rust with the MSVC target, the Windows C++ build tools, and the .NET 10 SDK.
 
 ```powershell
 cargo fmt --all --check
@@ -53,6 +104,6 @@ dotnet build gui/EZCatch.Wpf/EZCatch.Wpf.csproj -c Release
 powershell -NoProfile -File scripts/package.ps1
 ```
 
-[package.ps1](scripts/package.ps1) builds the portable ZIP and writes **SHA256SUMS.txt** to `artifacts/release`. Rust handles scanning and reports. WPF drives the desktop interface through the Rust CLI's versioned JSON Lines protocol.
+Rust performs scanning and report generation. WPF drives the desktop UI. Both communicate through a versioned JSON Lines protocol. The packaging script writes the ZIP, individual assets and checksums to `artifacts/release`.
 
-[CLI example](README.es.md#cli-de-diagnóstico) · [Specification](docs/ESPECIFICACION.md) · [Changelog](CHANGELOG.md) · [Third-party notices](THIRD-PARTY-NOTICES.txt)
+[Windows CI](https://github.com/saturnus25/EZCatch/actions/workflows/build.yml) · [Technical specification](docs/ESPECIFICACION.md) · [Changelog](CHANGELOG.md) · [Third-party notices](THIRD-PARTY-NOTICES.txt)

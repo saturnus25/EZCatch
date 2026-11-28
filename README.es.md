@@ -4,103 +4,106 @@
 
 # EZCatch
 
-**Escáner portátil para revisar indicios de clientes y módulos de Minecraft Java en Windows.** Inspecciona las carpetas del juego, identifica instancias abiertas y exporta las evidencias a HTML y JSON.
+**Escáner portátil para revisar Minecraft Java en Windows.** Encuentra indicios de clientes y módulos en los archivos del juego, consulta las instancias abiertas y exporta las evidencias de cada hallazgo.
 
 [![Última versión](https://img.shields.io/github/v/release/saturnus25/EZCatch?style=for-the-badge&logo=github&label=Release&color=367344)](https://github.com/saturnus25/EZCatch/releases/latest)
-[![Windows x64](https://img.shields.io/badge/Portable-Windows%20x64-0078d4?style=for-the-badge)](#abrir-en-windows)
-[![Windows CI](https://github.com/saturnus25/EZCatch/actions/workflows/build.yml/badge.svg)](https://github.com/saturnus25/EZCatch/actions/workflows/build.yml)
+[![Windows x64](https://img.shields.io/badge/Port%C3%A1til-Windows%20x64-0078d4?style=for-the-badge)](#inicio-rápido)
+[![Documentación](https://img.shields.io/badge/Docs-Espa%C3%B1ol%20%7C%20English-4b6070?style=for-the-badge)](README.md)
 
-[Descargar](https://github.com/saturnus25/EZCatch/releases/latest) · [Inicio rápido](#abrir-en-windows) · [Diccionario](#diccionario-externo) · [Compilación](#compilación) · [English](README.md)
+[Descargar](https://github.com/saturnus25/EZCatch/releases/latest/download/EZCatch-win-x64.zip) · [Inicio rápido](#inicio-rápido) · [Controles](#controles) · [CLI](#cli-de-diagnóstico) · [Compilación](#compilación) · [Incidencias](https://github.com/saturnus25/EZCatch/issues) · [English](README.md)
 
-![Vista de hallazgos de EZCatch](.github/assets/ezcatch-results.png)
+> [!NOTE]
+> **Desarrollo asistido por IA.** Se utilizó IA para ayudar a implementar, probar y documentar EZCatch.
 
-*Captura de un análisis con archivos de prueba sintéticos.*
+![Tabla de hallazgos de EZCatch con el panel de evidencias abierto](.github/assets/ezcatch-results.png)
 
-## Abrir en Windows
+*Captura tomada con JAR y registros de arranque sintéticos.*
+
+## Inicio rápido
+
+### ZIP portátil
 
 1. Descarga **EZCatch-win-x64.zip** de [GitHub Releases](https://github.com/saturnus25/EZCatch/releases/latest).
-2. Extrae el ZIP y abre **EZCatch.exe**. Mantén el archivo externo **dictionary.json** junto al ejecutable.
-3. Selecciona un perfil o una carpeta y pulsa **Analizar**.
+2. Extrae el ZIP y abre **EZCatch.exe**. Mantén **dictionary.json** junto al ejecutable. Ambos vienen en el ZIP.
+3. Empieza con **Moderado** para revisar rutas habituales de launchers y registros. Si quieres revisar una sola carpeta, pulsa **Elegir carpeta…** y desmarca **Incluir ubicaciones detectadas**.
+4. Pulsa **Analizar**. Usa **Inspeccionar** para ver la regla que coincidió o **Exportar…** para guardar los informes HTML y JSON.
 
-El visor integrado requiere el runtime Microsoft Edge WebView2 Evergreen. Los informes exportados también pueden abrirse en un navegador. El ejecutable incluye .NET y el motor Rust.
+El ejecutable portátil incluye .NET y el motor Rust. El visor integrado usa WebView2 Evergreen. También puedes abrir el HTML exportado en un navegador.
 
-La pantalla muestra la versión, el origen, la antigüedad y el desglose de métodos del diccionario. Los hallazgos se pueden filtrar por método y confianza. El contador indica cuántos coinciden y Limpiar filtros recupera la lista completa. Ver avisos muestra los archivos y rutas omitidos. Selecciona una fila y pulsa Inspeccionar para revisar el criterio y copiar la ruta. En una ventana ancha, el inspector queda junto a la tabla. En una estrecha, Volver a hallazgos recupera la lista con su selección y los filtros. Para probarla con datos sintéticos, elige **tests/fixtures/minecraft**, deja desactivada la búsqueda en ubicaciones detectadas y selecciona **Moderado**. Las muestras se generan con python tests/fixtures/generate.py y solo contienen metadatos de ejemplo. Deben aparecer Meteor Client, Wurst, LiquidBounce y Meteorist. La copia de Meteor con nombre reconocible añade una evidencia por palabra y el JAR sintético de Meteorist produce una coincidencia por regex. El ZIP corrupto produce un aviso y el análisis conserva los demás resultados. Desde **Ver informe** se puede abrir el HTML integrado y pulsar **Abrir ubicación**. **Exportar** guarda HTML y JSON en una carpeta nueva dentro del destino elegido.
+### Verificar o abrir desde PowerShell
 
-## Alcance de los perfiles
+Cada versión incluye **SHA256SUMS.txt**. Una vez descargado el ZIP, compara su entrada con el resultado de este comando. [Archivos de la versión](https://github.com/saturnus25/EZCatch/releases/latest)
 
-| Perfil | Alcance por defecto | Límites de recorrido |
-| --- | --- | --- |
-| Básico | Instancias activas detectadas, ubicaciones del launcher oficial y variantes de `.tlauncher` con estructura de juego, mods, versiones, configuraciones de instancia, JAR y procesos visibles | profundidad 4, 6.000 entradas, objetivo límite de 30 s |
-| Moderado | Lo anterior más ubicaciones habituales de Prism, MultiMC, SKlauncher, Lunar, Feather, Dawn, Modrinth, ATLauncher, Crystal, GDLauncher y CurseForge, Descargas, carpeta personal superficial, caché de Fabric, ZIP, JAR desactivados y logs recientes | profundidad 6, 18.000 entradas, objetivo límite de 90 s |
-| Profundo | Recorrido ampliado y configurable, temporales de usuario y nombres de artefactos de Prefetch visibles sin elevación | profundidad 12, 40.000 entradas, objetivo límite de 180 s |
+```powershell
+Get-FileHash .\EZCatch-win-x64.zip -Algorithm SHA256
+```
 
-Los perfiles pueden restringirse a una carpeta elegida. Los límites de tiempo son cooperativos. En Opciones avanzadas se pueden elegir 1, 2, 4 u 8 hilos. Automático utiliza hasta cuatro. El motor analiza cada lote en paralelo y combina evidencias y avisos en el orden del recorrido. En CLI, usa --threads 1 a --threads 8. El motor puede tardar más durante operaciones bloqueadas del sistema. Prefetch se enumera por nombre, con reglas explícitas si el diccionario las define. El corpus inicial carece de reglas específicas de procesos y Prefetch. El motor no lee memoria de procesos ni inspecciona mundos, perfiles de autenticación o cachés web. Los logs se limitan a 4 MiB por archivo y 8.192 bytes por línea. Las reglas de registros pueden exigir el contexto de la lista de Fabric o de la tabla de Quilt. Los informes muestran la línea, hora si se reconoce y el criterio, sin copiar el contenido original del registro.
+Los scripts [install.ps1](scripts/install.ps1) y [run.ps1](scripts/run.ps1) reciben la URL de una versión concreta y un SHA-256 de confianza. Ambos usan [release.ps1](scripts/release.ps1). Para analizar con la copia instalada, coloca el diccionario junto al ejecutable o impórtalo desde la app.
 
-El motor evita enlaces y junctions e inspecciona JAR de Fabric, Quilt, Forge clásico, Forge moderno y NeoForge. Lee sus descriptores, nombres declarados, rutas de clases y paquetes Java, configuraciones de mixins, campos propios del manifiesto, recursos y JAR anidados. Los entrypoints se reconocen en los descriptores de Fabric y Quilt, en el manifiesto y, cuando una regla apunta a la clase, mediante la anotación @Mod de JavaFML. Consulta los límites y campos exactos en la especificación. Moderado y Profundo reconocen archivos ZIP o JAR por su cabecera aunque pierdan la extensión, dentro de carpetas de mods, versiones y caché de Fabric. Los hashes se limitan a candidatos del ámbito de la regla y a 64 MiB por archivo. Los informes guardan avisos y estadísticas por regla. Si aparece un resultado vacío, revisa qué reglas se pudieron comprobar y el alcance aplicado.
+## Qué puedes hacer
+
+| Revisar archivos del juego | Correlacionar instancias abiertas |
+| :--- | :--- |
+| Compara nombres, hashes y contenido de JAR. Puedes encontrar metadatos en archivos renombrados. Admite Fabric, Quilt, Forge y NeoForge. | Identifica procesos de Minecraft Java, busca sus carpetas y comprueba qué registro de arranque corresponde a cada sesión. |
+| **Consultar clases de la JVM** | **Revisar y exportar hallazgos** |
+| Activa `jcmd` experimental para consultar un juego abierto. La lectura pasiva de registros de carga se activa por separado. | Busca por familia, ruta o regla. Filtra por método o confianza y exporta los informes HTML y JSON. |
+
+| Perfil | Alcance |
+| --- | --- |
+| **Básico** | Rutas conocidas del juego, instancias visibles, mods y versiones. |
+| **Moderado** | Añade rutas de otros launchers, registros recientes y archivos renombrados o desactivados. |
+| **Profundo** | Amplía el recorrido y revisa más artefactos y campos internos de los JAR. |
+
+### Controles
+
+| Acción | Atajo |
+| --- | --- |
+| Iniciar el análisis | `Ctrl+Enter` |
+| Enfocar la búsqueda de hallazgos | `Ctrl+F` |
+| Inspeccionar el hallazgo seleccionado | `Enter` dentro de la tabla |
+| Volver desde el detalle, los avisos o las instancias | `Esc` |
+| Exportar HTML y JSON | `Ctrl+E` |
+
+### Minecraft abierto y diagnóstico Java
+
+Con **Analizar Minecraft en ejecución** activado, EZCatch da prioridad a las carpetas de las instancias abiertas. Al terminar, abre **Ver instancias** para consultar el launcher, el proceso Java y la correlación de su arranque.
+
+![Panel de preparación de EZCatch con las opciones de Java desplegadas](.github/assets/ezcatch-advanced.png)
+
+Dentro de **Opciones avanzadas**, activa **Consultar clases con jcmd (experimental)** para consultar una JVM abierta con una herramienta local compatible. La consulta puede pausar el juego temporalmente. **Leer registros de carga de Java** lee los registros que la JVM ya estuviera generando. Ambas opciones empiezan desactivadas. [Compatibilidad, límites y pruebas de JVM](docs/MODULOS.md#consulta-directa-experimental-con-jcmd)
+
+El informe distingue archivos en disco, rastros históricos, mods declarados al arrancar y observaciones de la JVM. Consulta la procedencia y la confianza de cada evidencia. Una coincidencia por sí sola no demuestra que el jugador haya utilizado un módulo.
 
 ## Diccionario externo
 
-El ZIP de cada versión incluye el diccionario como archivo separado. Puedes obtener una copia manualmente desde [GitHub Releases](https://github.com/saturnus25/EZCatch/releases/latest) o desde el [directorio del diccionario](dictionary/). Guárdala junto a **EZCatch.exe** o pulsa **Importar JSON**.
+`dictionary.json` reúne las firmas y sus fuentes. Obtén una copia manualmente desde [GitHub Releases](https://github.com/saturnus25/EZCatch/releases/latest) o el [directorio del diccionario](dictionary/). Guárdala junto al ejecutable o pulsa **Importar JSON**. EZCatch comprueba la nueva copia antes de sustituir la anterior. El análisis y los informes funcionan sin conexión.
 
-1. Una importación válida en **%LOCALAPPDATA%\\EZCatch\\dictionary.json** tiene prioridad.
-2. Si falta esa importación, no es válida o se pulsa **Usar copia portátil**, se comprueba la versión junto al ejecutable.
-3. Si ambas faltan o están dañadas, el motor indica que la búsqueda por firmas no está disponible. **Comprobar copia local** vuelve a validar los archivos disponibles.
+El diccionario distingue identidades conocidas de nombres genéricos de módulos. Un alias puede aceptar distintas grafías y un módulo puede tener varias categorías. [Esquema](dictionary/schema.json) · [Coincidencias y fuentes](docs/MODULOS.md)
 
-El motor valida esquema, regex, procedencia declarada, IDs y presencia de reglas activas antes de sustituir una importación. Una importación fallida conserva la copia anterior. La validación de un archivo local comprueba su estructura, no la autenticidad de su origen. Los JSON anteriores de esquema 1 siguen siendo válidos. Las cachés firmadas del antiguo canal no se seleccionan. Los usuarios de ese canal deben tomar el JSON publicado e importarlo.
+## CLI de diagnóstico
 
-**Diccionario 0.5.0** conserva 58 reglas de identidad para 19 familias y añade un catálogo de módulos genéricos. Un módulo puede tener varias categorías y su detección no necesita atribuirse a una familia. Usa **jar_content** con **jar_field** para los nuevos campos. Los nombres declarados admiten coincidencia exacta, alias explícitos, palabras delimitadas y regex ancladas. Los recursos, los paquetes y los campos del manifiesto se comprueban sobre valores concretos. El diccionario y su esquema están en **dictionary/**. Las firmas son externas y pueden actualizarse sin recompilar.
+Desde una copia del repositorio en Windows, prueba el motor con los archivos sintéticos incluidos. El ejemplo guarda los informes en `.validation`.
 
-## Minecraft en ejecución
+```powershell
+$output = Join-Path '.validation' ('demo-' + [guid]::NewGuid().ToString('N'))
+cargo run --locked -p ezcatch-cli -- validate-dictionary dictionary/dictionary.json
+cargo run --locked -p ezcatch-cli -- --portable-dir dictionary --data-dir .validation/cli-data scan --profile moderate --root tests/fixtures/minecraft --only-selected --output $output
+```
 
-Con las ubicaciones detectadas, **Analizar Minecraft en ejecución** viene marcado en la interfaz. En la CLI se activa con **scan --active-instances**. El motor da prioridad a las carpetas de las instancias activas al buscar en ubicaciones detectadas. Windows proporciona una consulta local de los procesos Java. El motor reconoce clases de arranque conocidas y busca la carpeta y versión con argumentos permitidos. Para wrappers de Prism Launcher y MultiMC con el diseño habitual de carpetas puede usar la ruta de los nativos y consultar **mmc-pack.json**. Cada instancia conserva su PID y hora de inicio. El informe indica cómo se atribuyó el launcher (clase de arranque, proceso padre o ruta), el perfil o cargador disponible y si se pudo correlacionar el registro. Las credenciales y la línea de comandos completa quedan fuera del informe.
-
-- **Cliente encontrado en disco** identifica un artefacto presente, incluidos JAR anidados o desactivados. La asociación a una carpeta de juego solo indica dónde está el archivo.
-- **Rastro histórico** indica una coincidencia en un registro sin vínculo verificable con un proceso activo o una traza de Prefetch si existe una regla para ella.
-- **Mod declarado en el arranque activo** indica una coincidencia en una lista de Fabric o Quilt correlacionada con el PID y su hora de inicio. Forge y NeoForge tienen identificación de instancia y correlación de arranque cuando el formato es reconocible. Los mensajes de descubrimiento de archivos no se usan como listas de inicio de mods.
-- **Evento de carga JVM** indica que un registro ya generado contiene una clase asociable a un PID y su sesión. Activa **Leer registros de carga de Java** en Opciones avanzadas o añade **--read-class-logs**. La opción viene desactivada. El inventario actual de clases, la activación de módulos y su utilización no se comprueban.
-
-- **Clase observada mediante jcmd** indica que la JVM incluyó la clase en una consulta directa. Activa **Opciones avanzadas → Consultar clases con jcmd (experimental)**. En CLI usa `scan --active-instances --inspect-jvm --output <carpeta>`. El juego puede estar abierto desde antes y no requiere opciones de inicio adicionales. La consulta puede provocar una pausa temporal. El informe muestra el resultado por PID, incluida la causa si no se pudo obtener el inventario.
-
-La correlación del registro de arranque requiere una carpeta única y una fecha de inicio coherente. La consulta directa comprueba la identidad del proceso antes de usar jcmd y vuelve a comprobar que siga disponible al recibir la respuesta. Las dos opciones de clase son independientes y vienen desactivadas. [Descubrimiento de Java, comandos y límites](docs/MODULOS.md#consulta-directa-experimental-con-jcmd)
+La muestra incluye un archivo corrupto adrede para que puedas comprobar cómo se presenta un aviso. Usa `scan --help` para ver las opciones de la CLI.
 
 ## Compilación
 
-Requiere Windows x64, Rust estable con destino x86_64-pc-windows-msvc, las herramientas C++ de Visual Studio y .NET SDK 10. Desde esta carpeta:
+Usa Windows x64, Rust estable con destino MSVC, las herramientas C++ de Windows y el SDK de .NET 10.
 
 ```powershell
-rustup component add clippy rustfmt
 cargo fmt --all --check
 cargo clippy --locked --workspace --all-targets -- -D warnings
 cargo test --locked --workspace
 dotnet build gui/EZCatch.Wpf/EZCatch.Wpf.csproj -c Release
-dotnet test gui/EZCatch.Wpf/EZCatch.Wpf.csproj -c Release --no-build
 powershell -NoProfile -File scripts/package.ps1
 ```
 
-El script genera el ZIP para Windows x64, el ejecutable, el diccionario externo y sus sumas SHA-256 en **artifacts/release**.
+Rust analiza y genera los informes. WPF se comunica con el motor mediante un protocolo versionado de JSON Lines. El script de empaquetado genera el ZIP, los archivos individuales y sus sumas SHA-256 en `artifacts/release`.
 
-El proyecto WPF compila y empaqueta el motor Rust. El motor se extrae como EZC.exe a un directorio privado de la sesión. El proceso principal y el título de la ventana se llaman EZCatch. WPF se comunica por JSON Lines, con protocolo 1, eventos de progreso y una señal de cancelación por la entrada estándar. El código de informes y del análisis vive en Rust. El visor WPF sirve solo el HTML generado por el motor desde un origen local asignado al informe, y pide abrir ubicaciones por ID validado. Un informe autónomo mantiene las rutas seleccionables y la opción de copiar.
-
-### CLI de diagnóstico
-
-```powershell
-$root = (Resolve-Path tests/fixtures/minecraft).Path
-$store = Join-Path $PWD '.validation/cli-data'
-$output = Join-Path $PWD ('informe-prueba-' + [guid]::NewGuid().ToString('N'))
-cargo run --locked -p ezcatch-cli -- validate-dictionary dictionary/dictionary.json
-cargo run --locked -p ezcatch-cli -- --portable-dir dictionary --data-dir $store scan --profile moderate --root $root --only-selected --output $output
-```
-
-## Mantenimiento y releases
-
-**tools/update-dictionary/propose.py** comprueba releases de repositorios permitidos, calcula hashes en un archivo temporal y coteja el identificador Fabric. Solo genera propuestas desactivadas para revisión humana. El workflow adjunta el resultado como artefacto. Revisa procedencia, versión, alcance y falsos positivos antes de incorporar propuestas. El proceso de escaneo jamás consulta estos repositorios ni descarga sus JAR.
-
-Los scripts **scripts/run.ps1** y **scripts/install.ps1** reciben la URL de un `EZCatch.exe` de [GitHub Releases](https://github.com/saturnus25/EZCatch/releases/latest) y un SHA-256 obtenido de un canal de confianza. Las sumas de cada versión se publican en **SHA256SUMS.txt**. Ambos scripts requieren **scripts/release.ps1** junto a ellos. La ejecución temporal elimina sus archivos de descarga al terminar. El instalador usa el Escritorio de Windows como destino por defecto y preserva diccionarios e informes del usuario. Usa **-Destination** si quieres instalar en otra carpeta.
-
-### Verificación voluntaria con un perfil real
-
-En la app, elige explícitamente la carpeta de una instancia y ejecuta cada perfil. Conserva los informes solo donde hayas elegido guardarlos. Contrasta los indicios con los artefactos que puedas identificar de forma independiente y registra recuentos de verdaderos positivos, falsos positivos y casos insuficientes. Un cliente usado anteriormente puede haber dejado de aparecer. Para añadir regresiones, recrea únicamente la estructura o el identificador con fixtures sintéticas.
-
-Consulta **docs/ESPECIFICACION.md** para los criterios del proyecto y **CHANGELOG.md** para el alcance de la versión.
-
-Consulta [la revisión de la interfaz](docs/REVISION_GUI.md) para el historial de diseño y [los avisos de terceros](THIRD-PARTY-NOTICES.txt) para las dependencias distribuidas.
+[CI de Windows](https://github.com/saturnus25/EZCatch/actions/workflows/build.yml) · [Especificación](docs/ESPECIFICACION.md) · [Cambios por versión](CHANGELOG.md) · [Avisos de terceros](THIRD-PARTY-NOTICES.txt)
