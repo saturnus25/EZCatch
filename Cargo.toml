@@ -3,7 +3,7 @@ members = ["rust/ezcatch-core", "rust/ezcatch-report", "rust/ezcatch-cli"]
 resolver = "2"
 
 [workspace.package]
-version = "0.7.0"
+version = "0.7.1"
 edition = "2024"
 publish = false
 

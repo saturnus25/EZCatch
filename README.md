@@ -29,14 +29,14 @@ Paste this command into Windows PowerShell 5.1 or PowerShell 7. It downloads the
 ```powershell
 & {
     $setup = Join-Path ([IO.Path]::GetTempPath()) "EZCatch-install-$([guid]::NewGuid()).ps1"
-    irm 'https://raw.githubusercontent.com/saturnus25/EZCatch/84896c68b89951c136c934ad3ccf54374146ad15/install.ps1' -OutFile $setup -ErrorAction Stop
+    irm 'https://github.com/saturnus25/EZCatch/releases/latest/download/install.ps1' -OutFile $setup -ErrorAction Stop
     & $setup
 }
 ```
 
 The suggested destination is `%LOCALAPPDATA%\Programs\EZCatch`. Use **Browse...** to pick another folder or select **Create an EZCatch subfolder**. To create `D:\Tools\EZCatch`, replace the `& $setup` line with `& $setup -InstallPath 'D:\Tools' -CreateFolder` and confirm the destination. `-ChoosePath` opens the folder picker directly and `-NoLaunch` leaves the app closed after setup.
 
-Setup checks the size and SHA-256 of the published ZIP and preserves the dictionary on updates. To save and review the installer first, run `.\install.ps1` from its folder afterward. [Download installer](https://raw.githubusercontent.com/saturnus25/EZCatch/84896c68b89951c136c934ad3ccf54374146ad15/install.ps1) · [Review source](https://github.com/saturnus25/EZCatch/blob/84896c68b89951c136c934ad3ccf54374146ad15/install.ps1)
+Setup checks the size and SHA-256 of the published ZIP and preserves the dictionary on updates. To save and review the installer first, run `.\install.ps1` from its folder afterward. [Download installer](https://github.com/saturnus25/EZCatch/releases/latest/download/install.ps1) · [Review source](install.ps1)
 
 ### 📦 Portable ZIP
 
@@ -119,6 +119,8 @@ cargo test --locked --workspace
 dotnet build gui/EZCatch.Wpf/EZCatch.Wpf.csproj -c Release
 powershell -NoProfile -File scripts/package.ps1
 ```
+
+When publishing a stable GitHub release, attach the packaged `install.ps1` so the quick-install command can find it.
 
 [Releases](https://github.com/saturnus25/EZCatch/releases/latest) · [Issues](https://github.com/saturnus25/EZCatch/issues) · [Changelog](CHANGELOG.md) · [Technical specification](docs/ESPECIFICACION.md) · [Windows CI](https://github.com/saturnus25/EZCatch/actions/workflows/build.yml) · [Third-party notices](THIRD-PARTY-NOTICES.txt)
 

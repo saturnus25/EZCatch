@@ -1,4 +1,4 @@
-EZCatch 0.7.0
+EZCatch 0.7.1
 Third-party notices
 
 The Windows x64 build uses the following Rust packages and Microsoft

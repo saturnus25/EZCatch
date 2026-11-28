@@ -8,8 +8,10 @@ $root = Split-Path -Parent $PSScriptRoot
 $project = Join-Path $root 'gui/EZCatch.Wpf/EZCatch.Wpf.csproj'
 $release = Join-Path $root 'artifacts/release'
 
+# The installer compares ProductVersion with the release tag.
 dotnet publish $project -c Release -r win-x64 --self-contained true `
-    -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:DebugType=None -o $release
+    -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true `
+    -p:IncludeSourceRevisionInInformationalVersion=false -p:DebugType=None -o $release
 if ($LASTEXITCODE -ne 0) {
     throw "dotnet publish terminó con el código $LASTEXITCODE."
 }
