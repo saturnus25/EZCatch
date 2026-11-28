@@ -1210,14 +1210,21 @@ mod tests {
         assert_eq!(instances[4].correlation, Correlation::DirectoryShared);
         assert_eq!(instances[0].game_version.as_deref(), Some("1.21.11"));
         assert_eq!(instances[1].game_version.as_deref(), Some("1.19"));
+        // A Windows temp path may use a short name that canonicalization expands.
+        let one_log = normalized_directory(&one).unwrap().join("logs/latest.log");
+        let two_log = normalized_directory(&two).unwrap().join("logs/latest.log");
+        assert_eq!(instances[0].startup_log.as_ref(), Some(&one_log));
+        assert_eq!(instances[1].startup_log.as_ref(), Some(&two_log));
+        let one_key = path_key(&one_log);
+        let two_key = path_key(&two_log);
         assert!(
-            state.findings[&path_key(&one.join("logs/latest.log"))]
+            state.findings[&one_key]
                 .evidence
                 .iter()
                 .any(|e| e.status == EvidenceStatus::ActiveStartup && e.instance_pid == Some(1))
         );
         assert!(
-            state.findings[&path_key(&two.join("logs/latest.log"))]
+            state.findings[&two_key]
                 .evidence
                 .iter()
                 .any(|e| e.status == EvidenceStatus::ActiveStartup && e.instance_pid == Some(2))
@@ -1236,13 +1243,13 @@ mod tests {
         assert_eq!(instances[1].correlation, Correlation::ProcessEnded);
         assert!(instances[1].startup_log.is_none());
         assert!(
-            state.findings[&path_key(&two.join("logs/latest.log"))]
+            state.findings[&two_key]
                 .evidence
                 .iter()
                 .all(|e| e.status == EvidenceStatus::Historical && e.instance_pid.is_none())
         );
         assert!(
-            state.findings[&path_key(&one.join("logs/latest.log"))]
+            state.findings[&one_key]
                 .evidence
                 .iter()
                 .all(|e| e.status == EvidenceStatus::ActiveStartup && e.instance_pid == Some(1))
