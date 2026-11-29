@@ -3,7 +3,7 @@
 <h1 align="center"><img src=".github/assets/EZCatch_logo_text-stroke.png" alt="EZCatch" width="210"></h1>
 
 <p align="center">
-  Review Minecraft Java mods on Windows and open the file, log, or class behind each finding.
+  <strong>Inspect Minecraft Java mods and running sessions on Windows.</strong><br>Open the file, log, or class behind each finding.
 </p>
 
 <p align="center">
@@ -11,12 +11,23 @@
 </p>
 
 <p align="center">
-  <a href="#install-on-windows">📦 Setup</a> ·
+  <a href="#install-on-windows">⚡ Install with PowerShell</a> ·
   <a href="#first-scan">🔎 First scan</a> ·
   <a href="#what-a-finding-tells-you">🧾 Findings</a> ·
   <a href="#dictionary">🧩 Dictionary</a> ·
   <a href="README.es.md">🌐 Español</a>
 </p>
+
+<p align="center">
+  <a href=".github/assets/ezcatch-results.png">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset=".github/assets/ezcatch-inspection-dark-centered.png">
+      <img src=".github/assets/ezcatch-inspection-light-centered.png" width="905" alt="Actual EZCatch findings screen with a result list and the evidence for the selected archive">
+    </picture>
+  </a>
+</p>
+
+<p align="center"><sub>EZCatch 0.7.0 scanning test files. <a href=".github/assets/ezcatch-results.png">Open the full capture</a></sub></p>
 
 <a name="install-on-windows"></a>
 
@@ -24,7 +35,7 @@
 
 ### ⚡ Quick install with PowerShell
 
-Paste this command into Windows PowerShell 5.1 or PowerShell 7. It downloads the official installer and opens the setup wizard so you can choose a folder.
+Paste this block into Windows PowerShell 5.1 or PowerShell 7. The setup wizard lets you choose where to install EZCatch.
 
 ```powershell
 & {
@@ -34,7 +45,10 @@ Paste this command into Windows PowerShell 5.1 or PowerShell 7. It downloads the
 }
 ```
 
-The suggested destination is `%LOCALAPPDATA%\Programs\EZCatch`. Use **Browse...** to pick another folder or select **Create an EZCatch subfolder**. To create `D:\Tools\EZCatch`, replace the `& $setup` line with `& $setup -InstallPath 'D:\Tools' -CreateFolder` and confirm the destination. `-ChoosePath` opens the folder picker directly and `-NoLaunch` leaves the app closed after setup.
+- **Choose a folder.** Setup suggests `%LOCALAPPDATA%\Programs\EZCatch`. Click **Browse...** to change it or select **Create an EZCatch subfolder**.
+- **Set the folder in the command.** To create D:\Tools\EZCatch, replace the last call with `& $setup -InstallPath 'D:\Tools' -CreateFolder` and confirm the destination.
+
+`-ChoosePath` opens the folder picker directly. `-NoLaunch` leaves the app closed after setup.
 
 Setup checks the size and SHA-256 of the published ZIP and preserves the dictionary on updates. To save and review the installer first, run `.\install.ps1` from its folder afterward. [Download installer](https://github.com/saturnus25/EZCatch/releases/latest/download/install.ps1) · [Review source](install.ps1)
 
@@ -46,38 +60,36 @@ Extract the [Windows x64 ZIP](https://github.com/saturnus25/EZCatch/releases/lat
 
 ## 🔎 First scan
 
-1. **Pick where to look.** Use **Moderado** to include launcher folders and recent logs. To scan a single folder, choose **Elegir carpeta…** and clear **Incluir ubicaciones detectadas**.
-2. **Click Analizar.** The **Hallazgos** screen shows matches, confidence levels and scan warnings.
-3. **Open a finding.** Choose **Inspeccionar** to see its source and matched rule. Use **Exportar…** to save the HTML and JSON reports.
+1. **Set up the scan.** Choose **Moderado** to include launcher folders and recent logs. To scan one folder, use **Elegir carpeta…** and clear **Incluir ubicaciones detectadas**.
+2. **Click Analizar.** The **Hallazgos** screen shows matches, confidence levels, and any scan warnings.
+3. **Open the evidence.** Select a result and click **Inspeccionar** to see its origin and matched rule. Use **Exportar…** to save HTML and JSON reports.
 
-[See the actual findings screen with test files](.github/assets/ezcatch-results.png)
-
-| Profile | Scope |
+| Profile | Where it looks |
 | --- | --- |
-| **Básico** | Common locations, visible instances, mods and versions. |
-| **Moderado** | Adds launchers, recent logs, and renamed or disabled archives. |
-| **Profundo** | Expands the search and inspects additional JAR fields. |
+| **Básico** | Common locations, visible instances, mods, and versions. |
+| **Moderado** | Adds launcher folders, recent logs, and renamed or disabled archives. |
+| **Profundo** | Expands the search and examines more fields inside JARs. |
 
-### Controls
-
-| Shortcut | Action |
-| --- | --- |
-| `Ctrl+Enter` | Start the scan |
-| `Ctrl+F` | Search findings |
-| `Enter` in the table | Inspect the selected finding |
-| `Esc` | Return from details, warnings or instances |
-| `Ctrl+E` | Export HTML and JSON |
+**Useful shortcuts.** <kbd>Ctrl</kbd> + <kbd>Enter</kbd> to scan · <kbd>Ctrl</kbd> + <kbd>F</kbd> to search · <kbd>Enter</kbd> to open a finding · <kbd>Esc</kbd> to go back · <kbd>Ctrl</kbd> + <kbd>E</kbd> to export.
 
 <a name="what-a-finding-tells-you"></a>
 
 ## 🧾 What a finding tells you
 
-![JAR files, logs and the optional JVM source converge on findings that can be exported to HTML and JSON](.github/assets/ezcatch-readme-evidence.png)
+### A renamed file
 
-- 🗃️ **Files on disk.** EZCatch checks names, hashes and contents of Fabric, Quilt, Forge and NeoForge JARs. Declared names and internal classes can help identify a renamed archive.
-- 📜 **Logs.** The report distinguishes historical traces from declarations in a loader's startup log.
-- 🔬 **Java classes.** A class observed in the JVM records what Java loaded. Establishing whether a module was used during play requires additional evidence.
-- 📄 **Reports.** HTML and JSON keep the source and matched rule with each finding.
+The repository fixture is named `renombrado.jar`. Its `fabric.mod.json` declares the ID `meteor-client`, which matches a dictionary rule. The findings list shows it as **Meteor Client** based on its JAR metadata.
+
+![The synthetic renombrado.jar fixture contains fabric.mod.json with the meteor-client ID, which maps to the Meteor Client family](.github/assets/ezcatch-renamed-jar.png)
+
+### 🧭 What each source indicates
+
+- 🗂️ **File on disk.** A rule matched the JAR name, hash, or internal data. EZCatch examines Fabric, Quilt, Forge, and NeoForge archives.
+- 📜 **Historical trace.** The reference appeared in an earlier log.
+- 🟢 **Active startup.** The loader declared a mod while starting an identified instance.
+- 🔬 **Observed class.** Java logged a class load or the experimental query found a class in the JVM.
+
+The HTML and JSON reports keep the source and rule for each finding. Establishing whether someone used a module during play requires additional evidence.
 
 ### Running Minecraft
 

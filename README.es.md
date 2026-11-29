@@ -3,7 +3,7 @@
 <h1 align="center"><img src=".github/assets/EZCatch_logo_text-stroke.png" alt="EZCatch" width="210"></h1>
 
 <p align="center">
-  Revisa mods de Minecraft Java en Windows y consulta el archivo, registro o clase que respalda cada hallazgo.
+  <strong>Revisa mods y sesiones abiertas de Minecraft Java en Windows.</strong><br>Abre el archivo, registro o clase que originó cada hallazgo.
 </p>
 
 <p align="center">
@@ -11,12 +11,23 @@
 </p>
 
 <p align="center">
-  <a href="#instalar-en-windows">📦 Instalación</a> ·
+  <a href="#instalar-en-windows">⚡ Instalar con PowerShell</a> ·
   <a href="#primer-análisis">🔎 Primer análisis</a> ·
   <a href="#qué-significa-un-hallazgo">🧾 Hallazgos</a> ·
   <a href="#diccionario-externo">🧩 Diccionario</a> ·
   <a href="README.md">🌐 English</a>
 </p>
+
+<p align="center">
+  <a href=".github/assets/ezcatch-results.png">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset=".github/assets/ezcatch-inspection-dark-centered.png">
+      <img src=".github/assets/ezcatch-inspection-light-centered.png" width="905" alt="Captura real de Hallazgos en EZCatch con la lista de resultados y la evidencia del archivo seleccionado">
+    </picture>
+  </a>
+</p>
+
+<p align="center"><sub>EZCatch 0.7.0 revisando archivos de prueba. <a href=".github/assets/ezcatch-results.png">Abrir la captura completa</a></sub></p>
 
 <a name="instalar-en-windows"></a>
 
@@ -24,7 +35,7 @@
 
 ### ⚡ Instalación rápida con PowerShell
 
-Pega este comando en Windows PowerShell 5.1 o PowerShell 7. Se descargará el instalador oficial en inglés y se abrirá el asistente para elegir la carpeta.
+Pega el bloque en Windows PowerShell 5.1 o PowerShell 7. El asistente en inglés te permite elegir dónde instalar EZCatch.
 
 ```powershell
 & {
@@ -34,7 +45,10 @@ Pega este comando en Windows PowerShell 5.1 o PowerShell 7. Se descargará el in
 }
 ```
 
-El destino sugerido es `%LOCALAPPDATA%\Programs\EZCatch`. Usa **Browse...** para elegir otra carpeta o marca **Create an EZCatch subfolder**. Para crear `D:\Herramientas\EZCatch`, cambia la línea `& $setup` por `& $setup -InstallPath 'D:\Herramientas' -CreateFolder` y confirma el destino. `-ChoosePath` abre directamente el selector y `-NoLaunch` deja la app cerrada al terminar.
+- **Elige la carpeta.** El asistente propone `%LOCALAPPDATA%\Programs\EZCatch`. Pulsa **Browse...** para cambiarla o marca **Create an EZCatch subfolder**.
+- **Indica la ruta en el comando.** Para crear D:\Herramientas\EZCatch, sustituye la última llamada por `& $setup -InstallPath 'D:\Herramientas' -CreateFolder` y confirma el destino.
+
+`-ChoosePath` abre el selector directamente y `-NoLaunch` deja la app cerrada al terminar.
 
 El instalador verifica el tamaño y el SHA-256 del ZIP publicado y conserva el diccionario al actualizar. Si prefieres guardarlo y revisarlo primero, ejecútalo después desde su carpeta con `.\install.ps1`. [Descargar instalador](https://github.com/saturnus25/EZCatch/releases/latest/download/install.ps1) · [Ver código](install.ps1)
 
@@ -46,38 +60,36 @@ Extrae el [ZIP para Windows x64](https://github.com/saturnus25/EZCatch/releases/
 
 ## 🔎 Primer análisis
 
-1. **Elige dónde mirar.** Usa **Moderado** para incluir rutas de launchers y registros recientes. Para revisar una sola carpeta, pulsa **Elegir carpeta…** y desmarca **Incluir ubicaciones detectadas**.
-2. **Pulsa Analizar.** En **Hallazgos** verás las coincidencias, sus niveles de confianza y los avisos del recorrido.
-3. **Abre un hallazgo.** Pulsa **Inspeccionar** para ver su origen y la regla que coincidió. Usa **Exportar…** si quieres guardar los informes HTML y JSON.
+1. **Prepara el análisis.** Elige **Moderado** para incluir rutas de launchers y registros recientes. Para examinar una carpeta concreta, usa **Elegir carpeta…** y desmarca **Incluir ubicaciones detectadas**.
+2. **Pulsa Analizar.** La vista **Hallazgos** muestra las coincidencias, la confianza y los avisos del recorrido.
+3. **Abre la evidencia.** Selecciona un resultado y pulsa **Inspeccionar** para ver su origen y la regla que coincidió. Con **Exportar…** puedes guardar el informe en HTML y JSON.
 
-[Ver una captura real de Hallazgos con archivos de prueba](.github/assets/ezcatch-results.png)
-
-| Perfil | Alcance |
+| Perfil | Dónde mira |
 | --- | --- |
 | **Básico** | Ubicaciones habituales, instancias visibles, mods y versiones. |
-| **Moderado** | Añade launchers, registros recientes y archivos renombrados o desactivados. |
+| **Moderado** | Añade rutas de launchers, registros recientes y archivos renombrados o desactivados. |
 | **Profundo** | Amplía el recorrido y consulta más campos internos de los JAR. |
 
-### Controles
-
-| Atajo | Acción |
-| --- | --- |
-| `Ctrl+Enter` | Iniciar el análisis |
-| `Ctrl+F` | Buscar en hallazgos |
-| `Enter` en la tabla | Inspeccionar el hallazgo seleccionado |
-| `Esc` | Volver desde el detalle, los avisos o las instancias |
-| `Ctrl+E` | Exportar HTML y JSON |
+**Atajos para revisar.** <kbd>Ctrl</kbd> + <kbd>Enter</kbd> analiza · <kbd>Ctrl</kbd> + <kbd>F</kbd> busca · <kbd>Enter</kbd> abre el hallazgo seleccionado · <kbd>Esc</kbd> vuelve · <kbd>Ctrl</kbd> + <kbd>E</kbd> exporta.
 
 <a name="qué-significa-un-hallazgo"></a>
 
 ## 🧾 Qué significa un hallazgo
 
-![Los JAR, los registros y la consulta opcional a la JVM dan lugar a hallazgos exportables en HTML y JSON](.github/assets/ezcatch-readme-evidence.png)
+### Un archivo renombrado
 
-- 🗃️ **Archivos en disco.** EZCatch compara nombres, hashes y contenido de JAR de Fabric, Quilt, Forge y NeoForge. Los nombres declarados y las clases internas ayudan a identificar archivos renombrados.
-- 📜 **Registros.** El informe distingue los rastros históricos de lo que el cargador declaró al arrancar.
-- 🔬 **Clases de Java.** Una clase observada en la JVM deja constancia de lo que llegó a cargar Java. Determinar si se usó un módulo durante la partida requiere evidencia adicional.
-- 📄 **Informes.** El HTML y el JSON conservan el origen y la regla que coincidió en cada hallazgo.
+La muestra del repositorio se llama `renombrado.jar`. Dentro lleva `fabric.mod.json` con el identificador `meteor-client`, que coincide con una regla del diccionario. En Hallazgos aparece como **Meteor Client** por sus metadatos JAR.
+
+![El archivo sintético renombrado.jar contiene fabric.mod.json con el identificador meteor-client, asociado a la familia Meteor Client](.github/assets/ezcatch-renamed-jar.png)
+
+### 🧭 Qué indica cada origen
+
+- 🗂️ **Archivo en disco.** La regla coincide con el nombre, el hash o un dato interno del JAR. Se revisan archivos de Fabric, Quilt, Forge y NeoForge.
+- 📜 **Rastro histórico.** La referencia quedó en un registro anterior.
+- 🟢 **Arranque activo.** El cargador declaró un mod al iniciar una instancia identificada.
+- 🔬 **Clase observada.** Java registró la carga de una clase o la consulta experimental la encontró en la JVM.
+
+Los informes HTML y JSON conservan el origen y la regla de cada hallazgo. Para determinar si alguien utilizó un módulo durante una partida hace falta evidencia adicional.
 
 ### Minecraft abierto
 
