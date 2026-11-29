@@ -18,6 +18,9 @@
   <a href="README.es.md">🌐 Español</a>
 </p>
 
+> [!NOTE]
+> **Use of AI.** Codex assisted with the development, testing, and documentation of EZCatch.
+
 <p align="center">
   <a href=".github/assets/ezcatch-results.png">
     <picture>
@@ -135,5 +138,3 @@ powershell -NoProfile -File scripts/package.ps1
 When publishing a stable GitHub release, attach the packaged `install.ps1` so the quick-install command can find it.
 
 [Releases](https://github.com/saturnus25/EZCatch/releases/latest) · [Issues](https://github.com/saturnus25/EZCatch/issues) · [Changelog](CHANGELOG.md) · [Technical specification](docs/ESPECIFICACION.md) · [Windows CI](https://github.com/saturnus25/EZCatch/actions/workflows/build.yml) · [Third-party notices](THIRD-PARTY-NOTICES.txt)
-
-_AI helped implement, test and document EZCatch._
