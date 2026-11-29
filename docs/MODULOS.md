@@ -1,6 +1,6 @@
 # Detección de módulos en EZCatch
 
-El diccionario 0.6.0 incluye 64 reglas de identidad y 133 entradas de módulo activas y 13 candidatos desactivados a falta de evidencia suficiente. InvMove y GuiMove son alias de InventoryMove. Los diccionarios anteriores de esquema 1 siguen siendo válidos. La importación valida el JSON y preserva la copia anterior si falla. La autenticidad depende de la publicación de origen. El motor funciona con archivos locales.
+El diccionario 0.6.1 incluye 70 reglas de identidad y 133 entradas de módulo activas y 13 candidatos desactivados a falta de evidencia suficiente. InvMove y GuiMove son alias de InventoryMove. Los diccionarios anteriores de esquema 1 siguen siendo válidos. La importación valida el JSON y preserva la copia anterior si falla. La autenticidad depende de la publicación de origen. El motor funciona con archivos locales.
 
 ## Coincidencias
 
@@ -23,7 +23,17 @@ Cada entrada enlaza sus fuentes en **module_detection.entries[].sources**. Un ca
 - [BleachHack](https://github.com/BleachDev/BleachHack), [Lambda](https://github.com/Lambda-Client/lambda), [KAMI Blue](https://github.com/kami-blue/client), [Earthhack](https://github.com/3arthqu4ke/3arthh4ck), [SalHack](https://github.com/ionar2/salhack) y [FDPClient](https://github.com/SkidderMC/FDPClient)
 - [Documentación de Mio](https://docs.mioclient.me/faq/), [Future](https://futureclient.net/), [Vape](https://www.vape.gg/changelog/v4) y [Slinky](https://docs.slinky.gg/modules/combat/aim-assist/)
 
-Pendientes: AutoBurrow, TotemAura, WaterWalk, AntiFall, FastMine, AntiSpectator, BedNuker, EntityESP, BedESP, OreESP, WallHack, SilentAim, SilentRotation. RusherHack, Raven, Impact, Aristois, Inertia, Phobos, Rise, Augustus, Doomsday y Prestige conservan huecos sin corpus adicional verificable en esta entrega.
+Pendientes: AutoBurrow, TotemAura, WaterWalk, AntiFall, FastMine, AntiSpectator, BedNuker, EntityESP, BedESP, OreESP, WallHack, SilentAim, SilentRotation. RusherHack, Raven, Inertia, Phobos, Rise, Augustus y Prestige conservan huecos sin corpus adicional verificable en esta entrega.
+
+
+### Ampliación 0.6.1
+
+- **Aristois.** Se reconoce el patrón de ruta del perfil de versión. La señal es de confianza baja. El framework EMC y el nombre del JAR comunitario carecen de regla de atribución al cliente original. [Wiki de Aristois](https://gitlab.com/Dyiing/aristois-wiki/-/wikis/how-to-modify-aristois/diff?version_id=de6ee3345a896d168e2fcca7bb5dd1fb7bf23fcf&view=inline) · [Descriptor generado por el instalador comunitario](https://github.com/Dxrmy/aristois-opensource/blob/4f63d897d0b5671384f2170072af1aabec3c32fb/installer/install.py)
+- **Doomsday.** El nombre exacto del cargador publicado en su sitio aporta una señal de confianza baja en Descargas o en una carpeta seleccionada. La cobertura de binarios renombrados, hashes, clases y actividad de ejecución queda pendiente. [Página pública del proyecto](https://doomsdayclient.com/features)
+- **Impact.** Se reconoce el formato de nombre de sus JAR versionados, de confianza baja. [Publicaciones de Impact Development](https://github.com/ImpactDevelopment/ImpactReleases/releases)
+- **Seppuku, Momentum y KAMI.** Se reconocen los identificadores de sus descriptores originales. [Seppuku](https://github.com/seppukudevelopment/seppuku/blob/7956c5d6f74fac43e04e3f6466c4e7d236096e78/src/main/resources/mcmod.info) · [Momentum](https://github.com/momentumdevelopment/momentum/blob/6bede8ff300f3348a4eaf903ec3898481f7fe4ed/src/main/resources/mcmod.info) · [KAMI](https://github.com/zeroeightysix/KAMI/blob/7195851c1c319cdd0b79ff5618fde7e2f1b7ab5a/src/main/resources/fabric.mod.json)
+
+La ampliación se verificó con descriptores públicos y archivos sintéticos, sin descargar ni ejecutar los clientes.
 
 ## Minecraft abierto y otros launchers
 

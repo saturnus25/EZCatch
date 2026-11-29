@@ -513,6 +513,91 @@ fn zip_bytes(entries: ZipEntries<'_>, compression: zip::CompressionMethod) -> Ve
 }
 
 #[test]
+fn known_client_coverage_keeps_filenames_paths_and_loader_ids_distinct() {
+    let root = tempfile::tempdir().unwrap();
+    let profile = root.path().join("versions/1.21.4-Aristois");
+    fs::create_dir_all(&profile).unwrap();
+    fs::write(profile.join("1.21.4-Aristois.json"), b"{}").unwrap();
+    fs::write(profile.join("readme.json"), b"{}").unwrap();
+    fs::write(root.path().join("1.21.4-Aristois.json"), b"{}").unwrap();
+
+    let samples: &[(&str, ZipEntries<'_>, &str)] = &[
+        (
+            "DOOMSDAY.jar",
+            &[("readme.txt", b"synthetic")],
+            "doomsday-loader-filename",
+        ),
+        (
+            "Impact-4.9.1-1.16.5.jar",
+            &[("readme.txt", b"synthetic")],
+            "impact-release-filename",
+        ),
+        (
+            "sample-a.jar",
+            &[("mcmod.info", br#"[{"modid":"seppukumod"}]"#)],
+            "seppuku-forge-id",
+        ),
+        (
+            "sample-b.jar",
+            &[("mcmod.info", br#"[{"modid":"momentum"}]"#)],
+            "momentum-forge-id",
+        ),
+        (
+            "sample-c.jar",
+            &[("fabric.mod.json", br#"{"id":"kami"}"#)],
+            "kami-fabric-id",
+        ),
+        ("Doomsday-notes.jar", &[("readme.txt", b"synthetic")], ""),
+        ("Impact-utils.jar", &[("readme.txt", b"synthetic")], ""),
+        ("EMC.jar", &[("fabric.mod.json", br#"{"id":"emc"}"#)], ""),
+        (
+            "sample-d.jar",
+            &[
+                (
+                    "fabric.mod.json",
+                    br#"{"id":"momentum","depends":{"kami":"*"}}"#,
+                ),
+                (
+                    "mcmod.info",
+                    br#"[{"modid":"kami","dependencies":["seppukumod"]}]"#,
+                ),
+            ],
+            "",
+        ),
+    ];
+    for (name, entries, _) in samples {
+        fs::write(
+            root.path().join(name),
+            zip_bytes(entries, zip::CompressionMethod::Stored),
+        )
+        .unwrap();
+    }
+
+    let scan = analyze(root.path(), Profile::Moderate, DICTIONARY.as_bytes(), false);
+    assert_eq!(scan.findings.len(), 6);
+    assert_eq!(
+        scan.findings
+            .iter()
+            .flat_map(|item| &item.evidence)
+            .filter(|item| item.rule_id == "aristois-version-profile")
+            .count(),
+        1
+    );
+    for (name, _, expected) in samples {
+        let actual = scan.findings.iter().find(|item| item.name == *name);
+        if expected.is_empty() {
+            assert!(actual.is_none(), "unexpected finding for {name}");
+        } else {
+            let evidence = &actual
+                .unwrap_or_else(|| panic!("missing finding for {name}"))
+                .evidence;
+            assert_eq!(evidence.len(), 1, "{name}");
+            assert_eq!(evidence[0].rule_id, *expected, "{name}");
+        }
+    }
+}
+
+#[test]
 fn catalog_extension_detects_renamed_archives_and_ignores_references() {
     let root = tempfile::tempdir().unwrap();
     let mods = root.path().join("mods");
