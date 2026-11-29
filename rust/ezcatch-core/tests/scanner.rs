@@ -513,6 +513,54 @@ fn zip_bytes(entries: ZipEntries<'_>, compression: zip::CompressionMethod) -> Ve
 }
 
 #[test]
+fn catalog_extension_detects_renamed_archives_and_ignores_references() {
+    let root = tempfile::tempdir().unwrap();
+    let mods = root.path().join("mods");
+    fs::create_dir(&mods).unwrap();
+    let samples: &[(&str, ZipEntries<'_>, &str)] = &[
+        ("legacy.jar", &[("mcmod.info", br#"[{"modid":"liquidbounce"}]"#)], "liquidbounce-legacy-forge-id"),
+        ("archive-a.jar", &[("mcmod.info", br#"[{"modid":"fdpclient"}]"#)], "fdpclient-forge-id"),
+        ("archive-b.jar", &[("mcmod.info", br#"[{"modid":"forgewurst"}]"#)], "forgewurst-forge-id"),
+        ("archive-c.jar", &[("mcmod.info", br#"[{"modid":"ares"}]"#)], "ares-forge-id"),
+        ("archive-d.jar", &[("fabric.mod.json", br#"{"id":"ares"}"#)], "ares-fabric-id"),
+        ("archive-e.jar", &[
+            ("fabric.mod.json", br#"{"id":"renamed","mixins":["sample.mixins.json"]}"#),
+            ("sample.mixins.json", br#"{"package":"dev.tigr.ares.fabric.mixin","mixins":[]}"#),
+        ], "ares-fabric-mixin-package"),
+        ("neutral.jar", &[
+            ("fabric.mod.json", br#"{"id":"fdpclient","depends":{"ares":"*"}}"#),
+            ("mcmod.info", br#"[{"modid":"neutral","dependencies":["liquidbounce","forgewurst","ares"],"description":"FDPClient and ForgeWurst integration"}]"#),
+            ("example/modules/AutoReconnectHack.class", b""),
+            ("example/modules/AutoRespawnHack.class", b""),
+            ("example/modules/AutoToolHack.class", b""),
+        ], ""),
+    ];
+    for (name, entries, _) in samples {
+        fs::write(
+            mods.join(name),
+            zip_bytes(entries, zip::CompressionMethod::Stored),
+        )
+        .unwrap();
+    }
+
+    let scan = analyze(root.path(), Profile::Moderate, DICTIONARY.as_bytes(), false);
+    for (name, _, expected) in samples {
+        let finding = scan.findings.iter().find(|item| item.name == *name);
+        if expected.is_empty() {
+            assert!(finding.is_none(), "unexpected finding for {name}");
+        } else {
+            let rules: Vec<_> = finding
+                .unwrap_or_else(|| panic!("missing finding for {name}"))
+                .evidence
+                .iter()
+                .map(|item| item.rule_id.as_str())
+                .collect();
+            assert_eq!(rules, [*expected], "{name}");
+        }
+    }
+}
+
+#[test]
 fn renamed_jar_uses_own_fields_and_leaves_dependency_and_addon_unattributed() {
     let temp = tempfile::tempdir().unwrap();
     let mods = temp.path().join("mods");

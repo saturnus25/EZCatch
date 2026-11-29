@@ -1,6 +1,6 @@
 # Detección de módulos en EZCatch
 
-El diccionario 0.5.0 conserva las 58 reglas de identidad. Contiene 128 entradas de módulo activas y 13 candidatos desactivados a falta de evidencia suficiente. InvMove y GuiMove son alias de InventoryMove. Los diccionarios anteriores de esquema 1 siguen siendo válidos. La importación valida el JSON y preserva la copia anterior si falla. La autenticidad depende de la publicación de origen. El motor funciona con archivos locales.
+El diccionario 0.6.0 incluye 64 reglas de identidad y 133 entradas de módulo activas y 13 candidatos desactivados a falta de evidencia suficiente. InvMove y GuiMove son alias de InventoryMove. Los diccionarios anteriores de esquema 1 siguen siendo válidos. La importación valida el JSON y preserva la copia anterior si falla. La autenticidad depende de la publicación de origen. El motor funciona con archivos locales.
 
 ## Coincidencias
 
@@ -11,6 +11,8 @@ El diccionario 0.5.0 conserva las 58 reglas de identidad. Contiene 128 entradas 
 - Los JSON o TOML de configuración se leen de forma acotada en Moderado y Profundo, hasta 128 KiB. Se consultan nombres en contenedores de módulos definidos por el diccionario, con hasta un nivel de agrupación. Hasta cuatro configuraciones internas reconocibles pueden aportar contexto por JAR. No se copian valores privados.
 - Dos nombres distintivos en clases separadas del mismo JAR y al menos una señal de contexto producen un indicio. Tres pueden dar confianza media. Varias representaciones del mismo módulo o ramas de una misma clase exterior no aumentan el umbral. Las referencias y los términos ambiguos aportan contexto. Dos claves distintivas en un mismo archivo de configuración pueden aparecer como referencia textual de confianza baja.
 - Los JAR anidados se evalúan individualmente. La coexistencia en una JVM no atribuye las clases a un mismo cliente. Los módulos genéricos carecen de familia comercial.
+
+La versión 0.6.0 añade cobertura para LiquidBounce Legacy, ForgeWurst, FDPClient y Ares. En Ares, el identificador corto y el paquete de mixins conservan confianza baja. AutoDrop, AutoReconnect, AutoRespawn, AutoTool y NameProtect solo aportan contexto al correlacionar módulos.
 
 ## Procedencia
 

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "dictionary_version": "0.5.0",
-  "published_at": "2026-11-28T00:00:00Z",
+  "dictionary_version": "0.6.0",
+  "published_at": "2026-11-29T00:00:00Z",
   "sources": [
     "https://github.com/MeteorDevelopment/meteor-client/blob/4f662b0470469f83ac1724fa7d52a4a121343fc2/src/main/resources/fabric.mod.json",
     "https://github.com/Wurst-Imperium/Wurst7/blob/fc51a4ddf9fcac4d611623416b4d0823c70e5759/src/main/resources/fabric.mod.json",
@@ -33,7 +33,14 @@
     "https://github.com/lambda-client/lambda/blob/1.21.11/gradle.properties",
     "https://github.com/kami-blue/client/blob/55008ea0ad1a9c691ebd19d3bbeee0eddf0ba823/src/main/resources/mcmod.info",
     "https://github.com/3arthqu4ke/3arthh4ck/blob/0410a0a04c5c2964a041097e273fde917dc38c54/src/main/resources/mcmod.info",
-    "https://github.com/ionar2/salhack/blob/1c979f2415f503fe954e13cf76594b353f5199f3/src/main/resources/mcmod.info"
+    "https://github.com/ionar2/salhack/blob/1c979f2415f503fe954e13cf76594b353f5199f3/src/main/resources/mcmod.info",
+    "https://github.com/CCBlueX/LiquidBounce/blob/03bc91a3c34031d1ea7400ef3b67c00adf6a4c6e/src/main/resources/mcmod.info",
+    "https://github.com/SkidderMC/FDPClient/blob/67834c528b9ef0af47d785dbf8a1c6f033b65611/src/main/resources/mcmod.info",
+    "https://github.com/Wurst-Imperium/ForgeWurst/blob/c7448a0ec34267b08c490426e38823fa58ed6b3d/ForgeWurst%20MC%201.12.2/src/main/resources/mcmod.info",
+    "https://github.com/Wurst-Imperium/ForgeWurst/blob/c7448a0ec34267b08c490426e38823fa58ed6b3d/ForgeWurst%20MC%201.10.2/src/main/resources/mcmod.info",
+    "https://github.com/AresClient/ares/blob/c60af6fddc11c9dee0676a8c4a21fc9b2f0aafcb/ares-fabric/src/main/resources/fabric.mod.json",
+    "https://github.com/AresClient/ares/blob/c60af6fddc11c9dee0676a8c4a21fc9b2f0aafcb/ares-forge/src/main/resources/mcmod.info",
+    "https://github.com/AresClient/ares/blob/c60af6fddc11c9dee0676a8c4a21fc9b2f0aafcb/ares-fabric/src/main/resources/ares.mixins.json"
   ],
   "coverage": [
     {
@@ -46,13 +53,13 @@
       "family": "Wurst",
       "coverage_status": "verified",
       "source_url": "https://github.com/Wurst-Imperium/Wurst7/blob/fc51a4ddf9fcac4d611623416b4d0823c70e5759/src/main/resources/fabric.mod.json",
-      "notes": "Rama Wurst7 para Fabric."
+      "notes": "Wurst7 para Fabric y ForgeWurst para Forge clásico."
     },
     {
       "family": "LiquidBounce",
       "coverage_status": "verified",
       "source_url": "https://github.com/CCBlueX/LiquidBounce/blob/fcbd131fe5a86aa31cb999a75abf563b4c35bf7e/src/main/resources/fabric.mod.json",
-      "notes": "Fabric Nextgen. La versión Legacy requiere reglas propias."
+      "notes": "Fabric Nextgen y Legacy para Forge 1.8.9 mediante identificadores propios del cargador."
     },
     {
       "family": "BleachHack",
@@ -155,6 +162,18 @@
       "coverage_status": "verified",
       "source_url": "https://github.com/ionar2/salhack/blob/1c979f2415f503fe954e13cf76594b353f5199f3/src/main/resources/mcmod.info",
       "notes": "Identificador principal del proyecto en sus metadatos Forge clásicos."
+    },
+    {
+      "family": "FDPClient",
+      "coverage_status": "verified",
+      "source_url": "https://github.com/SkidderMC/FDPClient/blob/67834c528b9ef0af47d785dbf8a1c6f033b65611/src/main/resources/mcmod.info",
+      "notes": "Identificador fdpclient en el descriptor de Forge 1.8.9 del proyecto."
+    },
+    {
+      "family": "Ares",
+      "coverage_status": "verified",
+      "source_url": "https://github.com/AresClient/ares/blob/c60af6fddc11c9dee0676a8c4a21fc9b2f0aafcb/ares-fabric/src/main/resources/fabric.mod.json",
+      "notes": "Metadatos de Fabric y Forge y paquete de mixins de Fabric. El identificador corto aporta confianza baja."
     }
   ],
   "rules": [
@@ -1213,6 +1232,115 @@
       "verified_at": "2026-11-25",
       "enabled": true,
       "log_context": "quilt_mod_list"
+    },
+    {
+      "id": "liquidbounce-legacy-forge-id",
+      "family": "LiquidBounce",
+      "category": "jar_metadata",
+      "pattern_type": "exact",
+      "pattern": "forge:liquidbounce",
+      "locations": [
+        "minecraft_mods",
+        "minecraft_versions",
+        "minecraft_cache",
+        "selected"
+      ],
+      "confidence": "medium",
+      "description": "Identificador propio de LiquidBounce Legacy en el descriptor de Forge 1.8.9.",
+      "source_url": "https://github.com/CCBlueX/LiquidBounce/blob/03bc91a3c34031d1ea7400ef3b67c00adf6a4c6e/src/main/resources/mcmod.info",
+      "verified_at": "2026-11-29",
+      "enabled": true
+    },
+    {
+      "id": "fdpclient-forge-id",
+      "family": "FDPClient",
+      "category": "jar_metadata",
+      "pattern_type": "exact",
+      "pattern": "forge:fdpclient",
+      "locations": [
+        "minecraft_mods",
+        "minecraft_versions",
+        "minecraft_cache",
+        "selected"
+      ],
+      "confidence": "medium",
+      "description": "Identificador propio de FDPClient en el descriptor de Forge 1.8.9.",
+      "source_url": "https://github.com/SkidderMC/FDPClient/blob/67834c528b9ef0af47d785dbf8a1c6f033b65611/src/main/resources/mcmod.info",
+      "verified_at": "2026-11-29",
+      "enabled": true
+    },
+    {
+      "id": "forgewurst-forge-id",
+      "family": "Wurst",
+      "category": "jar_metadata",
+      "pattern_type": "exact",
+      "pattern": "forge:forgewurst",
+      "locations": [
+        "minecraft_mods",
+        "minecraft_versions",
+        "minecraft_cache",
+        "selected"
+      ],
+      "confidence": "medium",
+      "description": "Identificador forgewurst en los descriptores de Forge 1.10.2 y 1.12.2.",
+      "source_url": "https://github.com/Wurst-Imperium/ForgeWurst/blob/c7448a0ec34267b08c490426e38823fa58ed6b3d/ForgeWurst%20MC%201.12.2/src/main/resources/mcmod.info",
+      "verified_at": "2026-11-29",
+      "enabled": true
+    },
+    {
+      "id": "ares-fabric-id",
+      "family": "Ares",
+      "category": "jar_metadata",
+      "pattern_type": "exact",
+      "pattern": "fabric:ares",
+      "locations": [
+        "minecraft_mods",
+        "minecraft_versions",
+        "minecraft_cache",
+        "selected"
+      ],
+      "confidence": "low",
+      "description": "Identificador corto en el descriptor Fabric de Ares.",
+      "source_url": "https://github.com/AresClient/ares/blob/c60af6fddc11c9dee0676a8c4a21fc9b2f0aafcb/ares-fabric/src/main/resources/fabric.mod.json",
+      "verified_at": "2026-11-29",
+      "enabled": true
+    },
+    {
+      "id": "ares-forge-id",
+      "family": "Ares",
+      "category": "jar_metadata",
+      "pattern_type": "exact",
+      "pattern": "forge:ares",
+      "locations": [
+        "minecraft_mods",
+        "minecraft_versions",
+        "minecraft_cache",
+        "selected"
+      ],
+      "confidence": "low",
+      "description": "Identificador corto en el descriptor Forge 1.12.2 de Ares.",
+      "source_url": "https://github.com/AresClient/ares/blob/c60af6fddc11c9dee0676a8c4a21fc9b2f0aafcb/ares-forge/src/main/resources/mcmod.info",
+      "verified_at": "2026-11-29",
+      "enabled": true
+    },
+    {
+      "id": "ares-fabric-mixin-package",
+      "family": "Ares",
+      "category": "jar_content",
+      "jar_field": "mixin_package",
+      "pattern_type": "exact",
+      "pattern": "dev.tigr.ares.fabric.mixin",
+      "locations": [
+        "minecraft_mods",
+        "minecraft_versions",
+        "minecraft_cache",
+        "selected"
+      ],
+      "confidence": "low",
+      "description": "Paquete declarado por la configuración principal de mixins de Ares para Fabric.",
+      "source_url": "https://github.com/AresClient/ares/blob/c60af6fddc11c9dee0676a8c4a21fc9b2f0aafcb/ares-fabric/src/main/resources/ares.mixins.json",
+      "verified_at": "2026-11-29",
+      "enabled": true
     }
   ],
   "module_detection": {
@@ -3320,6 +3448,68 @@
           "https://github.com/Zgoly/Meteorist/blob/411009cb1945f2d6c91814c09b5c7a64b237f569/src/main/java/zgoly/meteorist/modules/AutoHeal.java"
         ],
         "distinctive": true,
+        "enabled": true
+      },
+      {
+        "id": "module-autodrop",
+        "name": "AutoDrop",
+        "categories": [
+          "misc"
+        ],
+        "sources": [
+          "https://github.com/Wurst-Imperium/Wurst7/blob/2a070a6b85d63f7b873914c824f6021543ec0af4/src/main/java/net/wurstclient/hacks/AutoDropHack.java"
+        ],
+        "distinctive": false,
+        "enabled": true
+      },
+      {
+        "id": "module-autoreconnect",
+        "name": "AutoReconnect",
+        "categories": [
+          "misc"
+        ],
+        "sources": [
+          "https://github.com/Wurst-Imperium/Wurst7/blob/2a070a6b85d63f7b873914c824f6021543ec0af4/src/main/java/net/wurstclient/hacks/AutoReconnectHack.java"
+        ],
+        "distinctive": false,
+        "enabled": true
+      },
+      {
+        "id": "module-autorespawn",
+        "name": "AutoRespawn",
+        "categories": [
+          "misc"
+        ],
+        "sources": [
+          "https://github.com/Wurst-Imperium/Wurst7/blob/2a070a6b85d63f7b873914c824f6021543ec0af4/src/main/java/net/wurstclient/hacks/AutoRespawnHack.java"
+        ],
+        "distinctive": false,
+        "enabled": true
+      },
+      {
+        "id": "module-autotool",
+        "name": "AutoTool",
+        "categories": [
+          "world",
+          "misc"
+        ],
+        "sources": [
+          "https://github.com/Wurst-Imperium/Wurst7/blob/2a070a6b85d63f7b873914c824f6021543ec0af4/src/main/java/net/wurstclient/hacks/AutoToolHack.java"
+        ],
+        "distinctive": false,
+        "enabled": true
+      },
+      {
+        "id": "module-nameprotect",
+        "name": "NameProtect",
+        "categories": [
+          "render",
+          "misc"
+        ],
+        "sources": [
+          "https://github.com/Wurst-Imperium/Wurst7/blob/2a070a6b85d63f7b873914c824f6021543ec0af4/src/main/java/net/wurstclient/hacks/NameProtectHack.java"
+        ],
+        "distinctive": false,
         "enabled": true
       }
     ]
