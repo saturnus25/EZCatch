@@ -107,7 +107,7 @@ With **Analizar Minecraft en ejecución** enabled, EZCatch prioritizes the folde
 
 ## 🧩 Dictionary
 
-**dictionary.json** contains rules, aliases and sources. Download it manually, keep it alongside the executable or select it with **Importar JSON**. EZCatch validates a replacement before switching to it. Scans and reports work offline. [Download dictionary](https://github.com/saturnus25/EZCatch/releases/latest/download/dictionary.json) · [Schema](dictionary/schema.json) · [Matching and sources](docs/MODULOS.md)
+**dictionary.json** contains rules, aliases and sources. Download it manually, keep it alongside the executable or select it with **Importar JSON**. EZCatch validates a replacement before switching to it. Scans and reports work offline. [Download dictionary](https://raw.githubusercontent.com/saturnus25/EZCatch/main/dictionary/dictionary.json) · [Schema](dictionary/schema.json) · [Matching and sources](docs/MODULOS.md)
 
 <a name="command-line"></a>
 

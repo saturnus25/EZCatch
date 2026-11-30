@@ -1,6 +1,6 @@
 # Detección de módulos en EZCatch
 
-El diccionario 0.6.1 incluye 70 reglas de identidad y 133 entradas de módulo activas y 13 candidatos desactivados a falta de evidencia suficiente. InvMove y GuiMove son alias de InventoryMove. Los diccionarios anteriores de esquema 1 siguen siendo válidos. La importación valida el JSON y preserva la copia anterior si falla. La autenticidad depende de la publicación de origen. El motor funciona con archivos locales.
+El diccionario 0.6.2 incluye 74 reglas de identidad, 133 entradas de módulo activas y 13 candidatos desactivados a falta de evidencia suficiente. InvMove y GuiMove son alias de InventoryMove. Los diccionarios anteriores de esquema 1 siguen siendo válidos. La importación valida el JSON y preserva la copia anterior si falla. La autenticidad depende de la publicación de origen. El motor funciona con archivos locales.
 
 ## Coincidencias
 
@@ -34,6 +34,14 @@ Pendientes: AutoBurrow, TotemAura, WaterWalk, AntiFall, FastMine, AntiSpectator,
 - **Seppuku, Momentum y KAMI.** Se reconocen los identificadores de sus descriptores originales. [Seppuku](https://github.com/seppukudevelopment/seppuku/blob/7956c5d6f74fac43e04e3f6466c4e7d236096e78/src/main/resources/mcmod.info) · [Momentum](https://github.com/momentumdevelopment/momentum/blob/6bede8ff300f3348a4eaf903ec3898481f7fe4ed/src/main/resources/mcmod.info) · [KAMI](https://github.com/zeroeightysix/KAMI/blob/7195851c1c319cdd0b79ff5618fde7e2f1b7ab5a/src/main/resources/fabric.mod.json)
 
 La ampliación se verificó con descriptores públicos y archivos sintéticos, sin descargar ni ejecutar los clientes.
+
+
+### Baritone y el fork de Meteor
+
+- **Baritone.** Fabric declara el ID <code>baritone</code>. Los descriptores de Forge y NeoForge declaran <code>baritoe</code>. Una sola regla cubre ese ID compartido para que los alias del cargador no dupliquen la evidencia. [Fabric](https://github.com/cabaletta/baritone/blob/2264210f943d32f88f667cb3d4874c045ce963d4/fabric/src/main/resources/fabric.mod.json) · [Forge](https://github.com/cabaletta/baritone/blob/2264210f943d32f88f667cb3d4874c045ce963d4/forge/src/main/resources/META-INF/mods.toml) · [NeoForge](https://github.com/cabaletta/baritone/blob/2264210f943d32f88f667cb3d4874c045ce963d4/neoforge/src/main/resources/META-INF/neoforge.mods.toml)
+- **Baritone (fork de Meteor).** Se reconoce el ID <code>baritone-meteor</code> en Fabric y, como señal de confianza baja, el descriptor <code>mixins.baritone-meteor.json</code> presente y válido dentro del archivo. Se requiere evidencia propia de Meteor Client para atribuir ese cliente. [Descriptor Fabric](https://github.com/MeteorDevelopment/baritone/blob/1cdb177f196fb49d11b59367a526b237e34dda97/fabric/src/main/resources/fabric.mod.json) · [Configuración de mixins](https://github.com/MeteorDevelopment/baritone/blob/1cdb177f196fb49d11b59367a526b237e34dda97/src/launch/resources/mixins.baritone-meteor.json)
+
+Los nombres de archivo y las referencias en dependencias se excluyen de estas reglas. Las pruebas usan JAR sintéticos con metadatos mínimos.
 
 ## Minecraft abierto y otros launchers
 

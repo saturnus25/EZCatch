@@ -107,7 +107,7 @@ Con **Analizar Minecraft en ejecución** activado, se revisan primero las carpet
 
 ## 🧩 Diccionario externo
 
-**dictionary.json** contiene las reglas, alias y fuentes. Descárgalo manualmente, déjalo junto al ejecutable o selecciónalo con **Importar JSON**. EZCatch valida una copia nueva antes de sustituir la anterior. El análisis y los informes funcionan sin conexión. [Descargar diccionario](https://github.com/saturnus25/EZCatch/releases/latest/download/dictionary.json) · [Esquema](dictionary/schema.json) · [Fuentes y criterios](docs/MODULOS.md)
+**dictionary.json** contiene las reglas, alias y fuentes. Descárgalo manualmente, déjalo junto al ejecutable o selecciónalo con **Importar JSON**. EZCatch valida una copia nueva antes de sustituir la anterior. El análisis y los informes funcionan sin conexión. [Descargar diccionario](https://raw.githubusercontent.com/saturnus25/EZCatch/main/dictionary/dictionary.json) · [Esquema](dictionary/schema.json) · [Fuentes y criterios](docs/MODULOS.md)
 
 <a name="cli-de-diagnóstico"></a>
 

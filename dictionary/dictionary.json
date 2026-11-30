@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "dictionary_version": "0.6.1",
-  "published_at": "2026-11-29T00:00:00Z",
+  "dictionary_version": "0.6.2",
+  "published_at": "2026-11-30T00:00:00Z",
   "sources": [
     "https://github.com/MeteorDevelopment/meteor-client/blob/4f662b0470469f83ac1724fa7d52a4a121343fc2/src/main/resources/fabric.mod.json",
     "https://github.com/Wurst-Imperium/Wurst7/blob/fc51a4ddf9fcac4d611623416b4d0823c70e5759/src/main/resources/fabric.mod.json",
@@ -47,7 +47,12 @@
     "https://github.com/ImpactDevelopment/ImpactReleases/releases",
     "https://github.com/seppukudevelopment/seppuku/blob/7956c5d6f74fac43e04e3f6466c4e7d236096e78/src/main/resources/mcmod.info",
     "https://github.com/momentumdevelopment/momentum/blob/6bede8ff300f3348a4eaf903ec3898481f7fe4ed/src/main/resources/mcmod.info",
-    "https://github.com/zeroeightysix/KAMI/blob/7195851c1c319cdd0b79ff5618fde7e2f1b7ab5a/src/main/resources/fabric.mod.json"
+    "https://github.com/zeroeightysix/KAMI/blob/7195851c1c319cdd0b79ff5618fde7e2f1b7ab5a/src/main/resources/fabric.mod.json",
+    "https://github.com/cabaletta/baritone/blob/2264210f943d32f88f667cb3d4874c045ce963d4/fabric/src/main/resources/fabric.mod.json",
+    "https://github.com/cabaletta/baritone/blob/2264210f943d32f88f667cb3d4874c045ce963d4/forge/src/main/resources/META-INF/mods.toml",
+    "https://github.com/cabaletta/baritone/blob/2264210f943d32f88f667cb3d4874c045ce963d4/neoforge/src/main/resources/META-INF/neoforge.mods.toml",
+    "https://github.com/MeteorDevelopment/baritone/blob/1cdb177f196fb49d11b59367a526b237e34dda97/fabric/src/main/resources/fabric.mod.json",
+    "https://github.com/MeteorDevelopment/baritone/blob/1cdb177f196fb49d11b59367a526b237e34dda97/src/launch/resources/mixins.baritone-meteor.json"
   ],
   "coverage": [
     {
@@ -217,6 +222,18 @@
       "coverage_status": "verified",
       "source_url": "https://github.com/zeroeightysix/KAMI/blob/7195851c1c319cdd0b79ff5618fde7e2f1b7ab5a/src/main/resources/fabric.mod.json",
       "notes": "Identificador corto del descriptor Fabric de KAMI, una familia separada de KAMI Blue."
+    },
+    {
+      "family": "Baritone",
+      "coverage_status": "verified",
+      "source_url": "https://github.com/cabaletta/baritone/blob/2264210f943d32f88f667cb3d4874c045ce963d4/fabric/src/main/resources/fabric.mod.json",
+      "notes": "Metadatos del mod en Fabric, Forge y NeoForge. El identificador baritoe de Forge y NeoForge lo comparten varios binarios."
+    },
+    {
+      "family": "Baritone (fork de Meteor)",
+      "coverage_status": "verified",
+      "source_url": "https://github.com/MeteorDevelopment/baritone/blob/1cdb177f196fb49d11b59367a526b237e34dda97/fabric/src/main/resources/fabric.mod.json",
+      "notes": "Identificador propio en Fabric y descriptor interno de mixins. Se registra aparte de Meteor Client."
     }
   ],
   "rules": [
@@ -1487,6 +1504,79 @@
       "description": "Identificador corto del descriptor Fabric de KAMI, una familia separada de KAMI Blue.",
       "source_url": "https://github.com/zeroeightysix/KAMI/blob/7195851c1c319cdd0b79ff5618fde7e2f1b7ab5a/src/main/resources/fabric.mod.json",
       "verified_at": "2026-11-29",
+      "enabled": true
+    },
+    {
+      "id": "baritone-fabric-id",
+      "family": "Baritone",
+      "category": "jar_metadata",
+      "pattern_type": "exact",
+      "pattern": "fabric:baritone",
+      "locations": [
+        "minecraft_mods",
+        "minecraft_versions",
+        "minecraft_cache",
+        "selected"
+      ],
+      "confidence": "medium",
+      "description": "Identificador propio de Baritone para Fabric. No indica si se usó el mod.",
+      "source_url": "https://github.com/cabaletta/baritone/blob/2264210f943d32f88f667cb3d4874c045ce963d4/fabric/src/main/resources/fabric.mod.json",
+      "verified_at": "2026-11-30",
+      "enabled": true
+    },
+    {
+      "id": "baritone-forge-loader-id",
+      "family": "Baritone",
+      "category": "jar_metadata",
+      "pattern_type": "exact",
+      "pattern": "forge:baritoe",
+      "locations": [
+        "minecraft_mods",
+        "minecraft_versions",
+        "minecraft_cache",
+        "selected"
+      ],
+      "confidence": "medium",
+      "description": "Identificador baritoe de Baritone en Forge y NeoForge. El ID compartido no distingue el repositorio del que procede.",
+      "source_url": "https://github.com/cabaletta/baritone/blob/2264210f943d32f88f667cb3d4874c045ce963d4/forge/src/main/resources/META-INF/mods.toml",
+      "verified_at": "2026-11-30",
+      "enabled": true
+    },
+    {
+      "id": "baritone-meteor-fabric-id",
+      "family": "Baritone (fork de Meteor)",
+      "category": "jar_metadata",
+      "pattern_type": "exact",
+      "pattern": "fabric:baritone-meteor",
+      "locations": [
+        "minecraft_mods",
+        "minecraft_versions",
+        "minecraft_cache",
+        "selected"
+      ],
+      "confidence": "medium",
+      "description": "Identificador propio del fork de Baritone mantenido por MeteorDevelopment. Esta señal no identifica Meteor Client.",
+      "source_url": "https://github.com/MeteorDevelopment/baritone/blob/1cdb177f196fb49d11b59367a526b237e34dda97/fabric/src/main/resources/fabric.mod.json",
+      "verified_at": "2026-11-30",
+      "enabled": true
+    },
+    {
+      "id": "baritone-meteor-mixin",
+      "family": "Baritone (fork de Meteor)",
+      "category": "jar_content",
+      "jar_field": "mixin_config",
+      "pattern_type": "exact",
+      "pattern": "mixins.baritone-meteor.json",
+      "locations": [
+        "minecraft_mods",
+        "minecraft_versions",
+        "minecraft_cache",
+        "selected"
+      ],
+      "confidence": "low",
+      "description": "Descriptor de mixins propio del fork de Baritone, leído dentro del JAR. Es una señal de confianza baja.",
+      "source_url": "https://github.com/MeteorDevelopment/baritone/blob/1cdb177f196fb49d11b59367a526b237e34dda97/src/launch/resources/mixins.baritone-meteor.json",
+      "verified_at": "2026-11-30",
       "enabled": true
     }
   ],

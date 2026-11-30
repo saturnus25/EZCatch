@@ -513,6 +513,48 @@ fn zip_bytes(entries: ZipEntries<'_>, compression: zip::CompressionMethod) -> Ve
 }
 
 #[test]
+fn baritone_signatures_separate_meteor_fork_from_client_and_dependencies() {
+    let root = tempfile::tempdir().unwrap();
+    let samples: &[(&str, ZipEntries<'_>, &[&str])] = &[
+        ("renamed-base.jar", &[("fabric.mod.json", br#"{"id":"baritone"}"#)], &["baritone-fabric-id"]),
+        ("renamed-forge.jar", &[("META-INF/mods.toml", b"[[mods]]\nmodId=\"baritoe\"\n")], &["baritone-forge-loader-id"]),
+        ("renamed-neoforge.jar", &[("META-INF/neoforge.mods.toml", b"[[mods]]\nmodId=\"baritoe\"\n")], &["baritone-forge-loader-id"]),
+        ("renamed-fork.jar", &[
+            ("fabric.mod.json", br#"{"id":"baritone-meteor","name":"Baritone","depends":{"meteor-client":"*"}}"#),
+            ("mixins.baritone-meteor.json", br#"{"package":"baritone.launch.mixins","client":["Example"]}"#),
+        ], &["baritone-meteor-fabric-id", "baritone-meteor-mixin"]),
+        ("renamed-fork-content.jar", &[
+            ("fabric.mod.json", br#"{"id":"unrelated"}"#),
+            ("mixins.baritone-meteor.json", br#"{"package":"baritone.launch.mixins","client":["Example"]}"#),
+        ], &["baritone-meteor-mixin"]),
+        ("baritone-meteor.jar", &[
+            ("fabric.mod.json", br#"{"id":"unrelated","depends":{"baritone":"*","baritone-meteor":"*"},"mixins":["mixins.baritone-meteor.json"]}"#),
+        ], &[]),
+    ];
+    for (name, entries, _) in samples {
+        fs::write(
+            root.path().join(name),
+            zip_bytes(entries, zip::CompressionMethod::Stored),
+        )
+        .unwrap();
+    }
+
+    let scan = analyze(root.path(), Profile::Deep, DICTIONARY.as_bytes(), false);
+    for (name, _, expected) in samples {
+        let mut rules: Vec<_> = scan
+            .findings
+            .iter()
+            .find(|finding| finding.name == *name)
+            .into_iter()
+            .flat_map(|finding| &finding.evidence)
+            .map(|item| item.rule_id.as_str())
+            .collect();
+        rules.sort_unstable();
+        assert_eq!(rules, *expected, "{name}");
+    }
+}
+
+#[test]
 fn known_client_coverage_keeps_filenames_paths_and_loader_ids_distinct() {
     let root = tempfile::tempdir().unwrap();
     let profile = root.path().join("versions/1.21.4-Aristois");
