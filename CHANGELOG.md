@@ -1,6 +1,6 @@
 # Cambios
 
-## Sin publicar
+## 0.7.2
 
 - Selector persistente de español e inglés en WPF e informes HTML en el idioma elegido. La CLI admite el parámetro de análisis `--language es|en`.
 

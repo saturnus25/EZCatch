@@ -57,7 +57,7 @@ Setup checks the size and SHA-256 of the published ZIP and preserves the diction
 
 ### 📦 Portable ZIP
 
-Extract the [Windows x64 ZIP](https://github.com/saturnus25/EZCatch/releases/latest/download/EZCatch-win-x64.zip) to a writable folder and open **EZCatch.exe**. Keep **dictionary.json** beside it. The built-in viewer requires WebView2 Evergreen. Exported HTML also opens in a browser. The v0.7.1 desktop interface is in Spanish. In builds from this source, choose **Español** or **English** in the top bar and reopen EZCatch. New HTML reports use the selected language. Dictionary descriptions and technical diagnostics may appear in their original language.
+Extract the [Windows x64 ZIP](https://github.com/saturnus25/EZCatch/releases/latest/download/EZCatch-win-x64.zip) to a writable folder and open **EZCatch.exe**. Keep **dictionary.json** beside it. The built-in viewer requires WebView2 Evergreen. Exported HTML also opens in a browser. Choose **Español** or **English** in the top bar and reopen EZCatch. New HTML reports use the selected language. Dictionary descriptions and technical diagnostics may appear in their original language.
 
 <a name="first-scan"></a>
 

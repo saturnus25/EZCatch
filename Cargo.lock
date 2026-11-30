@@ -363,7 +363,7 @@ dependencies = [
 
 [[package]]
 name = "ezcatch-cli"
-version = "0.7.1"
+version = "0.7.2"
 dependencies = [
  "anyhow",
  "clap",
@@ -374,7 +374,7 @@ dependencies = [
 
 [[package]]
 name = "ezcatch-core"
-version = "0.7.1"
+version = "0.7.2"
 dependencies = [
  "anyhow",
  "chrono",
@@ -396,7 +396,7 @@ dependencies = [
 
 [[package]]
 name = "ezcatch-report"
-version = "0.7.1"
+version = "0.7.2"
 dependencies = [
  "anyhow",
  "base64",
