@@ -1,3 +1,4 @@
+using static EZCatch.Wpf.UiLanguage;
 using System.Diagnostics;
 using System.IO;
 using System.Runtime.InteropServices;
@@ -10,9 +11,9 @@ internal static partial class ExplorerLocation
     {
         string path = Normalize(finding.Path ?? throw new InvalidDataException("El hallazgo no tiene ruta."));
         if (finding.Artifact != "process" && !roots.Any(root => Within(path, Normalize(root))))
-            throw new InvalidDataException("La ruta está fuera de las carpetas del informe.");
+            throw new InvalidDataException(L("La ruta está fuera de las carpetas del informe.", "The path is outside the report's folders."));
 
-        string parent = Path.GetDirectoryName(path) ?? throw new InvalidDataException("La ruta no tiene carpeta contenedora.");
+        string parent = Path.GetDirectoryName(path) ?? throw new InvalidDataException(L("La ruta no tiene carpeta contenedora.", "The path has no parent folder."));
         EnsureSafeDirectories(parent);
         FileAttributes? attributes;
         try { attributes = File.GetAttributes(path); }
@@ -25,7 +26,7 @@ internal static partial class ExplorerLocation
             return;
         }
         if (current.HasFlag(FileAttributes.ReparsePoint))
-            throw new InvalidDataException("La ubicación se convirtió en un punto de reanálisis.");
+            throw new InvalidDataException(L("La ubicación se convirtió en un punto de reanálisis.", "The location has become a reparse point."));
         if (current.HasFlag(FileAttributes.Directory))
         {
             OpenDirectory(path);
@@ -48,13 +49,13 @@ internal static partial class ExplorerLocation
         value = value.Replace('/', '\\');
         if (!Path.IsPathFullyQualified(value) || value.Length < 3 || !char.IsAsciiLetter(value[0])
             || value[1] != ':' || value[2] != '\\' || value.AsSpan(2).Contains(':'))
-            throw new InvalidDataException("La ubicación debe estar en una unidad local.");
+            throw new InvalidDataException(L("La ubicación debe estar en una unidad local.", "The location must be on a local drive."));
         string root = value[..3];
         if (new DriveInfo(root).DriveType is DriveType.Network or DriveType.NoRootDirectory or DriveType.Unknown)
-            throw new InvalidDataException("La unidad de la ruta no está disponible localmente.");
+            throw new InvalidDataException(L("La unidad de la ruta no está disponible localmente.", "The drive is unavailable locally."));
         string full = Path.GetFullPath(value);
         if (!string.Equals(Path.TrimEndingDirectorySeparator(value), Path.TrimEndingDirectorySeparator(full), StringComparison.OrdinalIgnoreCase))
-            throw new InvalidDataException("La ubicación no está normalizada.");
+            throw new InvalidDataException(L("La ubicación no está normalizada.", "The location is not normalized."));
         return full;
     }
 
@@ -70,7 +71,7 @@ internal static partial class ExplorerLocation
         {
             var attributes = File.GetAttributes(current.FullName);
             if (!attributes.HasFlag(FileAttributes.Directory) || attributes.HasFlag(FileAttributes.ReparsePoint))
-                throw new InvalidDataException("La carpeta no está disponible como ruta local ordinaria.");
+                throw new InvalidDataException(L("La carpeta no está disponible como ruta local ordinaria.", "The folder is unavailable as a regular local path."));
         }
     }
 

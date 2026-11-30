@@ -35,6 +35,9 @@ enum Command {
     Scan {
         #[arg(long, value_enum, default_value_t = ScanProfile::Basic)]
         profile: ScanProfile,
+        /// Language for the HTML report / idioma del informe HTML.
+        #[arg(long, value_enum, default_value_t = ReportLanguage::Es)]
+        language: ReportLanguage,
         #[arg(long)]
         root: Vec<PathBuf>,
         #[arg(long, requires = "root")]
@@ -53,6 +56,12 @@ enum Command {
         #[arg(long, value_parser = clap::value_parser!(u8).range(1..=8))]
         threads: Option<u8>,
     },
+}
+
+#[derive(Clone, Copy, ValueEnum)]
+enum ReportLanguage {
+    Es,
+    En,
 }
 
 #[derive(Clone, Copy, ValueEnum)]
@@ -118,6 +127,7 @@ fn execute(args: Args) -> Result<()> {
         }
         Command::Scan {
             profile,
+            language,
             root,
             only_selected,
             active_instances,
@@ -157,7 +167,7 @@ fn execute(args: Args) -> Result<()> {
                 read_class_logs,
                 inspect_jvm,
             };
-            let result = scan::run_with_workers(
+            let mut result = scan::run_with_workers(
                 selection,
                 &options,
                 &cancel,
@@ -173,7 +183,12 @@ fn execute(args: Args) -> Result<()> {
                     }
                 },
             );
-            ezcatch_report::write_reports(&output, &result)?;
+            let language = match language {
+                ReportLanguage::Es => ezcatch_report::Language::Es,
+                ReportLanguage::En => ezcatch_report::Language::En,
+            };
+            language.localize_evidence(&mut result);
+            ezcatch_report::write_reports_in(&output, &result, language)?;
             emit(
                 "finished",
                 json!({

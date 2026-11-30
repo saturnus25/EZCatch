@@ -1,3 +1,4 @@
+using static EZCatch.Wpf.UiLanguage;
 using Microsoft.Win32;
 using System.IO;
 using System.Text.Json;
@@ -31,7 +32,7 @@ public partial class MainWindow
         catch (Exception error)
         {
             SetDictionaryState("Error", "error");
-            DictionarySummary.Text = "Motor no disponible";
+            DictionarySummary.Text = L("Motor no disponible", "Engine unavailable");
             DictionaryDetail.Text = error.Message;
         }
     }
@@ -40,7 +41,7 @@ public partial class MainWindow
 
     private void Import_Click(object sender, RoutedEventArgs e)
     {
-        var dialog = new OpenFileDialog { Title = "Importar diccionario", Filter = "Diccionario JSON (*.json)|*.json", CheckFileExists = true };
+        var dialog = new OpenFileDialog { Title = L("Importar diccionario", "Import dictionary"), Filter = L("Diccionario JSON (*.json)|*.json", "JSON dictionary (*.json)|*.json"), CheckFileExists = true };
         if (dialog.ShowDialog(this) == true)
             dictionaryWork = RunDictionaryAsync(["import-dictionary", dialog.FileName]);
     }
@@ -50,8 +51,8 @@ public partial class MainWindow
     private async Task RunDictionaryAsync(string[] arguments)
     {
         dictionaryBusy = true;
-        SetDictionaryState("Consultando", "active");
-        DictionaryDetail.Text = "Consultando el diccionario…";
+        SetDictionaryState(L("Consultando", "Checking"), "active");
+        DictionaryDetail.Text = L("Consultando el diccionario…", "Checking the dictionary…");
         RefreshButton.IsEnabled = ImportButton.IsEnabled = DefaultButton.IsEnabled = false;
         try
         {
@@ -60,7 +61,7 @@ public partial class MainWindow
         catch (OperationCanceledException) when (lifetime.IsCancellationRequested) { }
         catch (Exception error)
         {
-            SetDictionaryState(hasActiveDictionary ? "Revisar" : "Sin reglas", hasActiveDictionary ? "warning" : "error");
+            SetDictionaryState(hasActiveDictionary ? L("Revisar", "Review") : L("Sin reglas", "No rules"), hasActiveDictionary ? "warning" : "error");
             DictionaryDetail.Text = error.Message;
         }
         finally
@@ -79,36 +80,55 @@ public partial class MainWindow
         hasActiveDictionary = active.ValueKind == JsonValueKind.Object;
         var warnings = data.GetProperty("warnings").EnumerateArray().Select(value => value.GetString()).ToArray();
         if (!hasActiveDictionary)
-            SetDictionaryState("Sin reglas", "error");
+            SetDictionaryState(L("Sin reglas", "No rules"), "error");
         else if (warnings.Length > 0)
-            SetDictionaryState("Revisar", "warning");
+            SetDictionaryState(L("Revisar", "Review"), "warning");
         else
-            SetDictionaryState("Disponible", "ready");
-        string details = "Descarga manual desde GitHub e importación local.";
+            SetDictionaryState(L("Disponible", "Available"), "ready");
+        string details = L("Descarga manual desde GitHub e importación local.", "Download manually from GitHub and import locally.");
         if (hasActiveDictionary)
         {
             string origin = active.GetProperty("origin").GetString() ?? "";
-            DictionarySummary.Text = $"{active.GetProperty("version").GetString()} · {active.GetProperty("rules").GetInt32()} reglas · {origin}";
+            DictionarySummary.Text = $"{active.GetProperty("version").GetString()} · {active.GetProperty("rules").GetInt32()} {L("reglas", "rules")} · {OriginLabel(origin)}";
             if (active.TryGetProperty("module_rules", out var moduleRules) && moduleRules.GetInt32() > 0)
-                DictionarySummary.Text += $" · {moduleRules.GetInt32()} módulos";
+                DictionarySummary.Text += $" · {moduleRules.GetInt32()} {L("módulos", "modules")}";
             var published = active.GetProperty("published_at").GetDateTimeOffset().ToLocalTime().ToString("d");
-            details = $"Publicado el {published} · {active.GetProperty("age_days").GetInt64()} días\n{details}";
+            details = $"{L("Publicado el", "Published")} {published} · {active.GetProperty("age_days").GetInt64()} {L("días", "days")}\n{details}";
             DictionarySummary.ToolTip = active.GetProperty("source").GetString();
             DictionaryMethods.Text = "";
             if (active.TryGetProperty("rule_counts", out var counts))
-                DictionaryMethods.Text = $"{counts.GetProperty("word").GetInt32()} por palabra · {counts.GetProperty("regex").GetInt32()} regex\n"
-                    + $"{counts.GetProperty("exact").GetInt32()} exactas · {counts.GetProperty("sha256").GetInt32()} SHA-256";
+                DictionaryMethods.Text = $"{counts.GetProperty("word").GetInt32()} {L("por palabra", "word")} · {counts.GetProperty("regex").GetInt32()} regex\n"
+                    + $"{counts.GetProperty("exact").GetInt32()} {L("exactas", "exact")} · {counts.GetProperty("sha256").GetInt32()} SHA-256";
             DefaultButton.Visibility = origin == "importado" ? Visibility.Visible : Visibility.Collapsed;
         }
         else
         {
-            DictionarySummary.Text = "Búsqueda de firmas no disponible";
+            DictionarySummary.Text = L("Búsqueda de firmas no disponible", "Signature matching unavailable");
             DictionarySummary.ToolTip = null;
             DictionaryMethods.Text = "";
             DefaultButton.Visibility = Visibility.Collapsed;
         }
         DictionaryDetail.Text = warnings.Length == 0 ? details : $"{details}\n{string.Join("\n", warnings)}";
     }
+
+    private static string OriginLabel(string origin) => origin switch
+    {
+        "portátil" => L("portátil", "portable"),
+        "importado" => L("importado", "imported"),
+        _ => origin
+    };
+
+    private static string PhaseLabel(string? phase) => phase switch
+    {
+        "Buscando instancias activas de Minecraft" => L(phase, "Finding active Minecraft instances"),
+        "Consultando clases cargadas mediante jcmd" => L(phase, "Inspecting loaded classes with jcmd"),
+        "Buscando carpetas de Minecraft" => L(phase, "Finding Minecraft folders"),
+        "Enumerando procesos visibles" => L(phase, "Enumerating visible processes"),
+        "Revisando archivos y artefactos" => L(phase, "Scanning files and artifacts"),
+        "Preparando resultados" => L(phase, "Preparing results"),
+        "Revisando registros de carga Java" => L(phase, "Reviewing Java class-loading logs"),
+        _ => phase ?? L("Analizando", "Scanning")
+    };
 
     private void SetDictionaryState(string label, string tone)
     {
@@ -125,7 +145,7 @@ public partial class MainWindow
 
     private void Choose_Click(object sender, RoutedEventArgs e)
     {
-        var dialog = new OpenFolderDialog { Title = "Elegir una carpeta de Minecraft o de análisis" };
+        var dialog = new OpenFolderDialog { Title = L("Elegir una carpeta de Minecraft o de análisis", "Choose a Minecraft folder or a folder to scan") };
         if (dialog.ShowDialog(this) == true)
         {
             selectedRoot = dialog.FolderName;
@@ -139,7 +159,7 @@ public partial class MainWindow
     private void Clear_Click(object sender, RoutedEventArgs e)
     {
         selectedRoot = null;
-        SelectedPath.Text = "Instancias detectadas de Minecraft";
+        SelectedPath.Text = L("Instancias detectadas de Minecraft", "Detected Minecraft instances");
         SelectedPath.ToolTip = null;
         DiscoverRoots.IsChecked = true;
         UpdateControls();
@@ -155,17 +175,17 @@ public partial class MainWindow
             return;
         ProfileDetail.Text = SelectedTag(ProfilePicker) switch
         {
-            "moderate" => "Añade otras instancias, logs recientes y archivos comprimidos, incluso si se renombraron.",
-            "deep" => "Amplía el recorrido y busca trazas accesibles en temporales y Prefetch.",
-            _ => "Revisa carpetas de Minecraft, mods, versiones y procesos visibles."
+            "moderate" => L("Añade otras instancias, logs recientes y archivos comprimidos, incluso si se renombraron.", "Includes other instances, recent logs, and archives, including renamed files."),
+            "deep" => L("Amplía el recorrido y busca trazas accesibles en temporales y Prefetch.", "Expands the scan and checks for accessible traces in temporary folders and Prefetch."),
+            _ => L("Revisa carpetas de Minecraft, mods, versiones y procesos visibles.", "Checks Minecraft folders, mods, versions, and visible processes.")
         };
     }
 
     private void Scan_Click(object sender, RoutedEventArgs e)
     {
         if (ScanButton.IsEnabled && (reportPath is null || reportExported || ConfirmDiscard(
-            "El informe actual sigue sin exportar. Si el nuevo análisis termina, ocupará su lugar.",
-            "¿Iniciar otro análisis?")))
+            L("El informe actual sigue sin exportar. Si el nuevo análisis termina, ocupará su lugar.", "A completed new scan will replace the current unsaved report."),
+            L("¿Iniciar otro análisis?", "Start another scan?"))))
         {
             scan = ScanAsync();
         }
@@ -182,10 +202,10 @@ public partial class MainWindow
         UpdateControls();
         ScanProgress.Value = 0;
         ScanProgress.IsIndeterminate = true;
-        SetScanState("Preparando análisis…", "active");
+        SetScanState(L("Preparando análisis…", "Preparing scan…"), "active");
         string destination = engine.NewReportPath();
-        var arguments = new List<string> { "scan", "--profile", SelectedTag(ProfilePicker), "--output", destination, "--cancel-on-stdin" };
-        string profileName = (ProfilePicker.SelectedItem as ComboBoxItem)?.Content as string ?? "Básico";
+        var arguments = new List<string> { "scan", "--language", UiLanguage.Code, "--profile", SelectedTag(ProfilePicker), "--output", destination, "--cancel-on-stdin" };
+        string profileName = (ProfilePicker.SelectedItem as ComboBoxItem)?.Content as string ?? L("Básico", "Basic");
         bool selectedOnly = selectedRoot is not null && DiscoverRoots.IsChecked != true;
         if (!selectedOnly && ActiveInstances.IsChecked == true)
         {
@@ -214,11 +234,11 @@ public partial class MainWindow
                 ApplyDictionaryEvent(type, data);
                 if (type == "progress" && !cancellation.IsCancellationRequested)
                 {
-                    string progress = $"{data.GetProperty("phase").GetString()} · {data.GetProperty("files").GetInt32()} archivos";
+                    string progress = $"{PhaseLabel(data.GetProperty("phase").GetString())} · {data.GetProperty("files").GetInt32()} {L("archivos", "files")}";
                     if (data.TryGetProperty("workers", out var workers))
                     {
                         int count = workers.GetInt32();
-                        progress += $" · {count} {(count == 1 ? "hilo" : "hilos")}";
+                        progress += $" · {count} {(count == 1 ? L("hilo", "thread") : L("hilos", "threads"))}";
                     }
                     SetScanState(progress, "active");
                 }
@@ -226,7 +246,7 @@ public partial class MainWindow
                 {
                     bool cancelled = data.GetProperty("cancelled").GetBoolean();
                     bool incomplete = data.GetProperty("incomplete").GetBoolean();
-                    resultLabel = cancelled ? "Cancelado" : incomplete ? "Parcial" : "Finalizado";
+                    resultLabel = cancelled ? L("Cancelado", "Cancelled") : incomplete ? L("Parcial", "Partial") : L("Finalizado", "Finished");
                     resultTone = cancelled || incomplete ? "warning" : "ready";
                     int findings = data.GetProperty("findings").GetInt32();
                     int files = data.GetProperty("files").GetInt32();
@@ -236,7 +256,7 @@ public partial class MainWindow
                 }
             }, lifetime.Token, cancellation.Token);
             if (totals is not { } metrics)
-                throw new InvalidDataException("El motor no notificó el final del análisis.");
+                throw new InvalidDataException(L("El motor no notificó el final del análisis.", "The engine did not report that the scan finished."));
             var completed = await ReportData.ReadAsync(destination, lifetime.Token);
             reportPath = destination;
             report = completed;
@@ -244,19 +264,21 @@ public partial class MainWindow
             InstanceList.ItemsSource = completed.Instances;
             ViewInstancesButton.Visibility = completed.RuntimeChecked ? Visibility.Visible : Visibility.Collapsed;
             InstancesSummary.Text = completed.Instances is { Length: > 0 } instances
-                ? $"{FormatCount(instances.Length)} {(instances.Length == 1 ? "instancia identificada" : "instancias identificadas")}. Una clase observada no acredita uso."
-                : "No se identificaron instancias. Los avisos describen las limitaciones de la consulta.";
+                ? $"{FormatCount(instances.Length)} {(instances.Length == 1 ? L("instancia identificada", "instance identified") : L("instancias identificadas", "instances identified"))}. {L("Una clase observada no acredita uso.", "An observed class does not establish use.")}"
+                : L("No se identificaron instancias. Los avisos describen las limitaciones de la consulta.", "No instances were identified. See the warnings for scan limitations.");
             WarningList.ItemsSource = completed.Warnings;
             ViewWarningsButton.Visibility = completed.Warnings is { Length: > 0 } ? Visibility.Visible : Visibility.Collapsed;
             int storedWarnings = completed.Warnings?.Length ?? 0;
             WarningsSummary.Text = storedWarnings < metrics.Warnings
-                ? $"Se muestran {FormatCount(storedWarnings)} de {FormatCount(metrics.Warnings)} avisos."
-                : $"{FormatCount(storedWarnings)} {(storedWarnings == 1 ? "aviso" : "avisos")}";
+                ? L($"Se muestran {FormatCount(storedWarnings)} de {FormatCount(metrics.Warnings)} avisos.",
+                    $"Showing {FormatCount(storedWarnings)} of {FormatCount(metrics.Warnings)} warnings.")
+                : $"{FormatCount(storedWarnings)} {(storedWarnings == 1 ? L("aviso", "warning") : L("avisos", "warnings"))}";
             reviewView = ReviewView.List;
             FindingsGrid.ItemsSource = completed.Findings;
             findingsView = CollectionViewSource.GetDefaultView(completed.Findings);
             findingsView.Filter = FilterFinding;
-            ResultSummary.Text = selectedOnly ? $"Perfil {profileName} · Carpeta seleccionada" : $"Perfil {profileName}";
+            ResultSummary.Text = $"{L("Perfil", "Profile")} {profileName}" +
+                (selectedOnly ? L(" · Carpeta seleccionada", " · Selected folder") : "");
             FindingMetric.Text = FormatCount(metrics.Findings);
             FileMetric.Text = FormatCount(metrics.Files);
             WarningMetric.Text = FormatCount(metrics.Warnings);
@@ -276,7 +298,7 @@ public partial class MainWindow
         catch (OperationCanceledException) when (lifetime.IsCancellationRequested) { }
         catch (Exception error)
         {
-            SetScanState(hasActiveDictionary ? error.Message : $"{error.Message} Importa un dictionary.json válido.", "error");
+            SetScanState(hasActiveDictionary ? error.Message : $"{error.Message} {L("Importa un dictionary.json válido.", "Import a valid dictionary.json.")}", "error");
         }
         finally
         {
@@ -289,7 +311,7 @@ public partial class MainWindow
     private void Cancel_Click(object sender, RoutedEventArgs e)
     {
         CancelButton.IsEnabled = false;
-        SetScanState("Cancelando…", "warning");
+        SetScanState(L("Cancelando…", "Cancelling…"), "warning");
         scanCancellation?.Cancel();
     }
 }

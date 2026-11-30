@@ -1,3 +1,4 @@
+using static EZCatch.Wpf.UiLanguage;
 using Microsoft.Win32;
 using System.ComponentModel;
 using System.IO;
@@ -45,13 +46,13 @@ public partial class MainWindow
     {
         int count = FindingsGrid.Items.Count;
         int total = report?.Findings.Length ?? 0;
-        VisibleCount.Text = $"{FormatCount(count)} de {FormatCount(total)} {(total == 1 ? "hallazgo visible" : "hallazgos visibles")}";
+        VisibleCount.Text = $"{FormatCount(count)} {L("de", "of")} {FormatCount(total)} {(total == 1 ? L("hallazgo visible", "visible finding") : L("hallazgos visibles", "visible findings"))}";
         ClearFiltersButton.IsEnabled = !string.IsNullOrEmpty(SearchBox.Text.Trim())
             || ConfidencePicker.SelectedIndex > 0 || MethodPicker.SelectedIndex > 0;
         bool visible = count > 0;
         EmptyStateText.Text = report?.Findings.Length > 0
-            ? "Ningún hallazgo coincide con los filtros."
-            : "No hubo coincidencias en el alcance revisado.";
+            ? L("Ningún hallazgo coincide con los filtros.", "No findings match the filters.")
+            : L("No hubo coincidencias en el alcance revisado.", "No matches in the scanned scope.");
         EmptyState.Visibility = visible ? Visibility.Collapsed : Visibility.Visible;
         if (visible && FindingsGrid.SelectedItem is null)
             FindingsGrid.SelectedIndex = 0;
@@ -149,11 +150,11 @@ public partial class MainWindow
         try
         {
             Clipboard.SetText(path);
-            SetScanState("Ruta copiada.", "ready");
+            SetScanState(L("Ruta copiada.", "Path copied."), "ready");
         }
         catch (ExternalException)
         {
-            SetScanState("No se pudo usar el portapapeles. Puedes seleccionar la ruta en el campo Ubicación.", "warning");
+            SetScanState(L("No se pudo usar el portapapeles. Puedes seleccionar la ruta en el campo Ubicación.", "Could not access the clipboard. Select the path in the Location field to copy it."), "warning");
         }
     }
 
@@ -167,7 +168,7 @@ public partial class MainWindow
         }
         catch (Exception error)
         {
-            SetScanState($"No se pudo abrir la ubicación. {error.Message}", "error");
+            SetScanState($"{L("No se pudo abrir la ubicación.", "Could not open the location.")} {error.Message}", "error");
         }
     }
 
@@ -201,7 +202,7 @@ public partial class MainWindow
         string? source = reportPath;
         if (source is null)
             return;
-        var dialog = new OpenFolderDialog { Title = "Elegir destino para los informes HTML y JSON" };
+        var dialog = new OpenFolderDialog { Title = L("Elegir destino para los informes HTML y JSON", "Choose a destination for the HTML and JSON reports") };
         if (dialog.ShowDialog(this) == true)
             await ExportToAsync(source, dialog.FolderName);
     }
@@ -237,11 +238,11 @@ public partial class MainWindow
             });
             if (reportPath == source)
                 reportExported = true;
-            SetScanState($"Informes guardados en {destination}", "ready");
+            SetScanState($"{L("Informes guardados en", "Reports saved to")} {destination}", "ready");
         }
         catch (Exception error)
         {
-            SetScanState($"No se pudo exportar. {error.Message}", "error");
+            SetScanState($"{L("No se pudo exportar.", "Export failed.")} {error.Message}", "error");
         }
         finally
         {

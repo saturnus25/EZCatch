@@ -57,7 +57,7 @@ El instalador verifica el tamaño y el SHA-256 del ZIP publicado y conserva el d
 
 ### 📦 ZIP portátil
 
-Extrae el [ZIP para Windows x64](https://github.com/saturnus25/EZCatch/releases/latest/download/EZCatch-win-x64.zip) en una carpeta con permisos de escritura y abre **EZCatch.exe**. Deja **dictionary.json** a su lado. El visor integrado requiere WebView2 Evergreen. El HTML exportado también se abre en el navegador.
+Extrae el [ZIP para Windows x64](https://github.com/saturnus25/EZCatch/releases/latest/download/EZCatch-win-x64.zip) en una carpeta con permisos de escritura y abre **EZCatch.exe**. Deja **dictionary.json** a su lado. El visor integrado requiere WebView2 Evergreen. El HTML exportado también se abre en el navegador. En las compilaciones de este código puedes elegir **Español** o **English** en la barra superior y volver a abrir EZCatch. Los informes HTML nuevos usan el idioma elegido. Las descripciones del diccionario y los detalles técnicos pueden conservar su idioma de origen.
 
 <a name="primer-análisis"></a>
 

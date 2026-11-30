@@ -1,3 +1,4 @@
+using static EZCatch.Wpf.UiLanguage;
 using System.IO;
 using System.Text.Json;
 using System.Text.Json.Serialization;
@@ -16,12 +17,12 @@ internal sealed record ReportData(Finding[] Findings, string[] Roots, ScanWarnin
     {
         await using var stream = File.OpenRead(Path.Combine(directory, "informe.json"));
         if (stream.Length > 144 * 1024 * 1024)
-            throw new InvalidDataException("El informe supera el límite de lectura.");
+            throw new InvalidDataException(L("El informe supera el límite de lectura.", "The report exceeds the reading limit."));
         using var json = await JsonDocument.ParseAsync(stream, cancellationToken: cancellation);
         if (json.RootElement.GetProperty("schema_version").GetInt32() != 1)
-            throw new InvalidDataException("La versión del informe no es compatible.");
+            throw new InvalidDataException(L("La versión del informe no es compatible.", "The report version is incompatible."));
         return json.RootElement.Deserialize<ReportData>(JsonOptions)
-            ?? throw new InvalidDataException("No se pudo leer el informe.");
+            ?? throw new InvalidDataException(L("No se pudo leer el informe.", "Could not read the report."));
     }
 }
 
@@ -30,14 +31,14 @@ internal sealed record Finding(string Id, string? Path, string Name, string Arti
     [JsonIgnore] public string FamiliesLabel => string.Join(" · ", Evidence.Select(entry => entry.DisplayName).Distinct());
     [JsonIgnore] public string MethodsLabel => string.Join(" · ", Evidence.Select(entry => entry.MethodLabel).Distinct());
     [JsonIgnore] public string InstanceLabel => InstancePids is { Length: > 0 }
-        ? $"Carpeta de instancia · PID {string.Join(", ", InstancePids)}" : "";
+        ? $"{L("Carpeta de instancia", "Instance folder")} · PID {string.Join(", ", InstancePids)}" : "";
     [JsonIgnore] public string LocationLabel => Path ?? Name;
     [JsonIgnore] public string DirectoryLabel
     {
         get
         {
             if (Path is null)
-                return Artifact == "process" ? "Proceso" : "";
+                return Artifact == "process" ? L("Proceso", "Process") : "";
             var parent = System.IO.Path.GetDirectoryName(Path);
             var grandparent = parent is null ? null : System.IO.Path.GetDirectoryName(parent);
             if (parent is null || grandparent is null || string.IsNullOrEmpty(System.IO.Path.GetFileName(grandparent)))
@@ -47,10 +48,10 @@ internal sealed record Finding(string Id, string? Path, string Name, string Arti
     }
     [JsonIgnore] public string ConfidenceLabel => Confidence switch
     {
-        "confirmed" => "Confirmada",
-        "high" => "Alta",
-        "medium" => "Media",
-        _ => "Baja"
+        "confirmed" => L("Confirmada", "Confirmed"),
+        "high" => L("Alta", "High"),
+        "medium" => L("Media", "Medium"),
+        _ => L("Baja", "Low")
     };
     [JsonIgnore] public int ConfidenceRank => Confidence switch
     {
@@ -67,41 +68,41 @@ internal sealed record Evidence(string Family, string RuleId, string Category, s
     [JsonIgnore] public string DisplayName => Module?.Name ?? Family;
     [JsonIgnore] public string CategoriesLabel => Module is null ? "" : string.Join(" · ", Module.Categories.Select(category => category switch
     {
-        "combat" => "Combate", "movement" => "Movimiento", "render" => "Render",
-        "misc" => "Varios", "legit_ghost" => "Legit / Ghost", _ => category
+        "combat" => L("Combate", "Combat"), "movement" => L("Movimiento", "Movement"), "render" => "Render",
+        "misc" => L("Varios", "Miscellaneous"), "legit_ghost" => "Legit / Ghost", _ => category
     }));
 
     [JsonIgnore] public string ConfidenceLabel => Confidence switch
     {
-        "confirmed" => "Confirmada", "high" => "Alta", "medium" => "Media",
-        "low" => "Baja", _ => ""
+        "confirmed" => L("Confirmada", "Confirmed"), "high" => L("Alta", "High"), "medium" => L("Media", "Medium"),
+        "low" => L("Baja", "Low"), _ => ""
     };
 
     [JsonIgnore] public string MethodLabel => (Category, PatternType) switch
     {
         ("sha256", _) => "SHA-256",
-        ("jar_metadata", _) => "Metadatos JAR",
-        ("jar_content", _) => "Contenido JAR",
-        ("module", _) => "Módulo genérico",
-        ("log_pattern", "word") => "Registro por palabra",
-        ("log_pattern", "regex") => "Registro por regex",
-        (_, "word") => "Palabra",
+        ("jar_metadata", _) => L("Metadatos JAR", "JAR metadata"),
+        ("jar_content", _) => L("Contenido JAR", "JAR content"),
+        ("module", _) => L("Módulo genérico", "Generic module"),
+        ("log_pattern", "word") => L("Registro por palabra", "Log word match"),
+        ("log_pattern", "regex") => L("Registro por regex", "Log regex match"),
+        (_, "word") => L("Palabra", "Word"),
         (_, "regex") => "Regex",
-        ("path", _) => "Ruta exacta",
-        ("filename", _) => "Nombre exacto",
-        ("log_pattern", _) => "Registro",
-        ("process", _) => "Proceso",
-        _ => "Coincidencia"
+        ("path", _) => L("Ruta exacta", "Exact path"),
+        ("filename", _) => L("Nombre exacto", "Exact name"),
+        ("log_pattern", _) => L("Registro", "Log"),
+        ("process", _) => L("Proceso", "Process"),
+        _ => L("Coincidencia", "Match")
     };
 
     [JsonIgnore] public string StatusLabel => Status switch
     {
-        "disk" => Module is null ? "Cliente encontrado en disco" : "Indicio de módulo en disco",
-        "historical" => "Rastro histórico",
-        "active_startup" => $"Mod declarado en el arranque activo · PID {InstancePid}",
-        "verified_loaded" => $"Evento de carga JVM · PID {InstancePid}",
-        "jvm_snapshot" => $"Clase observada mediante jcmd · PID {InstancePid}",
-        "visible_process" => "Proceso visible",
+        "disk" => Module is null ? L("Cliente encontrado en disco", "Client artifact on disk") : L("Indicio de módulo en disco", "Module trace on disk"),
+        "historical" => L("Rastro histórico", "Historical trace"),
+        "active_startup" => $"{L("Mod declarado en el arranque activo", "Mod declared at active startup")} · PID {InstancePid}",
+        "verified_loaded" => $"{L("Evento de carga JVM", "JVM class-load event")} · PID {InstancePid}",
+        "jvm_snapshot" => $"{L("Clase observada mediante jcmd", "Class observed through jcmd")} · PID {InstancePid}",
+        "visible_process" => L("Proceso visible", "Visible process"),
         _ => ""
     };
 
@@ -137,7 +138,7 @@ internal sealed record JcmdDiagnostic(string? JavaVersion, string? JcmdVersion, 
         {
             string java = JavaVersion is null ? "" : $" · Java {JavaVersion}";
             string command = Command is null ? "" : $" · {Command}";
-            string counts = ClassesExamined == 0 ? "" : $" · {ClassesExamined:N0} clases · {ModuleMatches:N0} coincidencias · {DurationMs:N0} ms";
+            string counts = ClassesExamined == 0 ? "" : $" · {ClassesExamined:N0} {L("clases", "classes")} · {ModuleMatches:N0} {L("coincidencias", "matches")} · {DurationMs:N0} ms";
             return $"jcmd{java}{command}{counts}. {Message}";
         }
     }
@@ -155,19 +156,19 @@ internal sealed record MinecraftInstance(int Pid, DateTimeOffset StartedAt, stri
     {
         get
         {
-            string loader = Loader == "Unknown" ? "Cargador no identificado" : Loader;
+            string loader = Loader == "Unknown" ? L("Cargador no identificado", "Unknown loader") : Loader;
             string? game = GameVersion is null ? null : $"Minecraft {GameVersion}";
-            string? launch = LaunchVersion is null || LaunchVersion == GameVersion ? null : $"Perfil {LaunchVersion}";
+            string? launch = LaunchVersion is null || LaunchVersion == GameVersion ? null : $"{L("Perfil", "Profile")} {LaunchVersion}";
             string? version = LoaderVersionSource switch
             {
                 "FancyModLoader" => $"FancyModLoader {LoaderVersion}",
-                "perfil" => $"{LoaderVersion} (perfil)",
+                "perfil" => $"{LoaderVersion} ({L("perfil", "profile")})",
                 _ => LoaderVersion
             };
             string? launcher = LauncherSource switch
             {
-                "directory" => $"{Launcher} (ruta)",
-                "parent_process" => $"{Launcher} (proceso padre)",
+                "directory" => $"{Launcher} ({L("ruta", "directory")})",
+                "parent_process" => $"{Launcher} ({L("proceso padre", "parent process")})",
                 _ => Launcher
             };
             return string.Join(" · ", new[] { (loader + " " + version).TrimEnd(), game, launch, launcher }
@@ -177,11 +178,11 @@ internal sealed record MinecraftInstance(int Pid, DateTimeOffset StartedAt, stri
 
     [JsonIgnore] public string CorrelationLabel => Correlation switch
     {
-        "directory_shared" => "Carpeta compartida entre instancias",
-        "startup_matched" => "Registro de arranque correlacionado",
-        "startup_unavailable" => "Arranque sin correlación verificable",
-        "process_ended" => "Instancia cerrada durante el análisis",
-        "process_unconfirmed" => "Instancia sin confirmar al finalizar",
-        _ => "Carpeta no identificada o inaccesible"
+        "directory_shared" => L("Carpeta compartida entre instancias", "Folder shared by multiple instances"),
+        "startup_matched" => L("Registro de arranque correlacionado", "Startup log matched"),
+        "startup_unavailable" => L("Arranque sin correlación verificable", "Startup log could not be matched"),
+        "process_ended" => L("Instancia cerrada durante el análisis", "Instance closed during the scan"),
+        "process_unconfirmed" => L("Instancia sin confirmar al finalizar", "Instance unconfirmed at the end of the scan"),
+        _ => L("Carpeta no identificada o inaccesible", "Folder unknown or inaccessible")
     };
 }

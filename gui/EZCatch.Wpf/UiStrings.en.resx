@@ -1,0 +1,272 @@
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="1Thread">
+    <value>1 thread</value>
+  </data>
+  <data name="2Threads">
+    <value>2 threads</value>
+  </data>
+  <data name="4Threads">
+    <value>4 threads</value>
+  </data>
+  <data name="8Threads">
+    <value>8 threads</value>
+  </data>
+  <data name="AdvancedOptions">
+    <value>Advanced options</value>
+  </data>
+  <data name="All">
+    <value>All</value>
+  </data>
+  <data name="AllMethods">
+    <value>All</value>
+  </data>
+  <data name="Artifact">
+    <value>Artifact</value>
+  </data>
+  <data name="Automatic">
+    <value>Automatic</value>
+  </data>
+  <data name="AutomaticUsesUpToFourThreads">
+    <value>Automatic uses up to four threads</value>
+  </data>
+  <data name="BackToFindings">
+    <value>Back to findings</value>
+  </data>
+  <data name="Basic">
+    <value>Basic</value>
+  </data>
+  <data name="CancelScan">
+    <value>Cancel scan</value>
+  </data>
+  <data name="CheckLocalCopy">
+    <value>Check local copy</value>
+  </data>
+  <data name="CheckLocalProcessesAndStartupLogsRequiresIncludingDetectedLocatio">
+    <value>Check local processes and startup logs. Requires including detected locations.</value>
+  </data>
+  <data name="ChooseFolder">
+    <value>Choose folder…</value>
+  </data>
+  <data name="ClearFilters">
+    <value>Clear filters</value>
+  </data>
+  <data name="Confidence">
+    <value>_Confidence</value>
+  </data>
+  <data name="ConfidenceDescribesHowReliablyTheArtifactWasIdentifiedEstablishin">
+    <value>Confidence describes how reliably the artifact was identified. Establishing use during play requires additional evidence.</value>
+  </data>
+  <data name="ConfidenceLabel">
+    <value>Confidence</value>
+  </data>
+  <data name="Confirmed">
+    <value>Confirmed</value>
+  </data>
+  <data name="CopyPath">
+    <value>Copy path</value>
+  </data>
+  <data name="Deep">
+    <value>Deep</value>
+  </data>
+  <data name="DetectedMinecraftInstances">
+    <value>Detected Minecraft instances</value>
+  </data>
+  <data name="Dictionary">
+    <value>Dictionary</value>
+  </data>
+  <data name="Evidence">
+    <value>Evidence</value>
+  </data>
+  <data name="ExactName">
+    <value>Exact name</value>
+  </data>
+  <data name="ExactPath">
+    <value>Exact path</value>
+  </data>
+  <data name="Export">
+    <value>Export…</value>
+  </data>
+  <data name="ExportReportsCtrlE">
+    <value>Export reports (Ctrl+E)</value>
+  </data>
+  <data name="FamilyOrModule">
+    <value>Family or module</value>
+  </data>
+  <data name="FilesScanned">
+    <value>Files scanned</value>
+  </data>
+  <data name="FindingLocation">
+    <value>Finding location</value>
+  </data>
+  <data name="Findings">
+    <value>Findings</value>
+  </data>
+  <data name="FindingsTable">
+    <value>Findings table</value>
+  </data>
+  <data name="GenericModule">
+    <value>Generic module</value>
+  </data>
+  <data name="High">
+    <value>High</value>
+  </data>
+  <data name="HistoricalTrace">
+    <value>Historical trace</value>
+  </data>
+  <data name="ImportJson">
+    <value>Import JSON</value>
+  </data>
+  <data name="IncludeDetectedLocations">
+    <value>Include detected locations</value>
+  </data>
+  <data name="Inspect">
+    <value>Inspect</value>
+  </data>
+  <data name="InspectClassesWithJcmdExperimental">
+    <value>Inspect classes with jcmd (experimental)</value>
+  </data>
+  <data name="JarContent">
+    <value>JAR content</value>
+  </data>
+  <data name="JarMetadata">
+    <value>JAR metadata</value>
+  </data>
+  <data name="KnownClient">
+    <value>Known client</value>
+  </data>
+  <data name="Language">
+    <value>Language</value>
+  </data>
+  <data name="LoadedClass">
+    <value>Loaded class</value>
+  </data>
+  <data name="Loading">
+    <value>Loading</value>
+  </data>
+  <data name="LoadingLocalReport">
+    <value>Loading local report…</value>
+  </data>
+  <data name="Location">
+    <value>Location</value>
+  </data>
+  <data name="Locations">
+    <value>Locations</value>
+  </data>
+  <data name="Log">
+    <value>Log</value>
+  </data>
+  <data name="LookingForALocalCopy">
+    <value>Looking for a local copy…</value>
+  </data>
+  <data name="Low">
+    <value>Low</value>
+  </data>
+  <data name="MatchCriterion">
+    <value>Match criterion</value>
+  </data>
+  <data name="Medium">
+    <value>Medium</value>
+  </data>
+  <data name="Method">
+    <value>_Method</value>
+  </data>
+  <data name="MethodLabel">
+    <value>Method</value>
+  </data>
+  <data name="MinecraftInstances">
+    <value>Minecraft instances</value>
+  </data>
+  <data name="Moderate">
+    <value>Moderate</value>
+  </data>
+  <data name="OpenLocation">
+    <value>Open location</value>
+  </data>
+  <data name="Process">
+    <value>Process</value>
+  </data>
+  <data name="Profile">
+    <value>_Profile</value>
+  </data>
+  <data name="QueryARunningJvmWithACompatibleJcmdMinecraftMayPauseBriefly">
+    <value>Query a running JVM with a compatible jcmd. Minecraft may pause briefly.</value>
+  </data>
+  <data name="ReadClassLoadingLogsThatJavaIsAlreadyWritingRequiresScanningRunni">
+    <value>Read class-loading logs that Java is already writing. Requires scanning running Minecraft.</value>
+  </data>
+  <data name="ReadJavaClassLoadingLogs">
+    <value>Read Java class-loading logs</value>
+  </data>
+  <data name="Remove">
+    <value>Remove</value>
+  </data>
+  <data name="Scan">
+    <value>_Scan</value>
+  </data>
+  <data name="ScanCtrlEnter">
+    <value>Scan (Ctrl+Enter)</value>
+  </data>
+  <data name="ScanProfile">
+    <value>Scan profile</value>
+  </data>
+  <data name="ScanRunningMinecraft">
+    <value>Scan running Minecraft</value>
+  </data>
+  <data name="ScanSetupAndDictionary">
+    <value>Scan setup and dictionary</value>
+  </data>
+  <data name="ScanThreads">
+    <value>Scan _threads</value>
+  </data>
+  <data name="ScanThreadsLabel">
+    <value>Scan threads</value>
+  </data>
+  <data name="ScanWarnings">
+    <value>Scan warnings</value>
+  </data>
+  <data name="SearchFamilyPathOrRule">
+    <value>_Search family, path, or rule</value>
+  </data>
+  <data name="SearchFindingsCtrlF">
+    <value>Search findings (Ctrl+F)</value>
+  </data>
+  <data name="SelectAFindingToReviewItsEvidence">
+    <value>Select a finding to review its evidence.</value>
+  </data>
+  <data name="SetUpScan">
+    <value>Set up scan</value>
+  </data>
+  <data name="StartAScanToSeeFindings">
+    <value>Start a scan to see findings.</value>
+  </data>
+  <data name="Threads">
+    <value>Threads</value>
+  </data>
+  <data name="UsePortableCopy">
+    <value>Use portable copy</value>
+  </data>
+  <data name="ViewInstances">
+    <value>View instances</value>
+  </data>
+  <data name="ViewReport">
+    <value>View report</value>
+  </data>
+  <data name="ViewWarnings">
+    <value>View warnings</value>
+  </data>
+  <data name="Warnings">
+    <value>Warnings</value>
+  </data>
+  <data name="Word">
+    <value>Word</value>
+  </data>
+  <data name="Workspace">
+    <value>Workspace</value>
+  </data>
+</root>

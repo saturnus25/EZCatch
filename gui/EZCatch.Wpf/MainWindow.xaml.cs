@@ -1,5 +1,6 @@
+using static EZCatch.Wpf.UiLanguage;
 using System.ComponentModel;
-using System.Globalization;
+using System.IO;
 using System.Reflection;
 using System.Windows;
 using System.Windows.Controls;
@@ -14,12 +15,44 @@ public partial class MainWindow : Window
     private bool closing;
     private bool closed;
     private bool compact;
+    private string selectedLanguage = UiLanguage.Code;
+    private bool languagePickerReady;
 
     public MainWindow()
     {
         InitializeComponent();
-        AppVersion.Text = "Versión " + Assembly.GetExecutingAssembly().GetName().Version?.ToString(3);
+        Language = System.Windows.Markup.XmlLanguage.GetLanguage(UiLanguage.Culture.Name);
+        LanguagePicker.SelectedIndex = UiLanguage.IsEnglish ? 1 : 0;
+        languagePickerReady = true;
+        AppVersion.Text = L("Versión ", "Version ") + Assembly.GetExecutingAssembly().GetName().Version?.ToString(3);
         Profile_Changed(this, null);
+    }
+
+    private void Language_Changed(object sender, SelectionChangedEventArgs e)
+    {
+        if (!languagePickerReady)
+            return;
+        string language = SelectedTag(LanguagePicker);
+        if (language is not ("es" or "en") || language == selectedLanguage)
+            return;
+        try
+        {
+            UiLanguage.Save(language);
+            selectedLanguage = language;
+        }
+        catch (Exception error) when (error is IOException or UnauthorizedAccessException)
+        {
+            LanguagePicker.SelectedIndex = selectedLanguage == "en" ? 1 : 0;
+            MessageBox.Show(this, L("No se pudo guardar el idioma.", "Could not save the language preference.") +
+                "\n\n" + error.Message, "EZCatch", MessageBoxButton.OK, MessageBoxImage.Warning);
+            return;
+        }
+
+        if (language != UiLanguage.Code)
+            MessageBox.Show(this, language == "en"
+                ? "Close and reopen EZCatch to switch to English."
+                : "Cierra y vuelve a abrir EZCatch para cambiar a español.",
+                "EZCatch", MessageBoxButton.OK, MessageBoxImage.Information);
     }
 
     private void Window_Loaded(object sender, RoutedEventArgs e) => startup = InitializeAsync();
@@ -70,7 +103,7 @@ public partial class MainWindow : Window
         InstancesPanel.Visibility = showInstances ? Visibility.Visible : Visibility.Collapsed;
         FindingDetails.Visibility = showEvidence && hasFinding ? Visibility.Visible : Visibility.Collapsed;
         InspectorEmpty.Visibility = showEvidence && !hasFinding ? Visibility.Visible : Visibility.Collapsed;
-        InspectorTitle.Text = showWarnings ? "Avisos del análisis" : showInstances ? "Instancias de Minecraft" : "Evidencias";
+        InspectorTitle.Text = showWarnings ? L("Avisos del análisis", "Scan warnings") : showInstances ? L("Instancias de Minecraft", "Minecraft instances") : L("Evidencias", "Evidence");
     }
 
     private void CompactView_Changed(object sender, RoutedEventArgs e) => UpdateCompactView();
@@ -86,7 +119,7 @@ public partial class MainWindow : Window
 
     private void Window_PreviewKeyDown(object sender, KeyEventArgs e)
     {
-        if (e.Key == Key.Escape && reviewView != ReviewView.List && ResultsPanel.IsVisible
+        if (e.Key == Key.Escape && !LanguagePicker.IsDropDownOpen && reviewView != ReviewView.List && ResultsPanel.IsVisible
             && !ConfidencePicker.IsDropDownOpen && !MethodPicker.IsDropDownOpen)
         {
             e.Handled = true;
@@ -119,7 +152,7 @@ public partial class MainWindow : Window
         }
     }
 
-    private static string FormatCount(int count) => count.ToString("N0", CultureInfo.GetCultureInfo("es-ES"));
+    private static string FormatCount(int count) => count.ToString("N0", UiLanguage.Culture);
 
     private static string SelectedTag(ComboBox combo) => (combo.SelectedItem as ComboBoxItem)?.Tag as string ?? "";
 
@@ -150,19 +183,19 @@ public partial class MainWindow : Window
             return;
         if (exportBusy)
         {
-            SetScanState("La exportación está en curso. Puedes cerrar al terminar.", "active");
+            SetScanState(L("La exportación está en curso. Puedes cerrar al terminar.", "You can close EZCatch once the export finishes."), "active");
             return;
         }
         if (reportPath is not null && !reportExported)
         {
             string message = scanCancellation is null
-                ? "El informe de esta sesión todavía no se ha exportado."
-                : "Se detendrá el análisis en curso y se descartará el informe temporal sin exportar.";
-            if (!ConfirmDiscard(message, "¿Cerrar EZCatch?"))
+                ? L("El informe de esta sesión todavía no se ha exportado.", "The current report has not been exported.")
+                : L("Se detendrá el análisis en curso y se descartará el informe temporal sin exportar.", "Closing will stop the scan and discard the unsaved report.");
+            if (!ConfirmDiscard(message, L("¿Cerrar EZCatch?", "Close EZCatch?")))
                 return;
         }
         else if (scanCancellation is not null && !ConfirmDiscard(
-            "Todavía hay un análisis en curso. Al cerrar se detendrá.", "¿Cerrar EZCatch?"))
+            L("Todavía hay un análisis en curso. Al cerrar se detendrá.", "Closing EZCatch will stop the current scan."), L("¿Cerrar EZCatch?", "Close EZCatch?")))
         {
             return;
         }

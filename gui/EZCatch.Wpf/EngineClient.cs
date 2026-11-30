@@ -1,3 +1,4 @@
+using static EZCatch.Wpf.UiLanguage;
 using System.Diagnostics;
 using System.IO;
 using System.Reflection;
@@ -20,7 +21,7 @@ internal sealed class EngineClient : IDisposable
     public async Task InitializeAsync(CancellationToken cancellation)
     {
         await using var embedded = Assembly.GetExecutingAssembly().GetManifestResourceStream("EZCatch.Engine.exe")
-            ?? throw new InvalidOperationException("El motor Rust no está en la aplicación.");
+            ?? throw new InvalidOperationException(L("El motor Rust no está en la aplicación.", "The Rust engine is missing from the application."));
         await using var executable = new FileStream(EnginePath, FileMode.CreateNew, FileAccess.Write, FileShare.None, 65536, true);
         await embedded.CopyToAsync(executable, cancellation);
     }
@@ -42,7 +43,7 @@ internal sealed class EngineClient : IDisposable
         foreach (string argument in new[] { "--portable-dir", portable, "--data-dir", data }.Concat(arguments))
             info.ArgumentList.Add(argument);
 
-        using var process = Process.Start(info) ?? throw new InvalidOperationException("No se pudo iniciar el motor.");
+        using var process = Process.Start(info) ?? throw new InvalidOperationException(L("No se pudo iniciar el motor.", "Could not start the engine."));
         Task<string> stderr = process.StandardError.ReadToEndAsync(lifetime);
         using var cancel = scanCancellation.Register(() => SignalCancel(process));
         string? error = null;
@@ -53,7 +54,7 @@ internal sealed class EngineClient : IDisposable
                 using var message = JsonDocument.Parse(line);
                 var packet = message.RootElement;
                 if (packet.GetProperty("protocol").GetInt32() != ProtocolVersion)
-                    throw new InvalidDataException("La interfaz y el motor usan protocolos incompatibles.");
+                    throw new InvalidDataException(L("La interfaz y el motor usan protocolos incompatibles.", "The interface and engine use incompatible protocols."));
                 string type = packet.GetProperty("type").GetString() ?? throw new InvalidDataException();
                 var payload = packet.GetProperty("data");
                 if (type == "error")
@@ -63,7 +64,7 @@ internal sealed class EngineClient : IDisposable
             }
             await process.WaitForExitAsync(lifetime);
             if (process.ExitCode != 0)
-                throw new InvalidOperationException(error ?? $"El motor terminó con error ({process.ExitCode}). {(await stderr).Trim()}");
+                throw new InvalidOperationException(error ?? L($"El motor terminó con error ({process.ExitCode}). ", $"The engine exited with an error ({process.ExitCode}). ") + (await stderr).Trim());
             await stderr;
         }
         finally

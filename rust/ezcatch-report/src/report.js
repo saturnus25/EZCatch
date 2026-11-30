@@ -1,5 +1,7 @@
 const table = document.getElementById("evidence");
 const status = document.getElementById("status");
+const locale = document.documentElement.lang;
+const english = locale === "en";
 if (table) {
   const body = table.tBodies[0];
   const rows = Array.from(body.rows);
@@ -8,14 +10,14 @@ if (table) {
   const query = document.getElementById("query");
   const confidence = document.getElementById("confidence");
   const category = document.getElementById("category");
-  const collator = new Intl.Collator("es", { numeric: true, sensitivity: "base" });
-  const text = new Map(rows.map(row => [row, row.textContent.toLocaleLowerCase("es")]));
+  const collator = new Intl.Collator(locale, { numeric: true, sensitivity: "base" });
+  const text = new Map(rows.map(row => [row, row.textContent.toLocaleLowerCase(locale)]));
   const hosted = location.protocol === "https:" &&
     location.hostname.endsWith(".ezcatch.invalid") &&
     typeof window.chrome?.webview?.postMessage === "function";
 
   function filter() {
-    const term = query.value.trim().toLocaleLowerCase("es");
+    const term = query.value.trim().toLocaleLowerCase(locale);
     let visible = 0;
     for (const row of rows) {
       row.hidden = (confidence.value && row.dataset.confidence !== confidence.value) ||
@@ -23,7 +25,9 @@ if (table) {
         !text.get(row).includes(term);
       if (!row.hidden) visible++;
     }
-    status.textContent = visible + " de " + rows.length + " hallazgos visibles";
+    status.textContent = english
+      ? visible + " of " + rows.length + " findings visible"
+      : visible + " de " + rows.length + " hallazgos visibles";
   }
 
   function sortBy(button) {
@@ -42,21 +46,23 @@ if (table) {
       if (typeof body.moveBefore === "function") body.moveBefore(row, null);
       else body.append(row);
     }
-    status.textContent = "Orden por " + button.textContent.trim() + ", " +
-      (direction === "ascending" ? "ascendente" : "descendente") + ".";
+    const ascending = direction === "ascending";
+    status.textContent = english
+      ? "Sorted by " + button.textContent.trim() + ", " + (ascending ? "ascending" : "descending") + "."
+      : "Orden por " + button.textContent.trim() + ", " + (ascending ? "ascendente" : "descendente") + ".";
   }
 
   async function copy(target) {
     try {
       await navigator.clipboard.writeText(target.textContent);
-      status.textContent = "Ruta copiada.";
+      status.textContent = english ? "Path copied." : "Ruta copiada.";
     } catch {
       const selection = window.getSelection();
       const range = document.createRange();
       range.selectNodeContents(target);
       selection.removeAllRanges();
       selection.addRange(range);
-      status.textContent = "Ruta seleccionada. Pulsa Ctrl+C para copiarla.";
+      status.textContent = english ? "Path selected. Press Ctrl+C to copy." : "Ruta seleccionada. Pulsa Ctrl+C para copiarla.";
       target.scrollIntoView({ block: "nearest", inline: "nearest" });
     }
   }

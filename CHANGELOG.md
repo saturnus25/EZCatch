@@ -1,5 +1,9 @@
 # Cambios
 
+## Sin publicar
+
+- Selector persistente de español e inglés en WPF e informes HTML en el idioma elegido. La CLI admite el parámetro de análisis `--language es|en`.
+
 ## 0.7.1
 
 - Instalador de Windows en inglés. La instalación rápida descarga el script incluido en la última release estable de GitHub.

@@ -1,3 +1,4 @@
+using static EZCatch.Wpf.UiLanguage;
 using Microsoft.Web.WebView2.Core;
 using System.IO;
 using System.Text.Json;
@@ -30,7 +31,7 @@ public partial class ReportWindow : Window
         try
         {
             if (new FileInfo(htmlPath).Length > 144 * 1024 * 1024)
-                throw new InvalidDataException("El informe supera el límite de visualización.");
+                throw new InvalidDataException(L("El informe supera el límite de visualización.", "The report exceeds the viewer's size limit."));
             byte[] html = await File.ReadAllBytesAsync(htmlPath, cancellation);
             var environment = await CoreWebView2Environment.CreateAsync(userDataFolder: webViewData,
                 options: new CoreWebView2EnvironmentOptions
@@ -65,7 +66,7 @@ public partial class ReportWindow : Window
             core.WebMessageReceived += WebMessageReceived;
             core.NavigationCompleted += (_, args) =>
             {
-                Status.Text = args.IsSuccess ? "Informe local de EZCatch" : $"No se pudo cargar el informe ({args.WebErrorStatus}).";
+                Status.Text = args.IsSuccess ? L("Informe local de EZCatch", "Local EZCatch report") : $"{L("No se pudo cargar el informe", "Could not load the report")} ({args.WebErrorStatus}).";
             };
             core.Navigate(reportUri);
         }
@@ -73,7 +74,7 @@ public partial class ReportWindow : Window
         catch (Exception error)
         {
             if (!cancellation.IsCancellationRequested)
-                Status.Text = $"No se pudo abrir el visor local. Puedes exportar el informe HTML desde la ventana principal. {error.Message}";
+                Status.Text = $"{L("No se pudo abrir el visor local. Puedes exportar el informe HTML desde la ventana principal.", "Could not open the local viewer. Export the HTML report from the main window.")} {error.Message}";
         }
     }
 
@@ -96,12 +97,12 @@ public partial class ReportWindow : Window
                 || id.GetString() is not { } key || !authorized.TryGetValue(key, out var finding))
                 return;
             ExplorerLocation.Open(finding, roots);
-            Status.Text = $"Ubicación abierta en el Explorador · {finding.Name}";
+            Status.Text = $"{L("Ubicación abierta en el Explorador", "Location opened in File Explorer")} · {finding.Name}";
         }
         catch (JsonException) { }
         catch (Exception error)
         {
-            Status.Text = $"No se pudo abrir la ubicación. {error.Message}";
+            Status.Text = $"{L("No se pudo abrir la ubicación.", "Could not open the location.")} {error.Message}";
         }
     }
 

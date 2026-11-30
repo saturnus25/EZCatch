@@ -1,0 +1,272 @@
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="1Thread">
+    <value>1 hilo</value>
+  </data>
+  <data name="2Threads">
+    <value>2 hilos</value>
+  </data>
+  <data name="4Threads">
+    <value>4 hilos</value>
+  </data>
+  <data name="8Threads">
+    <value>8 hilos</value>
+  </data>
+  <data name="AdvancedOptions">
+    <value>Opciones avanzadas</value>
+  </data>
+  <data name="All">
+    <value>Todas</value>
+  </data>
+  <data name="AllMethods">
+    <value>Todos</value>
+  </data>
+  <data name="Artifact">
+    <value>Artefacto</value>
+  </data>
+  <data name="Automatic">
+    <value>Automático</value>
+  </data>
+  <data name="AutomaticUsesUpToFourThreads">
+    <value>Automático utiliza hasta cuatro hilos</value>
+  </data>
+  <data name="BackToFindings">
+    <value>Volver a hallazgos</value>
+  </data>
+  <data name="Basic">
+    <value>Básico</value>
+  </data>
+  <data name="CancelScan">
+    <value>Cancelar análisis</value>
+  </data>
+  <data name="CheckLocalCopy">
+    <value>Comprobar copia local</value>
+  </data>
+  <data name="CheckLocalProcessesAndStartupLogsRequiresIncludingDetectedLocatio">
+    <value>Consulta local de procesos y registros de arranque. Requiere incluir las ubicaciones detectadas.</value>
+  </data>
+  <data name="ChooseFolder">
+    <value>Elegir carpeta…</value>
+  </data>
+  <data name="ClearFilters">
+    <value>Limpiar filtros</value>
+  </data>
+  <data name="Confidence">
+    <value>_Confianza</value>
+  </data>
+  <data name="ConfidenceDescribesHowReliablyTheArtifactWasIdentifiedEstablishin">
+    <value>La confianza describe la identificación del artefacto. Su presencia no demuestra uso en partida.</value>
+  </data>
+  <data name="ConfidenceLabel">
+    <value>Confianza</value>
+  </data>
+  <data name="Confirmed">
+    <value>Confirmada</value>
+  </data>
+  <data name="CopyPath">
+    <value>Copiar ruta</value>
+  </data>
+  <data name="Deep">
+    <value>Profundo</value>
+  </data>
+  <data name="DetectedMinecraftInstances">
+    <value>Instancias detectadas de Minecraft</value>
+  </data>
+  <data name="Dictionary">
+    <value>Diccionario</value>
+  </data>
+  <data name="Evidence">
+    <value>Evidencias</value>
+  </data>
+  <data name="ExactName">
+    <value>Nombre exacto</value>
+  </data>
+  <data name="ExactPath">
+    <value>Ruta exacta</value>
+  </data>
+  <data name="Export">
+    <value>Exportar…</value>
+  </data>
+  <data name="ExportReportsCtrlE">
+    <value>Exportar informes (Ctrl+E)</value>
+  </data>
+  <data name="FamilyOrModule">
+    <value>Familia o módulo</value>
+  </data>
+  <data name="FilesScanned">
+    <value>Archivos revisados</value>
+  </data>
+  <data name="FindingLocation">
+    <value>Ubicación del hallazgo</value>
+  </data>
+  <data name="Findings">
+    <value>Hallazgos</value>
+  </data>
+  <data name="FindingsTable">
+    <value>Tabla de hallazgos</value>
+  </data>
+  <data name="GenericModule">
+    <value>Módulo genérico</value>
+  </data>
+  <data name="High">
+    <value>Alta</value>
+  </data>
+  <data name="HistoricalTrace">
+    <value>Rastro histórico</value>
+  </data>
+  <data name="ImportJson">
+    <value>Importar JSON</value>
+  </data>
+  <data name="IncludeDetectedLocations">
+    <value>Incluir ubicaciones detectadas</value>
+  </data>
+  <data name="Inspect">
+    <value>Inspeccionar</value>
+  </data>
+  <data name="InspectClassesWithJcmdExperimental">
+    <value>Consultar clases con jcmd (experimental)</value>
+  </data>
+  <data name="JarContent">
+    <value>Contenido JAR</value>
+  </data>
+  <data name="JarMetadata">
+    <value>Metadatos JAR</value>
+  </data>
+  <data name="KnownClient">
+    <value>Cliente conocido</value>
+  </data>
+  <data name="Language">
+    <value>Idioma</value>
+  </data>
+  <data name="LoadedClass">
+    <value>Clase cargada</value>
+  </data>
+  <data name="Loading">
+    <value>Cargando</value>
+  </data>
+  <data name="LoadingLocalReport">
+    <value>Cargando informe local…</value>
+  </data>
+  <data name="Location">
+    <value>Ubicación</value>
+  </data>
+  <data name="Locations">
+    <value>Ubicaciones</value>
+  </data>
+  <data name="Log">
+    <value>Registro</value>
+  </data>
+  <data name="LookingForALocalCopy">
+    <value>Buscando copia local…</value>
+  </data>
+  <data name="Low">
+    <value>Baja</value>
+  </data>
+  <data name="MatchCriterion">
+    <value>Criterio de coincidencia</value>
+  </data>
+  <data name="Medium">
+    <value>Media</value>
+  </data>
+  <data name="Method">
+    <value>_Método</value>
+  </data>
+  <data name="MethodLabel">
+    <value>Método</value>
+  </data>
+  <data name="MinecraftInstances">
+    <value>Instancias de Minecraft</value>
+  </data>
+  <data name="Moderate">
+    <value>Moderado</value>
+  </data>
+  <data name="OpenLocation">
+    <value>Abrir ubicación</value>
+  </data>
+  <data name="Process">
+    <value>Proceso</value>
+  </data>
+  <data name="Profile">
+    <value>_Perfil</value>
+  </data>
+  <data name="QueryARunningJvmWithACompatibleJcmdMinecraftMayPauseBriefly">
+    <value>Consulta una JVM ya iniciada con un jcmd compatible. Minecraft puede pausarse temporalmente.</value>
+  </data>
+  <data name="ReadClassLoadingLogsThatJavaIsAlreadyWritingRequiresScanningRunni">
+    <value>Lee únicamente registros de carga que Java ya esté generando. Requiere analizar Minecraft en ejecución.</value>
+  </data>
+  <data name="ReadJavaClassLoadingLogs">
+    <value>Leer registros de carga de Java</value>
+  </data>
+  <data name="Remove">
+    <value>Quitar</value>
+  </data>
+  <data name="Scan">
+    <value>_Analizar</value>
+  </data>
+  <data name="ScanCtrlEnter">
+    <value>Analizar (Ctrl+Enter)</value>
+  </data>
+  <data name="ScanProfile">
+    <value>Perfil de análisis</value>
+  </data>
+  <data name="ScanRunningMinecraft">
+    <value>Analizar Minecraft en ejecución</value>
+  </data>
+  <data name="ScanSetupAndDictionary">
+    <value>Preparación y diccionario</value>
+  </data>
+  <data name="ScanThreads">
+    <value>_Hilos de análisis</value>
+  </data>
+  <data name="ScanThreadsLabel">
+    <value>Hilos de análisis</value>
+  </data>
+  <data name="ScanWarnings">
+    <value>Avisos del análisis</value>
+  </data>
+  <data name="SearchFamilyPathOrRule">
+    <value>_Buscar familia, ruta o regla</value>
+  </data>
+  <data name="SearchFindingsCtrlF">
+    <value>Buscar en el análisis (Ctrl+F)</value>
+  </data>
+  <data name="SelectAFindingToReviewItsEvidence">
+    <value>Selecciona un hallazgo para revisar su evidencia.</value>
+  </data>
+  <data name="SetUpScan">
+    <value>Preparar análisis</value>
+  </data>
+  <data name="StartAScanToSeeFindings">
+    <value>Inicia un análisis para ver los hallazgos.</value>
+  </data>
+  <data name="Threads">
+    <value>Hilos</value>
+  </data>
+  <data name="UsePortableCopy">
+    <value>Usar copia portátil</value>
+  </data>
+  <data name="ViewInstances">
+    <value>Ver instancias</value>
+  </data>
+  <data name="ViewReport">
+    <value>Ver informe</value>
+  </data>
+  <data name="ViewWarnings">
+    <value>Ver avisos</value>
+  </data>
+  <data name="Warnings">
+    <value>Avisos</value>
+  </data>
+  <data name="Word">
+    <value>Palabra</value>
+  </data>
+  <data name="Workspace">
+    <value>Área de trabajo</value>
+  </data>
+</root>
